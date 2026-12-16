@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>屋顶日志</title><link>https://sky.example.net/</link><description>虚构观测样稿</description>
+<item><title>窗框给月亮做了一把尺</title><link>https://sky.example.net/window</link>
+<description>每十分钟，在透明纸上点一次月亮的位置。把头往旁边偏一点，刚画下的线立刻就错了位。</description>
+<pubDate>Wed, 16 Dec 2026 05:00:00 GMT</pubDate><category>星图</category></item>
+<item><title>角落里多了一颗星</title><link>https://sky.example.net/glass</link><description>推开窗，星图之外的亮点就消失了。它来自厨房的指示灯。</description><pubDate>Tue, 15 Dec 2026 20:00:00 GMT</pubDate></item>
+</channel></rss>

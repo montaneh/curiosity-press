@@ -1,0 +1,52 @@
+[
+  {
+    "title": "码头上，长椅转了九十度",
+    "url": "https://studio.example.org/bench",
+    "date": "2026-12-16",
+    "summary": "设计小组把一张长椅从正对海面转到面向候船队伍。傍晚记录里，多了几组隔着长椅说话的人。当天船班也有延误。",
+    "whyRead": "如果只看就坐人数，两次记录几乎相同。站在旁边的人揭示了另一种用法。",
+    "score": 93,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "一条被脚步画出来的街道",
+    "url": "https://studio.example.org/path",
+    "date": "2026-12-16",
+    "summary": "草坪里有一道弧形小路，连接了公交站和市场侧门。铺装路通向正门，多绕了两个街角。",
+    "whyRead": "对照开门时间，看看早市散场后这条路是否还会有人走。",
+    "score": 78,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "步道的阴影比路线图短",
+    "url": "https://studio.example.org/shade",
+    "date": "2026-12-15",
+    "summary": "午后沿步道走一遍，能连续遮阳的只有靠仓库的半段。树冠标注图漏掉了建筑投下的阴影。",
+    "whyRead": "把出发时间加进散步地图，可能比再画一条路线更有用。",
+    "score": 91,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "码头外的摊位",
+    "url": "https://studio.example.org/stalls",
+    "date": "2026-12-16",
+    "summary": "本条用于测试低分过滤。",
+    "whyRead": "待复核。",
+    "score": 22,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "午餐账单",
+    "url": "https://studio.example.org/lunch",
+    "date": "2026-12-16",
+    "summary": "没有命中任何栏目。",
+    "whyRead": "仅作测试。",
+    "score": 89,
+    "approved": true,
+    "tags": []
+  }
+]

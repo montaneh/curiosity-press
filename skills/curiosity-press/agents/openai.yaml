@@ -1,0 +1,4 @@
+interface:
+  display_name: "Curiosity Press"
+  short_description: "Create a personal newspaper from a short brief"
+  default_prompt: "Use $curiosity-press to turn my interests and preferred sources into a reviewed first issue for my newspaper."

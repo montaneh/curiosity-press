@@ -1,0 +1,25 @@
+[hidden]{display:none!important}
+button[data-save],.finder button{cursor:pointer;color:var(--accent);border:0;background:none;padding:4px;font:inherit}
+button[data-save][aria-pressed=true]{font-weight:700}
+.finder,.issue-switch,.result{display:flex;align-items:center;gap:10px 18px;font:14px/1.6 var(--sans)}
+.finder{margin:20px 0 24px;flex-wrap:wrap}
+.finder label{flex:auto}
+.finder input,.finder button{border:1px solid var(--line);padding:10px 12px;background:transparent;font-size:16px;color:inherit;border-radius:2px}
+.finder input{width:100%}
+.finder button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.finder output,.result small{color:var(--gray)}
+.result{padding:18px 0;justify-content:space-between;border-top:1px solid var(--line)}
+.result a{flex:1}
+.result strong{display:block;font:700 19px/1.6 var(--head)}
+.result button,.finder button{flex-shrink:0}
+.issue-switch{justify-content:space-between;padding:20px 0;border-top:1px solid var(--line);color:var(--accent)}
+.issue-switch a:last-child{margin-left:auto}
+.single p,.reason{white-space:pre-line}
+@media print{.issue-switch,.finder,button[data-save]{display:none}}
+.plate{margin:22px 0}
+.plate img{display:block;width:100%;max-height:min(60vh,540px);object-fit:contain}
+.plate figcaption{margin-top:7px;font:13px/1.6 var(--sans);color:var(--gray)}
+.plate figcaption a,.annotation summary{color:var(--accent);font-weight:600}
+.annotation{margin:18px 0;padding:12px 0;border-block:1px solid var(--line)}
+.annotation summary{cursor:pointer;font-size:15px}
+.annotation p,.lead .annotation p,.single .annotation p{font:16px/1.9 var(--sans);white-space:pre-line;margin-bottom:0}

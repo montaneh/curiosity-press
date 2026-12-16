@@ -1,0 +1,16 @@
+{
+  "coast": {
+    "articles": 6,
+    "files": 16,
+    "html": 12,
+    "issues": 2,
+    "sha256": "a5f534621735994d2af7c5bed7cf894b7cdfea68644c50889530eac599765ada"
+  },
+  "sky": {
+    "articles": 3,
+    "files": 12,
+    "html": 8,
+    "issues": 1,
+    "sha256": "fd329ecfc9c230a91043a28a63f66ca6cddfc03a1b44ff0007893f4bf6144eab"
+  }
+}

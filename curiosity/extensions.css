@@ -1,0 +1,18 @@
+/* Optional issue blocks. All color tokens follow the selected palette. */
+.cover{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 23px;margin:0 0 14px;font-size:14px}
+.cover ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:8px 24px}
+.cover small{font:12px var(--mono);margin-left:8px;color:var(--gray)}
+.cover h2,.support{color:var(--accent);font-weight:700;letter-spacing:.04em}
+.cover h2{font-size:14px}
+.support{border-bottom:1px solid currentColor}
+.collection{margin-top:34px;border-top:2px solid var(--ink);padding-top:21px;display:grid;grid-template-columns:1fr 3fr;gap:22px}
+.collection h2{font-size:22px}
+.collection ol{margin:0;padding:0;list-style:none;counter-reset:source}
+.collection li{position:relative;counter-increment:source;padding:10px 0 10px 2.4em}
+.collection li:before{content:counter(source,decimal-leading-zero);font:13px/2.2 var(--mono);color:var(--accent);position:absolute;left:0}
+.collection li:first-child{padding-top:0}
+.collection li+li{border-top:1px solid var(--line)}
+.collection a{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 25px}
+.collection small,.collection p{color:var(--gray)}
+.collection p{font-size:15px;margin:6px 0 0}
+@media(max-width:700px){.collection{display:block}.collection h2{margin-bottom:18px}.collection a{display:grid;grid-template-columns:minmax(0,1fr)}}

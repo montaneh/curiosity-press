@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "夜空来信",
+    "byline": "屋顶观测组",
+    "description": "从窗边和屋顶出发，留意每一处光源。"
+  },
+  "publish": {
+    "baseUrl": "https://rooftop.example.net/"
+  },
+  "theme": {
+    "style": "night",
+    "accent": "#b1dfb9"
+  },
+  "issues": [
+    "2026-12-16"
+  ],
+  "interests": [
+    {
+      "id": "sky",
+      "name": "观星笔记",
+      "keywords": [
+        "月亮",
+        "星图",
+        "夜空"
+      ],
+      "limit": 3
+    },
+    {
+      "id": "light",
+      "name": "光与建筑",
+      "keywords": [
+        "光线",
+        "灯罩"
+      ],
+      "limit": 2
+    }
+  ],
+  "sources": [
+    {
+      "id": "rooftop",
+      "name": "屋顶日志",
+      "url": "https://sky.example.net/",
+      "format": "rss",
+      "file": "sky.xml",
+      "enabled": true
+    },
+    {
+      "id": "lamp",
+      "name": "夜行通讯",
+      "url": "https://lamps.example.net/",
+      "format": "atom",
+      "file": "lamp.xml",
+      "enabled": true
+    }
+  ],
+  "curation": {
+    "minScore": 50,
+    "lookbackDays": 7,
+    "maxItems": 3,
+    "perSource": 2,
+    "requireApproval": false,
+    "requireWhyRead": false,
+    "exclude": [],
+    "order": "latest"
+  }
+}

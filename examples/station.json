@@ -1,0 +1,62 @@
+[
+  {
+    "title": "退潮之后，石缝里还剩下多少水？",
+    "url": "https://station.example.org/pools",
+    "date": "2026-12-16",
+    "summary": "两处潮池相距不到三米。退潮一小时后，迎风的一处只剩湿痕，背风的一处还有两指深的水。第二处池底更低，我们还分不清风和地形各起了多大作用。",
+    "whyRead": "把两张剖面图叠起来看，就知道下一次该在哪个位置放标尺。",
+    "score": 98,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "海草床边缘的白线从哪儿来",
+    "url": "https://station.example.org/grass",
+    "date": "2026-12-16",
+    "summary": "白线随水位移动。近看才发现，细碎的贝壳和泡沫都停在海草与沙地的交界处。",
+    "whyRead": "沿岸走一段再回头看，能辨认出水流转向的位置。",
+    "score": 81,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "同一块礁石的两张海岸速写",
+    "url": "https://station.example.org/sketch",
+    "date": "2026-12-15",
+    "summary": "两张画都从旧灯塔下起笔。相隔六小时，画里那块完整的礁石多出了一条通向海面的裂缝。",
+    "whyRead": "先遮住时间，试试能否靠水线判断哪张画得更早。",
+    "score": 85,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "推广｜海岸活动广告",
+    "url": "https://station.example.org/ad",
+    "date": "2026-12-16",
+    "summary": "本条用于验证排除词。",
+    "whyRead": "应当被筛掉。",
+    "score": 99,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "未审核的潮池手记",
+    "url": "https://station.example.org/hold",
+    "date": "2026-12-16",
+    "summary": "此条仅供编辑查看。",
+    "whyRead": "等待补记。",
+    "score": 100,
+    "approved": false,
+    "tags": []
+  },
+  {
+    "title": "海岸照片暂缺解读",
+    "url": "https://station.example.org/short",
+    "date": "2026-12-16",
+    "summary": "一张尚未标注日期的照片。",
+    "whyRead": "",
+    "score": 89,
+    "approved": true,
+    "tags": []
+  }
+]

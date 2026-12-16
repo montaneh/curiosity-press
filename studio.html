@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>好奇心日报 · 本地编辑台</title>
+<style>
+:root{color-scheme:light;--ink:#162f2a;--muted:#58716b;--accent:#006b60;--line:#dce4df;--light:#eff6f3;--sans:system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;--mono:ui-monospace,monospace;font:14px/1.5 var(--sans);color:var(--ink);background:#fdfefc}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{height:100dvh;display:flex;flex-direction:column}button,input,textarea,select{font:inherit;color:inherit}button,select,summary,input[type=color],input[type=checkbox]{cursor:pointer}button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border-radius:8px;font-weight:550;transition:background .15s}button:hover{background:var(--light)}button:disabled{opacity:.55;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:white;padding:11px 18px}button.primary:hover{background:#00554b}svg.icon{width:17px;height:17px;vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);min-height:74px;padding:13px 30px;background:#fdfefc}
+header div{display:flex;gap:9px;align-items:center}.title{gap:12px;color:#063f38}.wheel{width:36px;height:36px;fill:currentColor}
+h1{font:700 26px/1 Georgia,serif;letter-spacing:-1.2px}h1 i{font-weight:500;letter-spacing:-1.5px}header small{border-left:1px solid #c4d3cd;padding-left:15px;margin-left:5px;margin-top:3px;font-size:13px;letter-spacing:1.8px;color:var(--muted)}
+main{flex:1;display:grid;grid-template-columns:clamp(340px,30vw,425px) 1fr;min-height:0}
+aside,.canvas{min-height:0;min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#cad4cf transparent}aside{padding:0 25px 30px;border-right:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}summary{padding:17px 0;display:flex;align-items:center;gap:12px;list-style:none;line-height:24px;font-weight:600;font-size:15px}
+summary::-webkit-details-marker{display:none}summary span:first-child{font:12px var(--mono);color:#61817a}summary span:nth-child(2){margin-left:auto;max-width:44%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400;font-size:12px;color:var(--muted)}summary::after{content:"";width:7px;height:7px;transform:rotate(45deg);border-right:1.5px solid;border-bottom:1.5px solid;margin:-3px 3px 0 4px}
+details[open] summary::after{transform:rotate(225deg);margin-top:4px}details[open] summary{color:#006459}
+summary:hover{color:var(--accent)}.fields{display:grid;gap:13px;padding:0 0 20px;min-width:0}.group{display:grid;gap:10px;border-radius:10px;padding:14px;background:#f0f5f2;min-width:0}.group>div:first-child,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row>*{flex:1;min-width:0}.group b{font-size:13px}.remove{font-size:12px;padding:4px 8px;color:#985441}.remove:enabled:hover{background:#ffe7df}
+label{display:grid;gap:6px;color:#47645d;font-size:13px;min-width:0}input:not([type=checkbox]),textarea,select{border:1px solid #cbd7d2;background:white;padding:8px 10px;border-radius:7px;width:100%;min-width:0;font-size:14px;line-height:1.5;color:var(--ink);box-shadow:0 1px 1px #001a1305}textarea{resize:vertical}input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--accent)}.check{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px}.hint{font-size:12px;color:var(--muted);line-height:1.75}.add{border:1px dashed #abc6bd;background:#f6faf8;color:var(--accent)}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.theme{font-size:12px;display:grid;justify-items:center;border:1px solid #ccdad5;padding:8px;gap:5px;border-radius:8px;grid-template-columns:1fr}.theme[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--accent);background:#f3fbf9}
+.theme span{width:100%;height:42px;background:var(--chip);color:var(--type);font:700 20px/42px var(--face,var(--sans));text-align:center;letter-spacing:-1px;border-radius:4px}.color-line{display:flex;align-items:center;gap:8px;font-size:13px;color:#47645d}
+.color-line input[type=color]{width:30px;height:30px;padding:2px}.color-line input[type=text]{max-width:92px;font:13px var(--mono);padding:6px 8px}.color-line label{margin-right:auto}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:none;border-radius:4px}.reset{display:flex;color:var(--muted);margin:18px auto 0;font-size:13px}
+.canvas{background-color:#e9eeea;background-image:radial-gradient(#153e3210 .8px,transparent .9px);background-size:16px 16px;padding:0 clamp(18px,4vw,72px) 50px}
+.toolbar{max-width:900px;margin:0 auto;min-height:67px;display:flex;align-items:center;gap:12px;font-size:13px;color:#344e46}.toolbar strong{display:flex;align-items:center;gap:8px}.toolbar strong:before{content:"";display:block;background:#078474;border-radius:50%;width:7px;height:7px;box-shadow:0 0 0 3px #04857515}.switch{margin-left:auto;background:#dce4de;padding:3px;display:flex;gap:2px;border-radius:8px}.switch button{border-radius:6px;padding:6px 10px;color:#4c665d}.switch button[aria-pressed=true]{background:white;color:#006459;box-shadow:0 1px 4px #153b2b15}
+#sheet{max-width:900px;margin:auto;box-shadow:0 10px 35px #14352a0e,0 1px 3px #14352a12;background:var(--paper);color:var(--text);font-family:var(--face);padding:4.2% 5.2%;overflow-wrap:anywhere;container-type:inline-size;border:1px solid #26362812;transition:max-width .22s,background .2s}
+#sheet.compact{max-width:395px;padding:24px}#sheet.paper{--paper:#fffbef;--text:#172a25;--face:var(--serif)}
+#sheet.mint{--paper:#f3fff9;--text:#0e362d;--face:var(--sans)}
+#sheet.night{--paper:#19292a;--text:#f6f1e3;--face:var(--sans)}
+.kicker{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:12px;border-bottom:1.5px solid;font:12px var(--sans);letter-spacing:.5px;gap:10px}.kicker span:first-child{font:12px var(--mono)}.kicker span:last-child{text-align:right}
+#name{text-align:center;font-size:clamp(34px,8cqw,66px);letter-spacing:.08em;line-height:1.3;margin:18px 0 9px;font-weight:850}
+#description{font:14px/1.7 var(--sans);text-align:center;letter-spacing:1px;opacity:.84}
+#nav{display:flex;justify-content:center;align-items:center;gap:6px 18px;flex-wrap:wrap;border-top:3px double currentColor;border-bottom:1px solid currentColor;margin:20px 0;padding:10px 0;font:550 14px var(--sans)}
+#nav span:not(:first-child):before{content:"✳";color:var(--spot);margin-right:18px;font-size:10px}
+.art{display:block;width:100%;color:var(--spot)}.meta,.folio{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:12px/1.65 var(--sans)}
+.meta{margin:18px 0 9px;color:var(--spot);font-weight:600;letter-spacing:.5px}.meta span:last-child{font-weight:400;letter-spacing:0;color:var(--text);opacity:.76;text-align:right}
+article h2{font-size:clamp(23px,4.4cqw,38px);line-height:1.45;letter-spacing:.01em;margin-bottom:10px}
+article p{font:15px/1.9 var(--sans);opacity:.88}
+#why{border-left:2px solid var(--spot);padding-left:14px;margin:16px 0;font-size:14px}#why b{color:var(--spot);margin-right:10px}
+article+article{margin-top:24px;border-top:1px solid color-mix(in srgb,var(--text) 30%,transparent)}article+article h2{font-size:clamp(20px,3.8cqw,30px)}.folio{border-top:3px double;padding-top:12px;margin-top:30px;opacity:.8}
+@container (max-width:480px){.kicker{font-size:10px;letter-spacing:0}.kicker span:first-child{font-size:10px}.kicker span:nth-child(2){display:none}.kicker{grid-template-columns:1fr 1fr}#nav{font-size:13px;gap:6px 10px;margin:13px 0}#nav span:not(:first-child):before{margin-right:10px}#description{font-size:12px;letter-spacing:.3px}article p{font-size:14px}.meta{font-size:11px}.folio{font-size:10px}}
+dialog{width:min(90vw,500px);border:0;border-radius:14px;box-shadow:0 5px 50px #08251d25;padding:26px;color:var(--ink)}dialog::backdrop{background:#0c241f55}dialog h2{font-size:20px;margin-bottom:18px}dialog p{margin:12px 0;line-height:1.8}dialog code{display:block;background:#edf4ef;overflow-wrap:anywhere;padding:12px;border-radius:6px;color:var(--accent);margin:12px 0}dialog button.primary{float:right;margin-top:8px}#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0b503e;color:white;box-shadow:0 5px 20px #142b2422;border-radius:10px;padding:13px 22px;z-index:5;width:max-content;max-width:92vw;overflow-wrap:anywhere}#notice.error{background:#933c26}
+#mobile{display:none}[hidden]{display:none!important}
+@media(max-width:990px){header{padding:10px 18px}header small{display:none}.toolbar{gap:8px}.toolbar .hint{font-size:11px}aside{padding:0 18px 24px}.canvas{padding-inline:18px}}
+@media(max-width:780px){header{min-height:60px;padding:10px 14px}header div{gap:3px}header button,.primary{font-size:13px}header button,header button.primary{padding:9px}.title{gap:7px}h1{font-size:22px}.wheel{width:28px;height:28px}main{display:flex;flex-direction:column}aside,.canvas{width:100%;flex:1}.canvas{padding:0 12px 26px}body:not(.reading) .canvas,body.reading aside,.switch{display:none}#mobile{display:flex;border-bottom:1px solid var(--line);padding:0 15px;gap:20px}#mobile button{padding:11px 5px;border-radius:0;color:var(--muted);border-bottom:2px solid transparent}#mobile button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}.toolbar{min-height:52px}#sheet.compact{max-width:none;padding:4.2% 5.2%}.theme span{height:48px;line-height:48px}}
+@media(max-width:550px){.tools .optional{display:none}header button.primary{padding:9px 11px}.tools button.primary svg{display:none}h1{font-size:21px}.tools button{padding-inline:6px}.toolbar{justify-content:space-between}.title{gap:5px}}
+@media(max-width:360px){header{padding-inline:8px}header button.primary{padding-inline:6px}h1{font-size:18px}.wheel{width:22px;height:22px}.toolbar .hint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="title"><svg class="wheel" id="wheel" viewBox="-20 -20 40 40" aria-hidden="true"></svg><h1>Curiosity <i>Press</i></h1><small>日报编辑台</small></div>
+ <div class="tools">
+  <button id="help" aria-label="使用说明" title="使用说明"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83Q12 12.2 12 14M12 17v.2"/></svg><span class="optional">使用说明</span></button>
+  <button id="import" aria-label="导入配置" title="导入配置"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5"/></svg><span class="optional">导入配置</span></button><input id="file" type="file" accept=".json,application/json" hidden>
+  <button class="primary" id="save"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>下载配置</button>
+ </div>
+</header>
+<div id="mobile"><button id="edit" aria-pressed="true">编辑设置</button><button id="read" aria-pressed="false">预览样稿</button></div>
+<main>
+ <aside aria-label="编辑设置">
+  <form id="form" autocomplete="off" novalidate>
+   <details open><summary><span>01</span>品牌与署名<span></span></summary><div class="fields" id="brand"></div></details>
+   <details open><summary><span>02</span>主题与配色<span id="themeLabel"></span></summary>
+    <div class="fields">
+     <div class="themes" role="group" aria-label="选择主题">
+      <button type="button" class="theme" data-style="paper" style="--chip:#f4efdf;--type:#25352c;--face:var(--serif)"><span>Aa</span>旧报纸</button>
+      <button type="button" class="theme" data-style="mint" style="--chip:#d9f3e8;--type:#006459"><span>Aa</span>薄荷绿</button>
+      <button type="button" class="theme" data-style="night" style="--chip:#19292a;--type:#fff8e5"><span>Aa</span>夜读</button>
+     </div>
+     <div class="color-line"><label for="picker">强调色</label><input type="color" id="picker" aria-label="选取强调色"><input type="text" id="accent" aria-label="强调色十六进制值" maxlength="7" spellcheck="false"></div>
+    </div>
+   </details>
+   <details><summary><span>03</span>兴趣栏目<span id="interestCount"></span></summary><div class="fields" id="interests"></div></details>
+   <details><summary><span>04</span>内容来源<span id="sourceCount"></span></summary><div class="fields" id="sources"></div></details>
+   <details><summary><span>05</span>策展规则<span id="limitLabel"></span></summary><div class="fields" id="curation"></div></details>
+   <details><summary><span>06</span>期次与发布地址<span id="issueCount"></span></summary><div class="fields" id="publish"></div></details>
+   <button class="reset" type="button" id="reset">还原示例设置</button>
+   <p class="hint">仅在本页编辑，关闭后不保留改动。请下载配置，再用项目中的构建命令生成日报。</p>
+  </form>
+ </aside>
+ <section class="canvas" aria-label="版式预览">
+  <div class="toolbar">
+   <strong>版式预览</strong><span class="hint">虚构样稿 · 不抓取内容，不发布</span>
+   <div class="switch">
+    <button id="wide" title="桌面版预览" aria-label="桌面版预览" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M9 21h6M12 17v4"/></svg></button>
+    <button id="narrow" title="手机版预览" aria-label="手机版预览" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></button>
+   </div>
+  </div>
+  <div id="sheet" class="paper">
+   <div class="kicker"><span id="date"></span><span id="serial"></span><span id="byline"></span></div>
+   <div id="name"></div>
+   <p id="description"></p>
+   <div id="nav"></div>
+   <figure><svg class="art" viewBox="0 0 900 245" role="img" aria-label="线条组成的海岸、海浪与落日" id="art"></svg></figure>
+   <article>
+    <div class="meta"><span id="section1"></span><span id="source1"></span></div>
+    <h2>退潮之后，石缝里还剩下多少水？</h2>
+    <p>沿同一段岩岸画下三条水线。浅滩已经露出，背阴的潮池里却还有一小片完整的天空。</p>
+    <p id="why"><b>为什么读</b>下次走到海边，带着这张草图，试试在同一块礁石上找到不同的退潮时间。</p>
+   </article>
+   <article id="second">
+    <div class="meta"><span id="section2"></span><span id="source2"></span></div>
+    <h2>从码头回家的路，绕远一点也值得</h2>
+    <p>在手绘街区图上，树荫、长凳和可以停下看船的转角，连起了另一条步行路线。</p>
+   </article>
+   <div class="folio"><span id="base"></span><span>示例稿</span></div>
+  </div>
+ </section>
+</main>
+<dialog id="guide" aria-labelledby="helpTitle">
+ <h2 id="helpTitle">把配置变成一份日报</h2>
+ <p>先修改报头、栏目和主题。预览中的文章和线稿仅用于展示，实际内容和排版以构建结果为准。</p>
+ <p>下载 <b>my-daily.json</b>，放进项目的 <b>examples</b> 目录。把自己的 JSON、RSS 或 Atom 文件放在配置指定的相对路径下。打开项目根目录，执行</p>
+ <code>python3 -B -m curiosity build --config examples/my-daily.json --output out</code>
+ <p>在新输出目录检查网页。发布地址用于生成链接。此编辑台不上传文件，不会访问你填写的网址。</p>
+ <button class="primary" id="dismiss">知道了</button>
+</dialog>
+<div role="status" id="notice" hidden></div>
+<script>
+"use strict";
+const initial = {
+  version:1, brand:{name:"潮汐观察报",byline:"小岛编辑部",description:"沿着海岸，记录自然与城市的细小变化。"},
+  publish:{baseUrl:"https://press.example.org/coast/"},
+  theme:{style:"paper",accent:"#006b60"},issues:["2026-12-15","2026-12-16"],
+  interests:[
+    {id:"shore",name:"海岸生态",keywords:["潮池","海岸","海草"],limit:2},
+    {id:"city",name:"城市设计",keywords:["步道","街道","码头"],limit:2}
+  ],
+  sources:[
+    {id:"station",name:"潮间带手记",url:"https://station.example.org/",format:"json",file:"station.json",enabled:true},
+    {id:"studio",name:"街角制图室",url:"https://studio.example.org/",format:"json",file:"studio.json",enabled:true}
+  ],
+  curation:{minScore:60,lookbackDays:3,maxItems:4,perSource:2,requireApproval:true,requireWhyRead:true,exclude:["推广"],order:"score"}
+};
+let config=JSON.parse(JSON.stringify(initial)), timer;
+const $=id=>document.getElementById(id);
+function text(id,t){$(id).textContent=t}
+function el(tag,content,cls){
+  const n=document.createElement(tag);
+  if(content!==undefined)n.textContent=content;
+  if(cls)n.className=cls;
+  return n;
+}
+function graphic(parent,tag,attrs){
+  const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));
+  parent.append(n); return n;
+}
+function draw(){
+  for(let i=0;i<16;i++)graphic($('wheel'),'path',{d:'M-1.55 -5 L-2.4 -19 L2.4 -19 L1.55 -5Z',transform:'rotate('+(i*22.5)+')'});
+  const art=$('art');
+  graphic(art,'rect',{width:900,height:245,fill:'currentColor',opacity:'.068'});
+  const lines=graphic(art,'g',{stroke:'currentColor',fill:'none','stroke-width':.8});
+  for(let i=0;i<23;i++)graphic(lines,'path',{d:'M0 '+(6+5*i)+'H900',opacity:.16});
+  graphic(art,'circle',{cx:536,cy:100,r:62,fill:'#dc754c'});
+  const front=graphic(art,'g',{stroke:'currentColor',fill:'none','stroke-width':1.15});
+  const wave=(x,t)=>128+114*t+Math.sin(x/67-t*13)*t*9+Math.cos(x/19+t*26)*t*5;
+  for(let i=0;i<=35;i++){
+    const t=i/35, y=wave(0,t);
+    let d='M0 '+y.toFixed(1);
+    for(let x=4;x<=900;x+=4)d+=' L'+x+' '+wave(x,t).toFixed(1);
+    graphic(front,'path',{d,opacity:.58+t*.42});
+  }
+  for(let i=0;i<24;i++){
+    const x=532+Math.sin(i*18.3)*15-i*.54, y=130+i*3.9, r=62-i*2+Math.cos(i*.8)*10;
+    graphic(art,'path',{d:'M'+(x-r)+' '+y+'h'+(r*2),stroke:'var(--paper)','stroke-width':2.1});
+    graphic(art,'path',{d:'M'+(x-r*.8)+' '+y+'h'+(r*1.6),stroke:'#dc754c','stroke-width':1.1});
+  }
+  for(const [width,height,base,phase,side] of [[423,71,140,0,1],[238,52,148,2,-1],[312,97,183,4,1],[192,54,211,5,-1],[163,61,237,3,1]]){
+    const cliff=graphic(art,'g',{transform:side<0?'translate(900 0) scale(-1 1)':'scale(1)',fill:'var(--paper)',stroke:'currentColor','stroke-width':1.1});
+    for(let i=0;i<30;i++){
+      let d='';
+      for(let x=0;x<=width;x+=2){
+        const t=x/width, h=Math.pow(1-t,.72)*(height*(.89+.15*Math.sin(x/34+phase)+.09*Math.sin(x/11+phase)+.04*Math.cos(x/4+i*.17)));
+        d+=(x?' L':'M')+x+' '+(base-h*(1-i/30)+2.2*Math.sin(i*.52+t*12)).toFixed(1);
+      }
+      graphic(cliff,'path',{d:i===0?d+'L'+width+' '+(base+3)+'H0Z':d,fill:i===0?'var(--paper)':'none'});
+    }
+  }
+  for(const [x,y,s] of [[290,44,1.05],[341,64,.72],[690,51,.85],[716,36,.55]]){
+    graphic(art,'path',{d:'M-16 -4Q-5 -5 0 2Q5 -7 16 -7',transform:'translate('+x+' '+y+') scale('+s+')',stroke:'currentColor','stroke-width':2,fill:'none'});
+  }
+}
+function note(message,error=false){
+  clearTimeout(timer);text('notice',message);$('notice').classList.toggle('error',error);$('notice').hidden=false;
+  timer=setTimeout(()=>$('notice').hidden=true,error?7000:4000);
+}
+function mobile(preview){
+  document.body.classList.toggle('reading',preview);
+  $('edit').setAttribute('aria-pressed',String(!preview));
+  $('read').setAttribute('aria-pressed',String(preview));
+}
+function width(compact){
+  $('sheet').classList.toggle('compact',compact);
+  $('wide').setAttribute('aria-pressed',String(!compact));
+  $('narrow').setAttribute('aria-pressed',String(compact));
+}
+const colorRx=/^#[a-fA-F0-9]{6}$/;
+const split=s=>s.split(/[,，\n]/).map(w=>w.trim()).filter(Boolean);
+function preview(){
+  const {brand,theme,interests,issues,sources,curation:r,publish}=config;
+  text('name',brand.name||"你的日报");
+  text('byline',brand.byline);
+  text('date',(issues[issues.length-1]||"未设日期").replaceAll('-',' / '));
+  text('serial',"Nº "+String(issues.length).padStart(3,'0'));
+  text('description',brand.description);
+  text('base',publish.baseUrl);
+  const enabled=sources.filter(s=>s.enabled);
+  $('nav').replaceChildren(...interests.map(i=>el('span',i.name||'新栏目')));
+  [1,2].forEach(j=>{
+    const i=interests[j-1]||interests[0],s=enabled[j-1]||enabled[0];
+    text('section'+j,'0'+j+'  /  '+(i.name||'新栏目'));
+    text('source'+j,s?s.name||'未命名来源':'暂无启用来源');
+  });
+  $('why').hidden=!r.requireWhyRead;
+  $('second').hidden=r.maxItems===1||!enabled.length||(enabled.length===1&&r.perSource===1)||(interests.length===1&&interests[0].limit===1);
+  const sheet=$('sheet');
+  for(const b of document.querySelectorAll('.theme')){
+    const chosen=b.dataset.style===theme.style;
+    b.setAttribute('aria-pressed',String(chosen));
+    sheet.classList.toggle(b.dataset.style,chosen);
+    if(chosen)text('themeLabel',b.lastChild.textContent);
+  }
+  const tone=colorRx.test(theme.accent)?theme.accent:'#006b60';
+  const rgb=[1,3,5].map(i=>parseInt(tone.slice(i,i+2),16));
+  const lightness=(rgb[0]*.299+rgb[1]*.587+rgb[2]*.114)/255;
+  const night=theme.style==='night';
+  const blend = night && lightness < .57 ? .56 : !night && lightness > .56 ? .55 : 0;
+  sheet.style.setProperty('--spot','rgb('+rgb.map(v=>Math.round(v*(1-blend)+(night?255:0)*blend)).join(',')+')');
+  text('interestCount',interests.length+' 个栏目');
+  text('sourceCount','已启用 '+enabled.length+' / '+sources.length);
+  text('limitLabel','每期最多 '+(r.maxItems||'—')+' 篇');
+  text('issueCount',issues.length+' 期');
+}
+function field(obj,key,title,type='text',options={}){
+  const label=el('label',title), node=el(type==='select'||type==='textarea'?type:'input');
+  node.setAttribute('aria-label',title);
+  if(node.tagName==='INPUT')node.type=type==='words'?'text':type;
+  if(type==='select'){
+    for(const [id,name] of Object.entries(options))node.add(new Option(name,id));
+  }else if(type==='number'){
+    node.min=options.min??1;node.max=options.max??100;node.step=1;
+  }else if(type==='textarea')node.rows=options.rows||2;
+  if(options.maxLength)node.maxLength=options.maxLength;
+  if(type==='checkbox'){
+    label.className='check';node.checked=obj[key];label.prepend(node);
+  }else{
+    node.value=Array.isArray(obj[key])?obj[key].join('，'):obj[key];
+    label.append(node);
+  }
+  node.addEventListener('input',()=>{
+    obj[key]=type==='checkbox'?node.checked:type==='number'?node.valueAsNumber:type==='words'||options.list?split(node.value):node.value;
+    preview();
+  });
+  return label;
+}
+function row(a,b){const n=el('div','','row');n.append(a,b);return n}
+function action(label,cls,fn){const b=el('button',label,cls);b.type='button';b.onclick=fn;return b}
+function records(key){
+  const container=$(key), list=config[key],topic=key==='interests',name=topic?'栏目':'来源';
+  container.replaceChildren(el('p',topic?'每个栏目可设多个关键词，用逗号分隔。标识只用小写字母、数字和连字符，以字母开头。':'填写公开出处及本地数据文件。相对路径以配置文件所在目录为准，网页地址仅作署名。','hint'));
+  list.forEach((item,i)=>{
+    const box=el('div','','group');
+    const del=action('删除','remove',()=>{list.splice(i,1);records(key);preview()});
+    del.disabled=list.length===1;del.setAttribute('aria-label','删除'+name+' '+(i+1));
+    box.append(row(el('b',name+' '+(i+1)),del),row(field(item,'name',name+'名称'),field(item,'id','唯一标识')));
+    if(topic){
+      box.append(field(item,'keywords','关键词','textarea',{list:true}),field(item,'limit','每期上限','number'));
+    }else{
+      box.append(field(item,'url','公开网址','url'),field(item,'file','本地文件'),row(field(item,'format','文件格式','select',{json:'JSON',rss:'RSS',atom:'Atom'}),field(item,'enabled','启用','checkbox')));
+    }
+    container.append(box);
+  });
+  const add=action('＋ 添加'+name,'add',()=>{
+    let n=list.length+1;
+    while(list.some(e=>e.id===key+'-'+n))n++;
+    const id=key+'-'+n;
+    list.push(topic?{id,name:'',keywords:[],limit:2}:{id,name:'',url:'',format:'json',file:id+'.json',enabled:true});
+    records(key);preview();container.querySelector('.group:last-of-type input').focus();
+  });
+  add.disabled=list.length>=32;
+  container.append(add);
+}
+function render(){
+  const {brand,theme,curation:r,publish}=config;
+  $('brand').replaceChildren(field(brand,'name','日报名称','text',{maxLength:120}),field(brand,'byline','署名','text',{maxLength:120}),field(brand,'description','一句话介绍','textarea',{maxLength:512}));
+  $('accent').value=$('picker').value=theme.accent;
+  records('interests');records('sources');
+  $('curation').replaceChildren(
+    row(field(r,'minScore','最低评分 · 0–100','number',{min:0}),field(r,'lookbackDays','回看天数 · 1–365','number',{max:365})),
+    row(field(r,'maxItems','每期总篇数上限','number'),field(r,'perSource','单一来源上限','number')),
+    field(r,'order','优先顺序','select',{score:'高分优先',latest:'最新优先'}),
+    field(r,'exclude','排除词 · 逗号分隔','words'),
+    field(r,'requireApproval','只选人工通过的稿件','checkbox'),
+    field(r,'requireWhyRead','要求独立的推荐理由','checkbox'),
+    el('p','RSS 和 Atom 原始条目默认评分为 50，未获人工通过且没有推荐理由。在 JSON 中补充审阅信息后再筛选，或根据需要调整规则。','hint'));
+  $('publish').replaceChildren(field(config,'issues','日期 · 从早到晚，逗号分隔','textarea',{list:true}),field(publish,'baseUrl','发布根地址','url'),el('p','格式为 YYYY-MM-DD。网址可带子目录，仅用于生成链接。不要写入令牌、账户或密码。','hint'));
+  preview();
+}
+function validate(c){
+  function check(ok,msg){if(!ok)throw Error(msg)}
+  function fields(obj,sample,name){
+    check(obj&&typeof obj==='object'&&!Array.isArray(obj)&&JSON.stringify(Object.keys(obj).sort())===JSON.stringify(Object.keys(sample).sort()),name+'字段不完整或含未知字段');
+  }
+  function str(v,n=120){return typeof v==='string'&&v.trim()&&[...v].length<=n&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ud800-\udfff\ufffe\uffff]/u.test(v)}
+  const num=(v,lo=1,hi=100)=>Number.isInteger(v)&&v>=lo&&v<=hi;
+  function words(v,min=1){return Array.isArray(v)&&num(v.length,min)&&v.every(w=>str(w,128)&&!/[，,\n]/.test(w))&&new Set(v.map(w=>w.trim().toLowerCase())).size===v.length}
+  function address(value,base=false){
+    if(!str(value,4096)||!/^https?:\/\/[^/?#]+/i.test(value)||/[\s\\<>"']/.test(value))return false;
+    const authority=value.split('/')[2].split(/[?#]/)[0];
+    if(/[%@]|:$/.test(authority))return false;
+    let u;try{u=new URL(value)}catch{return false}
+    if(!u.hostname||u.username||u.password||u.port==='0')return false;
+    if(!u.hostname.startsWith('[')&&!u.hostname.replace(/\.$/,'').split('.').every(v=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(v)))return false;
+    if([...u.searchParams.keys()].some(k=>/^(access_token|token|key|api_key|apikey|password|signature|x-amz-signature|auth|secret|auth_token)$/i.test(k)))return false;
+    return !base||/^https?:\/\/[^/?#]+(?:\/[A-Za-z0-9_-]+)*\/?$/i.test(value);
+  }
+  fields(c,initial,'配置');check(c.version===1,'仅支持第 1 版配置');
+  const {brand,theme,interests,sources,curation:r,publish,issues}=c;
+  fields(brand,initial.brand,'品牌');check(str(brand.name)&&str(brand.byline)&&str(brand.description,512),'请填写日报名称、署名和介绍，名称与署名最多 120 字，介绍最多 512 字');
+  fields(theme,initial.theme,'主题');check(['paper','mint','night'].includes(theme.style)&&typeof theme.accent==='string'&&colorRx.test(theme.accent),'请选择主题，并输入 # 加六位十六进制颜色');
+  for(const [list,sample,name] of [[interests,initial.interests[0],'栏目'],[sources,initial.sources[0],'来源']]){
+    check(Array.isArray(list)&&num(list.length,1,32),name+'数量应为 1 至 32 个');
+    const ids=new Set();
+    list.forEach((x,i)=>{
+      const label=name+' '+(i+1);
+      fields(x,sample,label);
+      check(str(x.name),label+' 名称应为 1 至 120 个字符');
+      check(typeof x.id==='string'&&/^[a-z][a-z0-9-]{0,39}$/.test(x.id)&&!ids.has(x.id),label+' 标识应唯一且不超过 40 位，以小写字母开头，只含小写字母、数字和连字符');
+      ids.add(x.id);
+      if(name==='栏目'){
+        check(words(x.keywords)&&num(x.limit),label+' 的关键词应非空且不重复，每期上限为 1 至 100');
+      }else{
+        check(address(x.url),label+' 需要不含登录信息的 HTTP 或 HTTPS 网址');
+        check(str(x.file,512)&&!/[\\:]/.test(x.file)&&x.file.split('/').every(s=>s&&s!=='.'&&s!=='..'),label+' 的文件应为安全的相对路径');
+        check(['json','rss','atom'].includes(x.format)&&typeof x.enabled==='boolean',label+' 格式或启用标记无效');
+      }
+    });
+  }
+  check(sources.some(s=>s.enabled),'请至少启用一个来源');
+  fields(r,initial.curation,'策展');
+  check(num(r.minScore,0)&&num(r.lookbackDays,1,365)&&num(r.maxItems)&&num(r.perSource),'请检查策展规则，评分 0–100，天数 1–365，篇数 1–100，均为整数');
+  check(typeof r.requireApproval==='boolean'&&typeof r.requireWhyRead==='boolean'&&['score','latest'].includes(r.order)&&words(r.exclude,0),'请检查策展规则，排除词不能重复');
+  fields(publish,initial.publish,'发布地址');check(address(publish.baseUrl,true),'请输入 HTTP(S) 根地址，子路径只用字母、数字、下划线和连字符，不含查询或片段');
+  check(Array.isArray(issues)&&num(issues.length,1,366)&&issues.every((d,i)=>{
+    if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d)||d.startsWith('0000')||(i&&d<=issues[i-1]))return false;
+    const day=new Date(d+'T00:00:00Z');
+    return Number.isFinite(day.valueOf())&&day.toISOString().slice(0,10)===d;
+  }),'请按升序填写 1 至 366 个不重复的日期，格式为 YYYY-MM-DD');
+}
+for(const b of document.querySelectorAll('.theme'))b.onclick=()=>{config.theme.style=b.dataset.style;preview()};
+$('picker').oninput=e=>{$('accent').value=config.theme.accent=e.target.value;preview()};
+$('accent').oninput=e=>{const val=config.theme.accent=e.target.value;if(colorRx.test(val))$('picker').value=val;preview()};
+$('help').onclick=()=>$('guide').showModal();
+$('dismiss').onclick=()=>$('guide').close();
+$('edit').onclick=()=>mobile(false);
+$('read').onclick=()=>mobile(true);
+$('wide').onclick=()=>width(false);
+$('narrow').onclick=()=>width(true);
+$('form').onsubmit=e=>e.preventDefault();
+$('reset').onclick=()=>{
+  if(confirm('还原为示例设置？当前未下载的改动会丢失。')){
+    config=JSON.parse(JSON.stringify(initial));render();document.querySelector('aside').scrollTop=0;note('已还原示例设置');
+  }
+};
+$('save').onclick=()=>{
+  try{
+    validate(config);
+    const blob=new Blob([JSON.stringify(config,null,2)+'\n'],{type:'application/json'});
+    if(blob.size>262144)throw Error('配置超过 256 KiB，请减少条目');
+    const a=el('a');a.href=URL.createObjectURL(blob);a.download='my-daily.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    note('请将配置与本地来源文件放在一起，按使用说明构建日报。');
+  }catch(e){note(e.message,true)}
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';
+  try{
+    if(file.size>262144)throw Error('配置超过 256 KiB');
+    const imported=JSON.parse(await file.text());validate(imported);
+    if(JSON.stringify(initial)!==JSON.stringify(config)&&!confirm('导入后将替换当前设置，是否继续？'))return;
+    config=imported;render();note('已导入本地配置。');
+  }catch(err){note(err instanceof SyntaxError?'无法解析 JSON，请检查文件格式':err.message,true)}
+};
+draw();render();
+</script>
+</body>
+</html>

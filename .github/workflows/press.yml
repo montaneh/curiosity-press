@@ -1,0 +1,138 @@
+name: Curiosity Press
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - press.json
+      - paper.json
+      - issues/*.json
+      - themes/**
+      - modules/**
+  workflow_dispatch:
+    inputs:
+      collect:
+        description: Collect feeds from automation.json before publishing
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    - cron: '23 0 * * *'
+
+permissions: {}
+
+# Keep an active edition intact while a newer run waits.
+concurrency:
+  group: press-pages-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'schedule' || vars.PRESS_AUTO == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      revision: ${{ steps.archive.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check for a configured paper at the tip of main
+        id: paper
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [[ ! -f press.json && ! -f paper.json ]]; then
+            echo '::notice::Add press.json or paper.json on main to publish.'
+            exit 0
+          fi
+          if [[ "$EVENT" == schedule && ! -f automation.json ]]; then
+            echo '::notice::Scheduled collection requires automation.json.'
+            exit 0
+          fi
+          tip=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$tip" != "$GITHUB_SHA" ]]; then
+            echo '::notice::A newer commit is on main. Run again from main.'
+            exit 0
+          fi
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+
+      - uses: actions/configure-pages@v5
+        id: pages
+        if: steps.paper.outputs.ready == 'true'
+
+      - name: Import the reviewed edition
+        if: steps.paper.outputs.ready == 'true'
+        run: |
+          if [[ -f press.json ]]; then
+            python3 -B -m curiosity.press import press.json --root .
+          fi
+          mkdir -p issues
+
+      - name: Collect a new edition
+        if: >-
+          steps.paper.outputs.ready == 'true' &&
+          (github.event_name == 'schedule' ||
+           (github.event_name == 'workflow_dispatch' && inputs.collect))
+        env:
+          PRESS_AI_URL: ${{ secrets.PRESS_AI_URL }}
+          PRESS_AI_MODEL: ${{ secrets.PRESS_AI_MODEL }}
+          PRESS_AI_KEY: ${{ secrets.PRESS_AI_KEY }}
+        run: python3 -B -m curiosity.automation --settings automation.json --output issues --history issues
+
+      - name: Build and validate the public files
+        if: steps.paper.outputs.ready == 'true'
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: python3 -B -m curiosity.press build --root . --output out --base-url "$BASE_URL"
+
+      - name: Save only the validated newspaper and dated editions
+        id: archive
+        if: steps.paper.outputs.ready == 'true'
+        run: |
+          git add -- paper.json issues/????-??-??.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Archive Curiosity Press edition'
+            git push origin HEAD:refs/heads/main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.archive.outputs.revision != ''
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.revision != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Skip stale deployments, including delayed environment approvals
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.build.outputs.revision }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$current" == "$EXPECTED" ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::notice::A newer commit is on main. Run again from main.'
+          fi
+      - uses: actions/deploy-pages@v4
+        id: publish
+        if: steps.check.outputs.ready == 'true'

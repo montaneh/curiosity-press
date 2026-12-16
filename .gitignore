@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.env*
+*.sqlite*
+*.db
+out*/
+private/
+local/
+examples/my-*.json
+*.log
+*.pem
+*.key
+*.zip
+node_modules/

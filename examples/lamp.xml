@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>夜行通讯</title><id>https://lamps.example.net/</id><updated>2026-12-16T03:00:00Z</updated>
+<author><name>夜行通讯编辑组</name></author>
+<entry><title>给路灯加一圈纸做的灯罩</title>
+<id>https://lamps.example.net/shade</id><link href="https://lamps.example.net/shade"/>
+<updated>2026-12-16T03:00:00Z</updated>
+<summary>在小比例街景里，纸圈挡住了原本射进二楼窗户的光线。墙上暗了，桌面上的小路依旧清楚。</summary></entry>
+</feed>

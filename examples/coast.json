@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "潮汐观察报",
+    "byline": "小岛编辑部",
+    "description": "沿着海岸，记录自然与城市的细小变化。"
+  },
+  "publish": {
+    "baseUrl": "https://press.example.org/coast/"
+  },
+  "theme": {
+    "style": "paper",
+    "accent": "#006b60"
+  },
+  "issues": [
+    "2026-12-15",
+    "2026-12-16"
+  ],
+  "interests": [
+    {
+      "id": "shore",
+      "name": "海岸生态",
+      "keywords": [
+        "潮池",
+        "海岸",
+        "海草"
+      ],
+      "limit": 2
+    },
+    {
+      "id": "city",
+      "name": "城市设计",
+      "keywords": [
+        "步道",
+        "街道",
+        "码头"
+      ],
+      "limit": 2
+    }
+  ],
+  "sources": [
+    {
+      "id": "station",
+      "name": "潮间带手记",
+      "url": "https://station.example.org/",
+      "format": "json",
+      "file": "station.json",
+      "enabled": true
+    },
+    {
+      "id": "studio",
+      "name": "街角制图室",
+      "url": "https://studio.example.org/",
+      "format": "json",
+      "file": "studio.json",
+      "enabled": true
+    }
+  ],
+  "curation": {
+    "minScore": 60,
+    "lookbackDays": 3,
+    "maxItems": 4,
+    "perSource": 2,
+    "requireApproval": true,
+    "requireWhyRead": true,
+    "exclude": [
+      "推广"
+    ],
+    "order": "score"
+  }
+}

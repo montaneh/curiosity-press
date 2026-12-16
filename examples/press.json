@@ -1,0 +1,55 @@
+{
+  "paper": {
+    "name": "潮汐观察报",
+    "byline": "小岛编辑部",
+    "description": "沿着海岸，记录自然与城市的细小变化。",
+    "baseUrl": "https://press.example.org/coast/",
+    "style": "paper",
+    "accent": "#08675d",
+    "theme": "folio",
+    "modules": [
+      "spotlight",
+      "reading-list"
+    ],
+    "support": null
+  },
+  "issue": {
+    "date": "2026-12-16",
+    "articles": [
+      {
+        "title": "潮水退去，台阶留下了什么？",
+        "date": "2026-12-16",
+        "source": "潮间带手记",
+        "sourceUrl": "https://station.example.org/",
+        "url": "https://station.example.org/steps",
+        "section": "海岸生态",
+        "summary": "海堤上的第七级台阶，背阴处的青苔比向阳面多爬了两道石缝。观察员连续一周在退潮后沿堤描下水痕，画出一张随日照改变的潮线图。",
+        "whyRead": "把不同日期的轮廓叠在一起，会发现青苔边界并不总跟着涨潮线走。下次经过同一段海堤，不妨也记下阴影落在哪里。",
+        "note": {
+          "title": "观察笔记 · 怎样区分潮水和雨水？",
+          "text": "选两组高度接近的台阶，一组向阳，一组背阴。每天在退潮后同一时刻拍照，用同一条石缝作参照。\n\n记下过去一天有没有降雨。即使潮线高度相同，阴影、石材和水汽也可能改变青苔的分布。一周观察只能帮助提出问题。"
+        }
+      },
+      {
+        "title": "旧码头的木板换了方向",
+        "date": "2026-12-15",
+        "source": "街角制图室",
+        "sourceUrl": "https://studio.example.org/",
+        "url": "https://studio.example.org/planks",
+        "section": "城市设计",
+        "summary": "沿岸铺设的木板改成横铺。第一场雨后，积水从靠近栏杆的一条长线，变成了散落在木板端头的小水洼。",
+        "whyRead": "沿同一排钉孔比较前后两次记录，可以区分铺设方法的变化和拍摄角度的变化。"
+      },
+      {
+        "title": "晚班渡轮靠岸前的四十秒",
+        "date": "2026-12-16",
+        "source": "声音地图",
+        "sourceUrl": "https://sound.example.net/",
+        "url": "https://sound.example.net/ferry",
+        "section": "声音档案",
+        "summary": "两只麦克风分别放在候船室与浮桥边。旅客先听到缆绳摩擦的声音，随后才听见广播，脚步声在两者之间密集起来。",
+        "whyRead": "只看码头的平面图很难发现人们从什么时候开始排队。把脚步声和广播放在同一条时间线上，能为导向设计补上一条线索。"
+      }
+    ]
+  }
+}
