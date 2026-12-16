@@ -59,7 +59,7 @@ If nothing qualifies, no empty edition is created. Check **备稿进度** for fa
 You can have one pending draft and one approved edition per local date. After midnight, save a private copy of an expired draft, discard it and prepare today's issue. Approval freezes the issue. Finish delivery and verification before starting the next issue on a Fork.
 
 - **已归档，待重送** means that the local issue is safe and the remote result is uncertain. Check your Fork and Actions before retrying. Select **重新发送已确认版本** for the unchanged version on the same day. If the branch or date changed, use **重新核对发布计划** and review again.
-- **已送出，待校验** means the push succeeded and verification is pending. Use **校验线上版本** and open the live site. If deployment failed or was skipped, verify the current commit and run the Curiosity Press workflow on `main` with `collect` unchecked, then verify again. See [delivery and retries](DELIVERY.md).
+- **已送出，待校验** means the push succeeded and verification is pending. Use **校验线上版本** and open the reader URL shown next to **读者网址**. If deployment failed or was skipped, verify the current commit and run the Curiosity Press workflow on `main` with `collect` unchecked, then verify again. See [delivery and retries](DELIVERY.md).
 
 ## Keep or move your paper
 
@@ -67,6 +67,7 @@ Open **历史归档 → 检索文章与私人阅读笔记** to search the full t
 
 | Download | Contents and use |
 |---|---|
+| **下载最新一期 press.json** | On an unbound local paper, export only the last confirmed edition and the public paper settings from that approval. Use the [publishing guide](https://montaneh.github.io/curiosity-press/#publish) for a manual upload. This excludes previous issues, pending drafts, private notes and source reports. |
 | **下载已出刊网站 ZIP** | All locally approved issues as a static website. Verify the public base URL, rights and content before sharing or uploading the extracted site to your own host. |
 | **下载完整私人备份** | Private settings, approved issue history, source reports, personal notes, the last paper settings and any ordinary saved draft with its coverage and feedback. Store securely outside any public repository. Never upload this file as a site or send it to an AI. |
 

@@ -4,6 +4,10 @@
 
 For recurring editions use the [private newsroom](NEWSROOM.md). Start it with Python 3.10+ using `Start.command`, `Start.bat` or `python3 -B -m curiosity.newsroom --open`. Configure your interests, sources and editorial rules once. A scheduled local Agent or an approved feed reader can deliver drafts for review. Approve a specific issue to archive it locally or push to your configured personal Fork. Keep your backup and reading notes private.
 
+## Publish a finished issue
+
+[Open the publishing guide](https://montaneh.github.io/curiosity-press/#publish) and enter your GitHub username to generate shortcuts to your Fork’s setup, upload and deployment status pages. For an unbound local paper, use **历史归档 → 下载最新一期 press.json**. This file contains only the last confirmed issue and its publication settings. Upload it following step 3 below. Once **deploy** succeeds, open **Settings → Pages → Visit site** and share that URL. For the next issue, upload the same filename with a new date. For a bound newsroom, approve directly in the local desk and skip manual uploads. Never upload the private backup.
+
 ## Other ways to publish
 
 [Open the editor](https://montaneh.github.io/curiosity-press/) · [Read a fictional multi-issue paper](https://montaneh.github.io/curiosity-press/sample/)

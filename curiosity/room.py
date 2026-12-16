@@ -146,6 +146,21 @@ class Room:
             require(record and (digest is None or record[0] == digest), "当前版本已更新，请重新打开。")
             return record[1]
 
+    def public_packet(self, digest):
+        """Export one local edition for a manual upload. Never include draft or profile fields."""
+        s = self.load()
+        last = s["release"]
+        require(not self.target and not s["demo"] and last and s["history"],
+                "只有在本机归档的正式报纸可以下载单期定稿。")
+        require(last["receipt"]["sha256"] == digest, "最新一期已经改变，请刷新并核对日期。")
+        # A new profile or an ongoing revision must not change an earlier sign-off.
+        packet = dict(paper=last["paper"], issue=s["history"][-1])
+        require(last["receipt"] == receipt(s["history"], press.compile_site(last["paper"], s["history"])),
+                "归档版本与当前构建不一致，请核对原版网站。")
+        body = (pack(packet) + "\n").encode()
+        require(len(body) <= press.MAX_BYTES, "本期超过单个稿件大小限制，请使用网站 ZIP。")
+        return body
+
     def state(self):
         s = self.load()
         today = self.clock().date().isoformat()

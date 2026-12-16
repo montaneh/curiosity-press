@@ -59,10 +59,16 @@ ui.portable.onclick();
 assert.equal(downloaded.type,'application/zip');
 ui.owner.value='another-editor';
 ui.owner.oninput();
+assert.equal(ui.directions.children[0].href,'https://github.com/another-editor/curiosity-press/actions');
+assert.equal(ui.directions.children[1].href,'https://github.com/another-editor/curiosity-press/settings/pages');
 assert.equal(ui.directions.children[2].href,'https://github.com/another-editor/curiosity-press/upload/main');
-ui.owner.value='somebody/other';
-ui.owner.oninput();
-assert.equal(ui.directions.children.length,0);
+assert.equal(ui.directions.children[3].href,'https://github.com/another-editor/curiosity-press/actions/workflows/press.yml');
+assert.equal(ui.siteAddress.children[0].href,'https://another-editor.github.io/curiosity-press/');
+for(const invalid of ['somebody/other','montaneH','wrong--owner','https://example.org','']){
+  ui.owner.value=invalid;
+  ui.owner.oninput();
+  assert.equal(ui.directions.children.length,0);
+}
 ui.save.onclick();
 assert.equal(filename,'press.json');
 (async()=>{

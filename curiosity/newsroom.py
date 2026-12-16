@@ -82,6 +82,9 @@ class ReaderDesk(BaseHTTPRequestHandler):
                 return self.respond(pack(room.backup()).encode(), download="curiosity-room-private.json")
             if self.path == "/site.zip":
                 return self.respond(room.artifact("site"), "application/zip", download="newspaper.zip")
+            packet = re.fullmatch(r"/edition/([a-f0-9]{64})/press\.json", self.path)
+            if packet:
+                return self.respond(room.public_packet(packet.group(1)), download="press.json")
             match = re.fullmatch(r"/(proof|site)/([a-f0-9]{64})/([A-Za-z0-9_./-]+)", self.path)
             if match:
                 kind, digest, name = match.groups()

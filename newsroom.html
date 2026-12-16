@@ -75,6 +75,8 @@ main>section{padding:clamp(22px,3.1vw,44px) 0}
 .box{border-top:2px solid var(--ink);background:var(--wash);padding:20px 22px;margin:16px 0}
 #delegateBox{margin-bottom:28px}
 #delegateBox .between{align-items:flex-start}
+.publication p:last-child{margin-bottom:0}
+.webLinks{display:grid;gap:6px;margin-top:12px;justify-items:start}
 #revision{border-top:1px solid var(--rule);padding:12px 0}
 #revision[open]{padding-bottom:18px}
 #revision summary{color:var(--pine)}
@@ -390,6 +392,7 @@ body:has(dialog[open]){overflow:hidden}
   </div>
   <div class="split">
     <div>
+      <div id="archiveRelease"></div>
       <details class="box" id="reading">
         <summary>检索文章与私人阅读笔记</summary>
         <input id="findText" type="search" aria-label="检索已刊文章和私人笔记" maxlength="300" placeholder="搜标题、正文、日期、来源或笔记">
@@ -703,6 +706,27 @@ function feedControls(container){
     container.append(button('暂停自动备稿',()=>post('enable',{enabled:false}),'flat'));
   }
 }
+function webLinks(target){
+  const reader='https://'+target.split('/')[0]+'.github.io/curiosity-press/';
+  const links=el('div','','webLinks');
+  links.append(el('b','读者网址'),link(reader,reader,'flat',true),
+    link('查看 Actions 状态 ↗','https://github.com/'+target+'/actions','flat',true));
+  return links;
+}
+function offerPublication(root,id){
+  const s=state;
+  if(s.target||s.demo||!s.receipt)return;
+  const panel=el('div','','box publication');
+  const packet=link('下载最新一期 press.json','/edition/'+s.receipt.sha256+'/press.json','act approved');
+  packet.id=id;packet.download='press.json';
+  const tools=el('div','','tools');
+  tools.append(packet,link('按步骤发布网站 ↗','https://montaneh.github.io/curiosity-press/#publish','flat',true));
+  panel.append(row(el('h3','把这份报纸公开给读者'),el('small',s.receipt.date)),
+    el('p','下载不会公开。文件只含最新确认的一期和当时的刊物设置。'),
+    tools,el('p','首次请按向导 Fork 项目并上传 press.json。下一期用新的出刊日期，文件名不变。','muted'),
+    el('p','历史归档中的网站 ZIP 含全部已归档期次。切勿上传私人备份。','muted'));
+  root.append(panel);
+}
 function resultSection(){
   const s=state,root=$('result');
   root.hidden=false;root.replaceChildren();
@@ -716,13 +740,17 @@ function resultSection(){
   }else{
     buttons.append(button(s.target?'校验线上版本':'校验本机版本',()=>post('verify'),'primary'));
   }
-  if(s.target&&s.status!=='unsent'){
-    buttons.append(link('打开线上站点 ↗','https://'+s.target.split('/')[0]+'.github.io/curiosity-press/','flat',true));
-  }
-  const note=s.target?'发布目标 · '+s.target:'此版本保存在本机，未上传到外部站点。';
+  const note=s.target?({
+    sent:'已送至 GitHub，尚未通过线上校验。可在 Actions 查看部署进度。',
+    unsent:'尚未确认 GitHub 收到本期。请先查看 Actions 状态。',
+    verified:'已核对线上版本、首页、当期正文和订阅。可以分享读者网址了。',
+    released:'本机已归档，尚未核对线上版本。'
+  })[s.status]:'此版本保存在本机，未上传到外部站点。';
   root.append(title,el('p',note));
   if(s.receipt)root.append(el('div',s.receipt.date+' · '+s.receipt.count+' 篇 · 网站校验码 '+s.receipt.sha256.slice(0,12),'muted'));
+  if(s.target)root.append(webLinks(s.target));
   root.append(buttons);
+  offerPublication(root,'latestPacket');
 }
 function renderToday(){
   const s=state,p=s.profile,d=s.draft;
@@ -735,7 +763,7 @@ function renderToday(){
   $('issueButtons').replaceChildren();
   $('reminders').replaceChildren();
   $('next').hidden=!!d||s.demo||['unsent','sent'].includes(s.status);
-  $('result').hidden=!!d;
+  resultSection();
   renderCoverage(d?.coverage||s.coverage);
   dirty=false;working=null;
   if(d){
@@ -753,6 +781,7 @@ function renderToday(){
     $('version').textContent='版本 '+d.digest.slice(0,12)+' · '+d.issue.date;
     $('destination').classList.toggle('warn',!!s.target);
     $('destination').textContent=s.target?'公开目标 · '+s.target+'\n确认后会使用本机 Git 凭据推送到公开仓库，触发网站部署。':'本机归档 · 仅生成本机网站\n不会推送到公开仓库。';
+    if(s.target)$('destination').append(webLinks(s.target));
     if(s.target&&d.plan){
       $('destination').append(el('div','main 基线 · '+d.plan.base.slice(0,10)));
       const names=el('ul','','list');
@@ -767,7 +796,6 @@ function renderToday(){
     }else $('reminders').append(el('div','请自行核实原始来源、事实与使用授权。','muted'));
     renderStories();
   }else{
-    resultSection();
     $('nextTitle').textContent=s.history.length?'准备下一期':'开始第一期';
     $('agent').hidden=p.mode!=='agent'||!s.prompt;
     $('collector').hidden=p.mode==='agent'&&!!s.prompt;
@@ -825,6 +853,8 @@ function renderHistory(){
   const s=state;
   $('archiveIntro').textContent='本机已保存 '+s.history.length+' 期。网站下载只包含已确认的内容。';
   $('past').replaceChildren();$('archiveTools').replaceChildren();
+  $('archiveRelease').replaceChildren();
+  offerPublication($('archiveRelease'),'archivePacket');
   $('reading').hidden=!s.history.length;
   if(!s.history.length){
     $('reading').open=false;$('findText').value='';$('onlyNotes').checked=false;$('readingResults').replaceChildren();

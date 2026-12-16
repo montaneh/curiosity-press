@@ -63,6 +63,44 @@ async function save(page,selector,folder){
   await download.saveAs(dest);
   return dest;
 }
+const guide='https://montaneh.github.io/curiosity-press/#publish';
+async function downloadEdition(page,home,section,id){
+  const link=page.locator(section+' #'+id);
+  assert.equal(await link.textContent(),'下载最新一期 press.json');
+  const url=await link.getAttribute('href');
+  assert.ok(url.startsWith(page.url()+'edition/'));
+  assert.match(url.slice(page.url().length),/^edition\/[a-f0-9]{64}\/press\.json$/);
+  const wizard=page.locator(section).getByRole('link',{name:'按步骤发布网站 ↗'});
+  assert.equal(await wizard.getAttribute('href'),guide);
+  assert.match(await wizard.getAttribute('rel'),/noreferrer/);
+  const file=await save(page,'#'+id,home);
+  assert.equal(path.basename(file),'press.json');
+  return JSON.parse(fs.readFileSync(file,'utf8'));
+}
+async function localState(page){
+  const response=await page.request.get(page.url()+'api/state',{headers:{'X-Press-Desk':'1'}});
+  return response.json();
+}
+// Check the public-target UI with synthetic responses only. Never bind, push or follow links.
+async function boundView(page,pending){
+  const target='synthetic-editor/curiosity-press';
+  const released=await localState(page);
+  let mock;
+  await page.route('**/api/state',route=>route.fulfill({json:mock}));
+  for(const status of ['pending','unsent','sent','verified']){
+    mock={...(status==='pending'?pending:released),target,status};
+    await page.reload();
+    const area=page.locator(status==='pending'?'#destination':'#result');
+    await area.getByText('读者网址',{exact:true}).waitFor();
+    assert.equal(await area.getByText('查看 Actions 状态 ↗').getAttribute('href'),'https://github.com/'+target+'/actions');
+    const reader='https://synthetic-editor.github.io/curiosity-press/';
+    assert.equal(await area.getByText(reader).getAttribute('href'),reader);
+    assert.equal(await page.locator('a[href$="/press.json"], a[href="'+guide+'"]').count(),0);
+    if(status==='sent')assert.match(await area.textContent(),/尚未通过线上校验/);
+    if(status==='verified')assert.match(await area.textContent(),/已核对线上版本/);
+    await width(page);
+  }
+}
 async function preview(page,headline){
   const [proof]=await Promise.all([page.context().waitForEvent('page'),page.click('#proofLink')]);
   await proof.locator('main').waitFor();
@@ -155,6 +193,7 @@ async function demo(page,home){
   assert.equal(await first.locator('h3').textContent(),edited);
   await preview(page,edited);
   await approve(page);
+  assert.equal(await page.locator('a[href$="/press.json"], a[href="'+guide+'"]').count(),0);
   await page.click('[data-page=history]');
   await capture(page,'archive');
   assert.equal(await page.locator('#past .sub').count(),2);
@@ -251,8 +290,13 @@ async function handoff(page,home){
   await page.locator('#articles h3',{hasText:updated}).waitFor();
   assert.ok(await page.isHidden('#waiting'));
   await preview(page,updated);
+  assert.equal(await page.locator('a[href$="/press.json"]').count(),0);
+  const pending=await localState(page);
   await approve(page);
   assert.equal(cli(home,'status').status,'verified');
+  await capture(page,'release');
+  const edition=await downloadEdition(page,home,'#result','latestPacket');
+  assert.deepEqual(edition.issue,packet.issue);
   // The sample's private notes and last filter must not affect the user's first issue.
   await page.click('[data-page=history]');
   await page.click('#reading > summary');
@@ -261,6 +305,21 @@ async function handoff(page,home){
   await page.locator('#readingResults summary',{hasText:updated}).waitFor();
   assert.equal(await page.locator('#readingResults summary').count(),articles.length);
   for(const field of await page.locator('#readingResults textarea').all())assert.equal(await field.inputValue(),'');
+  const story=page.locator('#readingResults details',{hasText:updated});
+  await story.locator('summary').click();
+  await story.getByRole('textbox').fill(privateNote);
+  await story.getByText('保存笔记').click();
+  await page.locator('#message',{hasText:'已保存到本机'}).waitFor();
+  const backup=JSON.parse(fs.readFileSync(await save(page,'a[download][href$="backup.json"]',home),'utf8'));
+  assert.equal(backup.notes[articles[0].url],privateNote);
+  assert.deepEqual(edition,{paper:backup.lastPaper,issue:backup.history.at(-1)});
+  const archived=await downloadEdition(page,home,'#history','archivePacket');
+  assert.deepEqual(archived,edition);
+  for(const text of [marker,profile.interests,profile.rules,feedback]){
+    assert.ok(!JSON.stringify(archived).includes(text),'private editorial content in press.json');
+  }
+  await capture(page,'publish');
+  await boundView(page,pending);
 }
 (async()=>{
   const browser=await chromium.launch({...(process.env.PRESS_CHROME?{channel:'chrome'}:{}),env,

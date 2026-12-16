@@ -1,14 +1,16 @@
 """Private desk regressions. All source material and clocks are synthetic."""
 from contextlib import redirect_stderr, redirect_stdout
+from copy import deepcopy
 from datetime import datetime, timedelta
 from http.client import HTTPConnection
-from io import StringIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from curiosity import briefing, newsroom, press
 from curiosity.assignment import assignment
@@ -41,6 +43,97 @@ class PrivateRoom(unittest.TestCase):
 
     def submit(self):
         return self.act("submit", issue=self.issue, coverage=self.coverage)["draft"]
+
+    def packet_get(self, digest, room=None, token="session"):
+        """Exercise the real HTTP handler via an in-memory request, without a listener."""
+        server = SimpleNamespace(room=room or self.room, token="session", host="127.0.0.1:8765")
+        request = Mock()
+        path = f"/{token}/edition/{digest}/press.json"
+        request.makefile.return_value = BytesIO(
+            f"GET {path} HTTP/1.0\r\nHost: {server.host}\r\n\r\n".encode("ascii"))
+        response = BytesIO()
+        request.sendall.side_effect = response.write
+        newsroom.ReaderDesk(request, ("127.0.0.1", 50000), server)
+        headers, body = response.getvalue().split(b"\r\n\r\n", 1)
+        code = int(headers.split()[1])
+        if code == 200:
+            self.assertIn(b"Content-Type: application/json", headers)
+            self.assertIn(b'Content-Disposition: attachment; filename="press.json"', headers)
+            self.assertIn(b"Cache-Control: no-store", headers)
+        return code, body
+
+    def assert_packet_refused(self, digest, room=None):
+        with self.assertRaises(Problem):
+            (room or self.room).public_packet(digest)
+        status, body = self.packet_get(digest, room)
+        self.assertIn(status, (403, 404))
+        self.assertNotIn(b'"articles"', body)
+
+    def test_public_packet_requires_current_local_approval_and_session(self):
+        self.assert_packet_refused("0" * 64)
+        self.init()
+        draft = self.submit()
+        self.assert_packet_refused(draft["receipt"]["sha256"])
+        current = self.act("approve", digest=draft["digest"])["receipt"]["sha256"]
+        self.assert_packet_refused("f" * 64)
+        self.assert_packet_refused(draft["digest"])
+        self.assertEqual(self.packet_get(current, token="different-session")[0], 403)
+        self.assertEqual(self.packet_get(current)[0], 200)
+        bound = self.open("bound", target="reader/curiosity-press")
+        bound.restore(self.room.backup())
+        self.assert_packet_refused(bound.state()["receipt"]["sha256"], bound)
+        demo = self.open("demo")
+        demo_draft = demo.change("demo", {"version": 0})["draft"]
+        s = demo.change("approve", {"version": 1, "digest": demo_draft["digest"]})
+        self.assert_packet_refused(s["receipt"]["sha256"], demo)
+
+    def test_public_packet_freezes_settings_and_restores_two_dates_for_pages(self):
+        self.init()
+        first = deepcopy(dict(paper=self.profile["paper"], issue=self.issue))
+        approved = self.act("approve", digest=self.submit()["digest"])
+        old = approved["receipt"]["sha256"]
+        raw = self.open().public_packet(old)
+        self.assertIsInstance(raw, bytes)
+        self.assertEqual(press.decode(raw), first)
+        self.assertEqual(self.packet_get(old), (200, raw))
+        self.room.annotate(dict(url=self.issue["articles"][0]["url"], previous="", note="PRIVATE NOTES"))
+        self.profile.update(interests="PRIVATE INTERESTS", rules="PRIVATE RULES")
+        self.profile["paper"]["name"] = "第二期新报头"
+        self.init()
+        self.assertEqual(self.open().public_packet(old), raw)
+        self.now += timedelta(days=1)
+        day = self.now.date().isoformat()
+        followup = dict(self.earlier["articles"][0], date=day, title="天亮以后的灯塔")
+        self.issue = dict(date=day, articles=[followup])
+        pending = self.submit()
+        self.assertEqual(self.packet_get(old), (200, raw))
+        self.assert_packet_refused(pending["receipt"]["sha256"])
+        second = self.act("approve", digest=pending["digest"])["receipt"]["sha256"]
+        self.assertNotEqual(old, second)
+        self.assert_packet_refused(old)
+        self.assertEqual(self.act("verify")["status"], "verified")
+        code, updated = self.packet_get(second)
+        self.assertEqual(code, 200)
+        self.assertEqual(updated, self.open().public_packet(second))
+        self.assertEqual(press.decode(updated), dict(paper=self.profile["paper"], issue=self.issue))
+
+        fork = self.root / "synthetic-pages"
+        fork.mkdir()
+        for count, (data, mark) in enumerate(((raw, old), (updated, second)), 1):
+            for private in (b"PRIVATE", b'"coverage"', b'"reports"', b'"history"', b'"notes"'):
+                self.assertNotIn(private, data)
+            packet = fork / "press.json"
+            packet.write_bytes(data)
+            self.assertTrue(press.ingest(fork, press.read(packet)))
+            self.assertFalse(press.ingest(fork, press.read(packet)))
+            editions = list(press.archive(fork))
+            self.assertEqual(len(editions), count)
+            self.assertEqual(editions[0], first["issue"])
+            files = press.compile_site(press.read(fork / "paper.json"), editions)
+            self.assertEqual(press.fingerprint(files), mark)
+            press.write_site(self.root / f"build-{count}", files)
+            self.assertNotIn(b"PRIVATE", b"".join(files.values()))
+        self.assertEqual(files, read_archive(self.room.artifact("site")))
 
     def test_demo_proof_survives_restart_and_becomes_exact_local_site(self):
         s = self.act("demo")

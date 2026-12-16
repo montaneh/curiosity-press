@@ -1,22 +1,46 @@
-# 出版第一期和第二期
+# 把做好的日报发布成网站
 
-**长期办报，想在审稿后直接发布？** 请先按[私人编辑部发布说明](DELIVERY.md)设置一次自己的 Fork。之后在本机确认即可。不要再上传单独的 `press.json`，也不要开启 `PRESS_AUTO`。检测到 `.press-approval.json` 时，部署要求本次构建和确认过的整站内容一致。下方是独立的手动方式。
+**[打开发布指南](https://montaneh.github.io/curiosity-press/#publish)**，填写 GitHub 用户名，就能看到自己的「设置 Pages」「上传定稿」「查看部署进度」和读者网址。这个工具只生成链接。你不需要把密码、密钥或私人设置交给它。
 
-## 无需安装，先做一期
+## 先找到你要发布的文件
 
-打开[在线编辑台](https://montaneh.github.io/curiosity-press/)，也可以先看[虚构多期样刊](https://montaneh.github.io/curiosity-press/sample/)。将办报指令发给自己的 AI，在「导入稿件」中粘贴回答。格式有误时，把[修正指令](INTAKE.md)发回原对话。
+| 你在哪里做的报纸 | 发布入口 | 读者能看到什么 |
+|---|---|---|
+| [网页编辑台](https://montaneh.github.io/curiosity-press/)或离线 desk.html | 导入 AI 回答，核对原文、署名和授权，点「即刻预览」，再点 **下载 press.json** | 按下文上传这一期，网站保留已上传的往期 |
+| 私人编辑部，只在本机归档 | 点「确认此版本并归档」并确认，打开「历史归档」，点 **下载最新一期 press.json** | 最新已确认的一期和确认时的刊物设置。没有上传过的旧刊不随文件公开 |
+| 私人编辑部，已绑定 GitHub | 在「今日审稿」预览并点 **确认并公开发布 → 确认公开发布**，等待「已校验」，打开读者网址 | 已确认的报纸和往期。直接按[绑定与核验说明](DELIVERY.md)操作，**不要再走手动上传流程** |
+| 已经有包含 `index.html` 的网站 ZIP | 跳到[用网站 ZIP 上线](#用网站-zip-上线) | ZIP 中的网页和资源会全部公开，请先检查 |
 
-核对原文和授权，选择「即刻预览」。用「下载 press.json」保留可编辑的稿件。只需要一期网站可直接[下载 ZIP 自行托管](PORTABLE.md)。这些操作都不会公开你的稿件。
+**请勿公开** `curiosity-room-private.json`、个人设置、来源核对报告、AI 回稿、账户信息或密钥。虚构示范供试读，先退出示范再用自己的资料办报。
 
-## GitHub Pages · 个人公开阅读站
+[查看发布向导截图](publish.jpg)
 
-1. [Fork 项目](https://github.com/montaneh/curiosity-press/fork) 到自己的 GitHub 账户。保留 main 为默认分支。打开自己仓库的 **Actions**，确认启用工作流。先检查其中授权的操作。
-2. 打开 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。仓库策略需允许 Actions 写入自己的 main 分支，以便保存历史文件。禁止直接推送的团队请采用下方静态托管方式。
-3. 打开 **Code → Add file → Upload files**。只上传审核过的 `press.json` 到 main 根目录并提交。**这个动作会公开文件并启动部署。** 不要上传私人兴趣原文、未采用的稿件、后台记录或密钥。公开 Git 历史可能长期留存，删除网页不能撤回历史。
-4. 在 **Actions → Curiosity Press** 查看运行结果。成功后从 deploy 的输出进入实际网址。工作流使用 Pages 给出的基地址生成订阅和规范链接，支持仓库子路径。对照刊名、日期、第一篇和最后一篇，点开原文、归档和 RSS。
-5. 下一期将上次的设置交给 AI，取一个新日期，再上传同名 press.json。工作流验证后保存 `paper.json` 和 `issues/YYYY-MM-DD.json`，只部署生成的 `out/`。失败时先看日志并核对已归档日期。部署失败但归档成功可在 main 手动重新运行工作流，不勾选 collect。
+## 首次设置 GitHub Pages
 
-第一次只想试版式时，建议先本地使用虚构样刊。Pages 构建会替换 baseUrl，公开测试请在刊名和正文中明确注明虚构。仓库默认不带根目录稿件，Fork 后不会替你发刊。
+1. 登录 GitHub，[创建自己的副本](https://github.com/montaneh/curiosity-press/fork)。在 **Owner** 选你自己的账号，仓库名保留 `curiosity-press`，点击 **Create fork**。确认页面左上角是你自己的用户名。项目已有工作流，只创建副本不会发布报纸。
+2. 进入自己的公开副本，打开 **Actions**，如果出现启用提示，检查工作流后允许运行。
+3. 打开 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。保留已有的发布工作流，不用创建新的模板。见 [GitHub 的 Pages 设置说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+
+## 每期上传一份定稿
+
+1. 在自己的副本点 **Code**，切换到 `main`。留在能看到 README.md 的最外层，点 **Add file → Upload files**。也可以从[发布指南](https://montaneh.github.io/curiosity-press/#publish)直达「上传定稿」。
+2. 只选审核过的 `press.json`。检查文件名没有变成 `press (1).json` 或 `press.json.txt`。核对目标账号、内容和署名，填写提交说明，选择直接提交到 `main` 并确认。**提交后文件会立即进入公开的 Git 历史，即使建站失败也可能被他人看到。** 若只能提议更改，需等它合并到 `main` 才能触发发布。[GitHub 上传文件说明](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
+3. 点 **Actions → Curiosity Press**，选择和刚才提交对应的运行。等 **build** 和 **deploy** 都成功。只看到测试通过或绿色的 **Verify editions**，还不能确定报纸已经上线。
+4. 到 **Settings → Pages → Visit site**，复制浏览器打开的报纸网址。默认是 `https://你的用户名.github.io/curiosity-press/`。用无痕窗口核对刊名、日期、头条、正文和往期，再分享给读者。[GitHub 网站访问说明](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+
+**下一期只重复这一节。** 使用新日期和新原文，把同名 `press.json` 更新到相同位置。系统保存 `paper.json` 和 `issues/YYYY-MM-DD.json`，网站地址保持不变。读者可以从首页找到往期。保留 `issues/`，无需手动改网站文件。GitHub Pages 构建会使用实际发布地址生成订阅和链接。
+
+**希望以后每期审完直接发？** 请在新建私人编辑部时按[首次绑定说明](DELIVERY.md)操作。现有本机编辑部不能直接补绑。已手动发布过的仓库需要先核对历史一致性，不能用空编辑部覆盖往期。绑定流程会检查 `.press-approval.json`，请勿同时手动上传稿件或开启 `PRESS_AUTO`。
+
+## 用网站 ZIP 上线
+
+先打开压缩包检查。最外层应有 `index.html`。网页编辑台的「下载单期网站 ZIP」只包含本期。在私人编辑部「历史归档」下载的「已出刊网站 ZIP」包含**全部已确认期次**。从 GitHub 下载的项目源码 ZIP 不能直接当成报纸网站。
+
+可以用支持静态网页的托管服务。例如，用 [Cloudflare Pages 的拖放上传](https://developers.cloudflare.com/pages/get-started/direct-upload/#drag-and-drop)时，无需先创建 GitHub 副本。
+
+1. 打开 **Workers & Pages → Create application → Get started → Drag and drop your files**。选一个站名，上传**网站 ZIP** 或包含 `index.html` 的解压目录，确认后点 **Deploy site**。这会把文件发给托管商并公开。
+2. 打开服务给出的正式网址，检查首页和文章。下次在同一个站点点 **Create a new deployment**，选择 **Production**，上传新版网站。单期版会替换旧刊。整站版只会保留这次压缩包中的期次。
+3. 检查订阅和站点地图是否指向该正式网址。网页编辑台可修改「发布根地址」后重新下载并部署。私人编辑部使用归档时的设置，改动地址后要在下一期确认并重新导出才会生效。已有自定义域名时，建议首次导出前就填好。
 
 ## 定时出刊 · 明确开启
 
@@ -41,7 +65,9 @@ GitHub Pages 对在线业务、电商和以商业交易为主要目的的网站�
 
 ## 常见问题
 
-- 没有触发时，确认文件名没有自动变成 press (1).json，分支是 main，且 Actions 已启用。必要时手动运行 Curiosity Press。
+- **看到 404 或旧刊**。检查 Pages 给出的正式网址和仓库名对应，打开本次运行确认 deploy 已成功且没有跳过。检查浏览器缓存和发布日期。
+- **没有触发**。核对文件位置是否为 `main` 根目录的 `press.json`，且 Actions 已启用。修正设置后打开 **Actions → Curiosity Press → Run workflow**，选择 `main`，保持 `collect` 关闭。
+- **无法保存往期**。工作流需要写入 `main` 以归档。仓库策略或分支规则禁止写入时，考虑改用[整站 ZIP](#用网站-zip-上线)。
 - 站点配置失败时，核查 Pages 来源、写入权限和分支保护。[GitHub 工作流说明](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 - 日期冲突或原文重复时，先查看 issues 目录，对照[归档规则](ARCHITECTURE.md)。不要为了绕过去重给链接加参数。
 - 只改了渲染代码时，可手动重新运行部署。自动部署关注的是稿件、模块与主题。历史文章仍显示旧样式时，请确认实际网址与缓存。

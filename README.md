@@ -3,7 +3,28 @@
 **Bring your own AI. Create your own curiosity newspaper.**<br>
 带上你自己的 AI，创建一份属于你的好奇心日报。
 
-[**启动私人编辑部**](#私人编辑部) · [试做一期](https://montaneh.github.io/curiosity-press/) · [**翻阅多期样报**](https://montaneh.github.io/curiosity-press/sample/) · [下载项目 ZIP](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip) · [Fork 办报](https://github.com/montaneh/curiosity-press/fork) · [English](docs/EN.md) · [贡献一个想法](CONTRIBUTING.md)
+[**启动私人编辑部**](#私人编辑部) · [试做一期](https://montaneh.github.io/curiosity-press/) · [**发布我的日报网站 →**](https://montaneh.github.io/curiosity-press/#publish) · [翻阅多期样报](https://montaneh.github.io/curiosity-press/sample/) · [下载项目 ZIP](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip) · [English](docs/EN.md) · [贡献一个想法](CONTRIBUTING.md)
+
+## 日报做好了，怎么让别人读到？
+
+**[打开发布指南，生成自己的上传链接和读者网址](https://montaneh.github.io/curiosity-press/#publish)**。填入 GitHub 用户名就能看到各步入口。下载或预览只在本机完成，提交定稿后才会公开。
+
+| 你目前看到的内容 | 下一步 |
+|---|---|
+| 网页编辑台的「审稿出刊」 | 核对后点 **下载 press.json**，按下面三步发布。 |
+| 私人编辑部的「本机已归档」 | 在「历史归档」点 **下载最新一期 press.json**，按下面三步发布这一期。想一次带上全部往期，可[发布整站 ZIP](docs/PUBLISH.md#用网站-zip-上线)。 |
+| 私人编辑部的「确认并公开发布」 | 已绑定个人副本，**跳过手动上传**。预览后确认公开发布，等「已校验」再分享「读者网址」。[查看自动发布流程](docs/DELIVERY.md) |
+| 手里只有网站 ZIP | [直接上传网站 ZIP](docs/PUBLISH.md#用网站-zip-上线)。网页编辑台导出的 ZIP 只有一期，同址更新会替换上期。 |
+
+### 用 GitHub Pages 发布第一期
+
+1. **首次建站。** [创建自己的副本（Fork）](https://github.com/montaneh/curiosity-press/fork)，保留名称 `curiosity-press`。在自己的副本打开 **Actions**，按提示启用。到 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+2. **上传定稿。** 回到副本首页，点 **Code → Add file → Upload files**。只上传 `press.json` 到 `main` 根目录，与 README.md 同级。核对后提交到 `main`。**提交会公开文件，请勿上传私人备份、AI 原始回稿或项目 ZIP。**
+3. **分享网址。** 在 **Actions → Curiosity Press** 查看进度。等 **deploy** 成功，到 **Settings → Pages → Visit site** 打开报纸。核对日期和头条后，把这个网址发给读者。默认是 `https://你的用户名.github.io/curiosity-press/`。
+
+**第二期起**，用新的出刊日期和新内容，再上传同名 `press.json`。读者网址不变，已发布的往期自动归档。[打不开网站怎么办？](docs/PUBLISH.md#常见问题)
+
+想每天审完稿直接发布？在[私人编辑部首次设置](docs/DELIVERY.md#发布之前)时绑定个人副本并配置本机 Git，之后每期确认即可。
 
 ![虚构样刊「潮汐观察报」，展示报头、头条、推荐理由和双栏排版](docs/folio.jpg)
 

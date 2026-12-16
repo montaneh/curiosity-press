@@ -4,6 +4,8 @@
 
 **长期办报请先看[私人编辑部](README.md#私人编辑部)。** 用一段话建立长期偏好，授权 Agent 或本机订阅定时备稿。已配置后，下一期直接去「今日审稿」。[设置包](docs/BRIEFING.md)和[当期委托](skills/curiosity-press/references/newsroom.md)各有专用格式。
 
+**日报已经做好？** 在「审稿出刊」下载 `press.json`，打开[发布网站指南](https://montaneh.github.io/curiosity-press/#publish)。如果已有网站 ZIP 或已绑定私人编辑部，请[按手头文件选择发布方式](docs/PUBLISH.md)。
+
 ## 用普通对话试做一期
 
 **[直接打开编辑台](https://montaneh.github.io/curiosity-press/) · [翻阅虚构的多期样刊](https://montaneh.github.io/curiosity-press/sample/)**

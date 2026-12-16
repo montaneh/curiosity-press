@@ -48,7 +48,21 @@ async function inspect(reader,total){
       p.on('pageerror',e=>errors.push(e.message));
       p.on('request',r=>{if(['fetch','xhr','image','beacon'].includes(r.resourceType())||r.method()!=='GET')posts.push(r.resourceType())});
       p.on('dialog',d=>d.accept());
-      await p.goto(url);
+      await p.goto(new URL('#publish',url).href);
+      await p.locator('#publish').waitFor();
+      assert.equal(await p.evaluate(()=>scrollY),0);
+      assert.ok(await p.isHidden('#packetBar'));
+      assert.equal(await p.getAttribute('[data-step=publish]','aria-current'),'step');
+      await p.fill('#owner','Another-Editor');
+      const base='https://github.com/another-editor/curiosity-press/';
+      assert.deepEqual(await p.locator('#directions a').evaluateAll(links=>links.map(x=>x.href)),
+        ['actions','settings/pages','upload/main','actions/workflows/press.yml'].map(x=>base+x));
+      assert.equal(await p.getAttribute('#siteAddress a','href'),'https://another-editor.github.io/curiosity-press/');
+      await width(p);
+      await p.fill('#owner','montaneH');
+      assert.equal(await p.locator('#directions a, #siteAddress a').count(),0);
+      await p.fill('#owner','');
+      await p.click('[data-step=start]');
       await width(p);
       await p.fill('#brief','测试用偏好，仅供编辑，不可导出');
       await p.getByText('下次继续用这份偏好').click();
@@ -98,6 +112,15 @@ async function inspect(reader,total){
         assert.equal(obj.paper.name,'晚间编辑部');
         assert.ok(obj.issue.articles[0].title.startsWith('核对稿'));
         assert.ok(!text(json).includes('测试用偏好'));
+        await p.click('#how');
+        assert.equal(new URL(p.url()).hash,'#publish');
+        assert.ok((await p.innerText('#packetName')).includes(obj.issue.date));
+        await p.fill('#owner','another-editor');
+        await width(p);
+        assert.deepEqual(JSON.parse(text(await save(p,'#packetDownload'))),obj);
+        await p.click('#backReview');
+        assert.equal(await p.inputValue('#name'),obj.paper.name);
+        assert.equal(new URL(p.url()).hash,'');
         execFileSync('python3',['-B','-c',[
           'import sys,pathlib,zipfile,xml.etree.ElementTree as ET',
           'from curiosity import press',
@@ -128,7 +151,7 @@ async function inspect(reader,total){
         assert.equal(await p.textContent('#headline'),obj.paper.name);
       }
       assert.deepEqual(errors,[]);assert.deepEqual(posts,[]);
-      await p.close();console.log('PASS',w+'px',samples.length,'packet(s), demo, proof, edit, archive, offline reading, reimport');
+      await p.close();console.log('PASS',w+'px',samples.length,'packet(s), publish guide, demo, proof, edit, archive, offline reading, reimport');
     }
   }finally{await browser.close();fs.rmSync(tmp,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});

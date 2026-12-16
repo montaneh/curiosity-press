@@ -101,12 +101,27 @@ body:has(dialog[open]){overflow:hidden}
 .advance button{font-size:14px}
 .source-check{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 .source-check button{font-size:14px}
-#directions{margin-top:5px}
-#directions a{display:inline-block;margin-right:12px;padding:4px 0}
+#publish{overflow-wrap:anywhere;scroll-margin-top:160px}
+#publish .split{gap:5%;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+#publish h2{margin-block:20px 10px}
+#publish .guide p{padding:11px 0}
+#publish .guide:last-of-type{counter-reset:step 2}
+#publish .guide p:last-child{border-bottom:1px solid var(--line)}
+#publish .formbox{margin-top:18px}
+#publish code{font: .94em var(--mono)}
+#packetBar{border-block:1px solid var(--ink);padding:9px 0;margin-bottom:10px}
+#directions{display:flex;flex-wrap:wrap;gap:4px 16px}
+#directions a{padding:8px 0;font-weight:600;font-size:14px}
+#siteAddress{display:block;font:600 17px/1.6 var(--mono);word-break:break-word;margin:8px 0 12px}
+#ownerError:not(:empty){color:var(--red);margin:8px 0}
+#publish details{border-bottom:1px solid var(--line)}
+#publish .guide a,#publish summary{text-underline-offset:4px}
+#jumpToLinks{display:none}
 .form>*{min-width:0}
 [hidden]{display:none!important}
 @media(max-width:830px){
-.split,#review .split{grid-template-columns:minmax(0,1fr);gap:26px}
+#jumpToLinks{display:block}
+.split,#review .split,#publish .split{grid-template-columns:minmax(0,1fr);gap:26px}
 .preview{margin:0 auto;max-width:385px;transform:none}
 header{padding:16px 0}
 nav{gap:8px;justify-content:space-between}
@@ -118,6 +133,9 @@ time{font-size:11px}
 .actions .link{font-size:14px}
 }
 @media(max-width:480px){
+nav small{display:none}
+nav{gap:4px}
+nav button{font-size:clamp(13px,3.65vw,15px)}
 .formbox .form,.article-fields{grid-template-columns:1fr}
 header time{display:none}
 .actions{margin:12px 0}
@@ -141,6 +159,7 @@ header{gap:4px}
   <button data-step="start" aria-current="step"><small>01</small>写下想法</button>
   <button data-step="import"><small>02</small>导入稿件</button>
   <button data-step="review"><small>03</small>审稿出刊</button>
+  <button data-step="publish"><small>04</small>发布网站</button>
 </nav>
 <main>
 <section id="start" class="split">
@@ -226,7 +245,7 @@ header{gap:4px}
     <button id="instant" class="primary">即刻预览</button>
     <button id="portable">下载单期网站 ZIP ↓</button>
     <button id="save">下载 press.json ↓</button>
-    <button id="how" class="link">怎样公开我的报纸？</button>
+    <button id="how">发布网站指南 →</button>
   </div>
   <div id="report" class="subtle">
     <strong id="progress" aria-live="polite"></strong> · 请核对事实、日期、推荐理由和授权。勾选仅供本次自查，移除不宜公开的稿件。下载不会发布。
@@ -271,21 +290,67 @@ header{gap:4px}
         <button id="preview" hidden>本地预览</button>
       </div>
       <a id="view" target="_blank" rel="noopener noreferrer" hidden>打开本期网站 ↗</a> <a id="zip" hidden download="newspaper.zip">下载网站 ZIP ↓</a>
-      <details id="publish">
-        <summary>怎样公开我的报纸？</summary>
-        <p class="subtle">只发一期？设置发布根地址，下载网站 ZIP。解压后双击 index.html 试读，把解压的文件上传到自己的静态托管服务。</p>
-        <p class="subtle">想保留往期？先 <a target="_blank" rel="noreferrer" href="https://github.com/montaneh/curiosity-press/fork">在 GitHub 创建副本 ↗</a>。保留仓库名 curiosity-press 时可用下面的快捷入口。</p>
-        <label>你的 GitHub 用户名（可选）<input id="owner" placeholder="仅用于拼出下方链接" autocomplete="off"></label>
-        <div id="directions" class="subtle"></div>
-        <p class="subtle">先启用 Actions，在 Settings → Pages 选择 GitHub Actions。把可以完全公开的 press.json 上传到自己仓库 main 根目录并提交，工作流会归档并发布。Pages 会自动配置站址。</p>
-        <p class="subtle">想免去下期重复导入和上传？<a href="https://github.com/montaneh/curiosity-press#私人编辑部" target="_blank" rel="noreferrer">使用私人编辑部 ↗</a>。<a href="https://github.com/montaneh/curiosity-press/blob/main/docs/PUBLISH.md" target="_blank" rel="noreferrer">查看部署指南 ↗</a></p>
-      </details>
+      <button id="guideLink" class="link">有了定稿，怎么上线？ →</button>
       <details>
         <summary>分开下载，保留多期归档</summary>
         <div class="subtle">paper.json 保存报纸设置。每期另存为一个日期文件，放进 issues/ 目录。</div>
         <div class="actions"><button id="paper">下载报纸设置</button><button id="issue">下载本期文章</button></div>
       </details>
     </aside>
+  </div>
+</section>
+<section id="publish" hidden>
+  <span class="label">PUBLISH &nbsp; / &nbsp; 04</span>
+  <h1>发布你的日报网站</h1>
+  <p>用自己的 GitHub 账号发布 <code>press.json</code>，读者就能用同一个网址读新刊和往期。已绑定个人副本的私人编辑部，直接在本机确认发布即可。</p>
+  <button class="link" id="jumpToLinks">已有副本，生成上传链接和读者网址 ↓</button>
+  <div class="between" id="packetBar" hidden>
+    <strong id="packetName"></strong>
+    <div class="between"><button id="backReview" class="link">返回审稿</button><button class="primary" id="packetDownload">下载本期 press.json ↓</button></div>
+  </div>
+  <div class="split">
+    <div>
+      <h2>第一次，准备自己的站点</h2>
+      <div class="guide">
+        <p><a target="_blank" rel="noreferrer" href="https://github.com/montaneh/curiosity-press/fork">创建我的副本 ↗</a>。选自己的账号，保留仓库名 <code>curiosity-press</code>，点 <strong>Create fork</strong>。后面都在自己的副本里操作。</p>
+        <p>打开 <strong>Actions</strong>，按提示启用工作流。再到 <strong>Settings → Pages → Build and deployment</strong>，将 <strong>Source</strong> 设为 <strong>GitHub Actions</strong>。</p>
+      </div>
+      <h2>每期，上传一份定稿</h2>
+      <div class="guide">
+        <p>回到副本首页，点 <strong>Code → Add file → Upload files</strong>。只上传名为 <code>press.json</code> 的定稿，放在 <code>main</code> 最外层，与 README.md 同级。检查后提交到 <code>main</code>。提交会公开内容并启动部署。</p>
+        <p>在 <strong>Actions → Curiosity Press</strong> 打开本次运行。等 <strong>deploy</strong> 成功后，点 <strong>Settings → Pages → Visit site</strong>。确认刊名、日期和文章后，把打开的网址分享给读者。</p>
+      </div>
+      <p class="subtle">下期用新日期和新稿件，仍上传同名文件。网站会保留已发布的往期。请勿上传项目 ZIP、个人设置、私人备份或密钥。</p>
+    </div>
+    <div>
+      <aside class="formbox">
+        <span class="label">MY PRESS &nbsp; / &nbsp; 快捷入口</span>
+        <h2>生成我的发布链接</h2>
+        <label>你的 GitHub 用户名<input id="owner" placeholder="填写账号名，无需密码" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="ownerHelp ownerError"></label>
+        <p class="subtle" id="ownerHelp">仅在浏览器里拼出链接，不登录、不上传，也不检查站点是否已经上线。</p>
+        <div id="ownerError" role="status"></div>
+        <div id="directions"></div>
+        <hr>
+        <strong>读者网址</strong>
+        <div id="siteAddress" aria-live="polite">https://你的用户名.github.io/curiosity-press/</div>
+        <div class="subtle">适用于默认仓库名和域名。发布成功后，以 Visit site 打开的网址为准。</div>
+      </aside>
+      <details>
+        <summary>我在用私人编辑部</summary>
+        <p>已绑定个人副本？在「今日审稿」预览后点「确认并公开发布」，再次确认，等校验通过后点「打开线上站点」。无需手动上传。</p>
+        <p>只在本机归档？从「历史归档」下载最新一期 press.json，按本页步骤发布这一期。未上传的旧刊不会自动带上。</p>
+      </details>
+      <details>
+        <summary>我拿到的是网站 ZIP</summary>
+        <p>网站 ZIP 已经包含网页，可以交给静态网站托管服务。网页编辑台的 ZIP 只含一期，本机归档的 ZIP 包含全部已确认期次。上传前检查站址和全部内容。</p>
+        <a href="https://github.com/montaneh/curiosity-press/blob/main/docs/PUBLISH.md#用网站-zip-上线" target="_blank" rel="noreferrer">用网站 ZIP 上线 ↗</a>
+      </details>
+      <details>
+        <summary>还没有 press.json，或网址打不开？</summary>
+        <p>用「导入稿件」载入 AI 回答，审稿后点「下载 press.json」。如果本机文件名多了 (1)，上传前请改回原名。</p>
+        <a href="https://github.com/montaneh/curiosity-press/blob/main/docs/PUBLISH.md" target="_blank" rel="noreferrer">查看完整发布指南和排查方法 ↗</a>
+      </details>
+    </div>
   </div>
 </section>
 </main>
@@ -920,6 +985,13 @@ function note(msg,bad=false){
 }
 function show(step){
   if(step==='review'&&!data){note('请先导入稿件，或试用虚构样刊。');step='import'}
+  if(step==='publish'){
+    $('packetBar').hidden=!data;
+    $('packetName').textContent=data?data.paper.name+' · '+data.issue.date+' · '+data.issue.articles.length+' 篇':'';
+  }
+  if((location.hash==='#publish')!==(step==='publish')&&window.history){
+    window.history.replaceState(null,'',location.pathname+location.search+(step==='publish'?'#publish':''));
+  }
   document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==step);
   document.querySelectorAll('nav button').forEach(b=>{
     if(b.dataset.step===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
@@ -1066,7 +1138,6 @@ function renderPaper(){
   $('support').open=!!p.support;$('label').value=p.support?.label||'';$('url').value=p.support?.url||'';
 }
 function updatePaper(event){
-  if(event?.target===$('owner'))return;
   const p=data.paper;
   for(const key of ['name','byline','description','baseUrl','style','theme','accent']){
     if(key==='accent'&&p.accent.toLowerCase()===$(key).value)continue;
@@ -1179,18 +1250,34 @@ $('mode').onclick=()=>{
 };
 $('take').onclick=()=>output('portable');
 $('afterEdit').onclick=()=>output('instant');
-$('how').onclick=()=>{$('publish').open=true;$('publish').scrollIntoView({block:'center'})};
+const siteTemplate=$('siteAddress').textContent;
+$('how').onclick=$('guideLink').onclick=()=>show('publish');
+$('jumpToLinks').onclick=()=>{$('owner').focus();$('owner').scrollIntoView({block:'center'})};
+$('backReview').onclick=()=>show('review');
+$('packetDownload').onclick=()=>output('save');
 $('owner').oninput=()=>{
   const name=$('owner').value.trim().toLowerCase(),box=$('directions');
-  box.replaceChildren();if(!name)return;
-  if(!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/.test(name)||name.includes('--')||name==='montaneh'){
-    box.textContent='请输入自己副本的 GitHub 用户名。';return;
+  box.replaceChildren();
+  $('siteAddress').textContent=siteTemplate;
+  $('ownerError').textContent='';
+  if(!name)return;
+  if(name==='montaneh'){
+    $('ownerError').textContent='这是开源项目的账号。请先创建自己的副本，再填写副本所有者的用户名。';return;
   }
-  for(const [path,label] of [['actions','1 启用 Actions'],['settings/pages','2 设置 Pages'],['upload/main','3 上传定稿']]){
+  if(!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/.test(name)||name.includes('--')){
+    $('ownerError').textContent='请只填写 GitHub 用户名，不含网址或仓库路径。';return;
+  }
+  for(const [path,label] of [['actions','启用 Actions'],['settings/pages','设置 Pages'],['upload/main','上传定稿'],['actions/workflows/press.yml','查看部署进度']]){
     const a=el('a',label+' ↗');a.target='_blank';a.rel='noreferrer';
     a.href='https://github.com/'+name+'/curiosity-press/'+path;box.append(a);
   }
+  const site='https://'+name+'.github.io/curiosity-press/';
+  const link=el('a',site);
+  link.href=site;link.target='_blank';link.rel='noreferrer';
+  $('siteAddress').replaceChildren(link);
 };
+if(location.hash==='#publish')show('publish');
+window.addEventListener?.('hashchange',()=>{if(location.hash==='#publish')show('publish')});
 $('preview').hidden=!(location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname));
 for(const kind of ['save','paper','issue','preview','portable','instant'])$(kind).onclick=()=>output(kind);
 </script>
