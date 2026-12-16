@@ -46,7 +46,7 @@ class _PublicHTTPS(HTTPSConnection):
             self.sock = ssl.create_default_context().wrap_socket(raw, server_hostname=self.host)
 
 
-def _request(url, *, body=None, key=None):
+def _request(url, *, body=None, key=None, limit=2097152):
     """No proxies or redirects. Never fetch the links inside feed entries."""
     parsed = _endpoint(url)
     path = (parsed.path or "/") + ("?" + parsed.query if parsed.query else "")
@@ -63,7 +63,7 @@ def _request(url, *, body=None, key=None):
             data = bytearray()
             while chunk := response.read1(65536):
                 data.extend(chunk)
-                if len(data) > 2097152 or time.monotonic() > deadline:
+                if len(data) > limit or time.monotonic() > deadline:
                     raise ValueError("transfer exceeded limits")
             if response.length:
                 raise ValueError("incomplete response")

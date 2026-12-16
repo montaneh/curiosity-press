@@ -1,5 +1,7 @@
 # 出版第一期和第二期
 
+**长期办报，想在审稿后直接发布？** 请先按[私人编辑部发布说明](DELIVERY.md)设置一次自己的 Fork。之后在本机确认即可。不要再上传单独的 `press.json`，也不要开启 `PRESS_AUTO`。检测到 `.press-approval.json` 时，部署要求本次构建和确认过的整站内容一致。下方是独立的手动方式。
+
 ## 无需安装，先做一期
 
 打开[在线编辑台](https://montaneh.github.io/curiosity-press/)，也可以先看[虚构多期样刊](https://montaneh.github.io/curiosity-press/sample/)。将办报指令发给自己的 AI，在「导入稿件」中粘贴回答。格式有误时，把[修正指令](INTAKE.md)发回原对话。

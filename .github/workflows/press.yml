@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - .press-approval.json
       - press.json
       - paper.json
       - issues/*.json
@@ -45,6 +46,7 @@ jobs:
         id: paper
         env:
           EVENT: ${{ github.event_name }}
+          COLLECT: ${{ inputs.collect }}
         run: |
           if [[ ! -f press.json && ! -f paper.json ]]; then
             echo '::notice::Add press.json or paper.json on main to publish.'
@@ -53,6 +55,10 @@ jobs:
           if [[ "$EVENT" == schedule && ! -f automation.json ]]; then
             echo '::notice::Scheduled collection requires automation.json.'
             exit 0
+          fi
+          if [[ -f .press-approval.json && ( "$EVENT" == schedule || "$COLLECT" == true ) ]]; then
+            echo '::error::A reviewed newspaper cannot collect and publish directly.'
+            exit 1
           fi
           tip=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
           if [[ "$tip" != "$GITHUB_SHA" ]]; then
@@ -89,6 +95,10 @@ jobs:
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: python3 -B -m curiosity.press build --root . --output out --base-url "$BASE_URL"
+
+      - name: Match a private newsroom approval before uploading
+        if: steps.paper.outputs.ready == 'true'
+        run: python3 -B -m curiosity.publication
 
       - name: Save only the validated newspaper and dated editions
         id: archive

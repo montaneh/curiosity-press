@@ -3,7 +3,7 @@
 **Bring your own AI. Create your own newspaper.**<br>
 带上你自己的 AI，创建一份属于你的报纸。
 
-[**打开编辑台**](https://montaneh.github.io/curiosity-press/) · [**翻阅多期样报**](https://montaneh.github.io/curiosity-press/sample/) · [给 AI 的指令](START-HERE.md) · [下载项目 ZIP](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip) · [Fork 办报](https://github.com/montaneh/curiosity-press/fork) · [English](docs/EN.md) · [贡献一个想法](CONTRIBUTING.md)
+[**启动私人编辑部**](#私人编辑部) · [试做一期](https://montaneh.github.io/curiosity-press/) · [**翻阅多期样报**](https://montaneh.github.io/curiosity-press/sample/) · [下载项目 ZIP](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip) · [Fork 办报](https://github.com/montaneh/curiosity-press/fork) · [English](docs/EN.md) · [贡献一个想法](CONTRIBUTING.md)
 
 ![虚构样刊「潮汐观察报」，展示报头、头条、推荐理由和双栏排版](docs/folio.jpg)
 
@@ -12,30 +12,43 @@
 
 你正在对什么感到好奇？今天的世界有什么值得你知道？什么信息可能让你产生一个新的想法？
 
-Curiosity Press 从一份个人日报的编辑实践中长出来。用一段话告诉你熟悉的 AI，最近在追什么问题、信任哪些来源、每期想读多少。你负责判断哪些内容值得留下，程序把定稿编成可独立托管的网站。更换 AI 时，你仍然保有历期报纸、域名和编辑偏好。
+## 私人编辑部
 
-## 从一段话开始
+**一次告诉 AI 你关心什么。以后打开编辑部，直接审今天的稿。** 你可以换 AI、换版式或带走整份报纸，历期内容和个人笔记跟你走。
 
-> 请按 https://github.com/montaneh/curiosity-press/blob/main/START-HERE.md 帮我办一份中文周报。我想知道海边城市的人怎样与潮水相处。优先看海洋研究站的记录、城市设计案例和独立声音艺术家的作品。每周日选 5 篇，每篇留一个周末散步时可以验证的问题。先告诉我你查到了哪些原始来源。
+> 我一直好奇沿海城市怎样把废弃码头变成公共空间。请从我给的海洋观测站、设计师项目记录和本地报道中选稿。每天 8 点半前后备好 5 篇以内的中文日报。优先一手记录，合并转载，每篇说清值得我实地观察的一个细节。没有新证据就少选。
 
-1. **写想法。** 打开[在线编辑台](https://montaneh.github.io/curiosity-press/)，写下兴趣和来源。复制指令，粘贴给你自己的 AI。无需安装软件或单独购买 API。想试试效果就点「先试读样刊」。
-2. **看稿。** [粘贴 AI 的完整回答](docs/INTAKE.md)。遇到格式问题可复制修正指令。逐条核实原文、日期和推荐理由，选头条，检查刊名和署名。点击「即刻预览」试读，用「下载 press.json」保存定稿。
-3. **出版。** 只发一期可直接[下载单期网站 ZIP](docs/PORTABLE.md)，解压后放到自己的静态主机。要保留多期归档，请 [Fork](https://github.com/montaneh/curiosity-press/fork) 后启用 Actions，在 Settings → Pages 选择 GitHub Actions。把**可以完全公开**的 press.json 上传到自己的 main 根目录。成功后从 Actions 打开网址。下一期只要换一个新日期再上传。[部署与故障排查](docs/PUBLISH.md)
+1. **打开编辑部。** [下载 ZIP](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip) 并解压。准备好 Python 3.10 或以上版本，Mac 双击 `Start.command`，Windows 双击 `Start.bat`。也可在解压目录执行 `python3 -B -m curiosity.newsroom --open`。点「一键试用虚构编辑部」即可离线审稿、归档和试读。
+2. **一次设定。** 说说自己的兴趣、来源和判断标准。把「一次性设置指令」交给常用的 AI，粘回它整理好的设置包，核对后保存。想**确认后自动更新公开网站**，首次保存前先[准备自己的 GitHub Fork、Pages 和本机 Git 凭据](docs/DELIVERY.md)，填入自己的用户名。留空则只在本机生成网站。
+3. **委托备稿。** 有能读写本机文件且支持定时任务的 AI 助手，就把「交给 Agent 定时备稿」指令交给它，确认它已获得授权并实际设好任务。也可选择下面的订阅方式。日常无需再传上期文件。
+4. **每天只处理编辑判断。** 看来源覆盖和原文，设头条、删稿，或写下「第二篇把原始数据补上，删去第三篇」让助手领取修订。核对最新预览后确认。系统归档并按你选择的渠道出刊，绑定 Fork 时会检查线上结果。
 
-下期打开上次保存的稿件，选择「写下想法」续编。兴趣和来源可单独下载成私人文本，只留在本地。导入新回答时勾选「沿用原刊」可保留原来的刊名、署名、版式和赞助设置。
+[中文设置与交稿说明](docs/BRIEFING.md) · [发布准备和故障恢复](docs/DELIVERY.md) · [完整教程 / English](docs/NEWSROOM.md) · [Agent Skill](skills/curiosity-press/SKILL.md)
 
-[编辑台截图](docs/desk.jpg) · [手机上的报纸](docs/phone.jpg) · [一份完整的虚构稿件](examples/press.json)
+![本机编辑部的首次设置页面，用一段话描述自己的报纸](docs/newsroom.jpg)
 
-## 选一种合作方式
+## 让谁来备稿
 
-| 你已经有 | 怎样办报 | 可以自动做什么 |
+| 你已经有 | 设置一次后能做什么 | 需要注意 |
 |---|---|---|
-| 自己的 AI 对话窗口 | [启动指南](START-HERE.md) 或[网页编辑台](https://montaneh.github.io/curiosity-press/) | AI 整理来源、设计栏目和起稿，你手动导回及确认 |
-| 可读写文件的 AI Agent | 将 [Skill 文件夹](skills/curiosity-press) 交给支持它的助手，或请它从项目中阅读 SKILL.md | 在所授权的范围内研究、编稿、预览及维护归档 |
-| 一组允许使用的 RSS / Atom 订阅 | [配置定时工作流](docs/AUTOMATION.md) | 可按天或周日采集、去重、自动出刊。可选兼容 Chat Completions 的模型 |
-| 本地内容快照 | [高级选稿工具](docs/SNAPSHOTS.md) 和 studio.html | 通过关键词、日期、审核条件与配额筛选并生成样刊 |
+| 能操作文件并定时运行的 AI Agent | 按日或每周日读取委托，核对指定网页或订阅，送回待审稿和逐源检查记录 | 由你在 Agent 中授权任务。修订需要助手再次读取委托 |
+| 公开 RSS 或 Atom | 启用本机自动备稿，按日期、关键词和往期链接筛选 | 保持服务运行。摘录模式不需要 AI，也不会理解自由文本规则 |
+| 公开订阅和兼容的模型接口 | 按兴趣和编辑标准选稿，写摘要和推荐理由 | 需要自备接口，可能产生费用。模型只看到订阅提供的材料 |
+| 只有普通聊天窗口 | 可完成首次设置，也可[打开网页编辑台试做一期](https://montaneh.github.io/curiosity-press/) | 聊天窗口无法自行定时读写本机，需要手动交接稿件。[单期指南](START-HERE.md) |
 
-普通聊天通过文件交接，能输出约定格式的 AI 都可以参与。对话指令不会绑定账户。没有联网能力时，请提供有权使用的原文材料。定时发布默认关闭，需要单独启用。自动摘要只能看到订阅提供的材料，不保证事实核验或授权。
+联网和定时备稿默认关闭。没有合适的新稿就不出刊。私人编辑部的定时任务只准备草稿。旧版[无人值守出刊流程](docs/AUTOMATION.md)单独提供，不要给同一份报纸同时启用。
+
+## 你拥有的五项资产
+
+| 资产 | 你可以长期保留什么 |
+|---|---|
+| My Interests | 想持续追问的问题，可以随时调整方向 |
+| My Sources | 自己指定的入口、栏目、关键词，以及每期已查、受阻和未查的记录 |
+| My Editorial Rules | 取舍、排除、证据标准、篇数和阅读节奏 |
+| My Archive | 可搜索的已刊文章、私人阅读笔记和可迁移备份 |
+| My Newspaper | 刊名、署名、风格、栏目、订阅、站点地址和完整网站 ZIP |
+
+**私人备份仅供自己保存。** 公开网站只使用已确认的刊物设置和选入的稿件。刊出的原文网址、来源、署名和推荐理由会公开。发布前检查隐私、引用和素材许可。
 
 ## 出刊前如何把关
 

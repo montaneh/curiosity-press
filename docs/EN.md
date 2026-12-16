@@ -2,6 +2,10 @@
 
 **Bring your own AI. Create your own newspaper.**
 
+For recurring editions use the [private newsroom](NEWSROOM.md). Start it with Python 3.10+ using `Start.command`, `Start.bat` or `python3 -B -m curiosity.newsroom --open`. Configure your interests, sources and editorial rules once. A scheduled local Agent or an approved feed reader can deliver drafts for review. Approve a specific issue to archive it locally or push to your configured personal Fork. Keep your backup and reading notes private.
+
+## Other ways to publish
+
 [Open the editor](https://montaneh.github.io/curiosity-press/) · [Read a fictional multi-issue paper](https://montaneh.github.io/curiosity-press/sample/)
 
 Tell a chat assistant what you follow and which sources you trust. Review a daily or weekly issue and publish an independent, portable static newspaper. Your archive survives switching assistants. The current editor and built-in navigation use Simplified Chinese. Articles can be in your own language.

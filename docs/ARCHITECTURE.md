@@ -1,5 +1,14 @@
 # 两条内容路径，共用一套出版引擎
 
+## 本机私人编辑部
+
+[newsroom.html](../newsroom.html) 由 [newsroom.py](../curiosity/newsroom.py) 在回环地址提供。每次启动生成独立的访问路径。SQLite 默认位于用户的 `~/.curiosity-press/room`。数据库、私人备份、来源报告与个人笔记不得写入站点。备份含私人信息，未加密。
+
+- [briefing.py](../curiosity/briefing.py) 校验办报说明，产生当期委托或经许可读取订阅。[assignment.py](../curiosity/assignment.py) 用版本号区分备稿和应邀改稿。Agent CLI 没有确认或推送命令。
+- [room.py](../curiosity/room.py) 保存设置、检查来源状态和历史重复项，编译预览、锁定确认版本并归档。按篇私有笔记单独检查修改冲突，不会改变审稿版本。
+- [delivery.py](../curiosity/delivery.py) 把目标、远端提交、文件清单及网站指纹绑定到审批。确认后只向已核验的个人 Fork 发送公开内容。[publication.py](../curiosity/publication.py) 在部署前比较整站指纹，部署后检验回执、首页、本期与文章页、订阅、站点地图及主要静态资源。
+- [私人备份与恢复](NEWSROOM.md)不包含发布凭证或定时授权。[发布细节](DELIVERY.md)说明了失败、重试与恢复边界。
+
 ## 1. 我已经选好稿件
 
 [desk.html](../desk.html)、[Agent Skill](../skills/curiosity-press/SKILL.md) 和其他编辑工具交付同一种 [press.json](../examples/press.json)。[字段定义](../skills/curiosity-press/references/issue.md) 和 [笔记及图片](RICH.md) 是交接约定。正文用纯文本，按数组顺序排版，第一篇是头条。

@@ -25,3 +25,5 @@ node tests/desk.test.cjs
 ```
 
 Use Python 3.10+ and Node 18+. Do not refresh fixture digests just to pass a test. Explain any changes to file paths, story order, escaping or publication scope. Test invalid input as well as a successful edition. If a bug may expose private data, report it privately to the maintainer instead of posting reproducing secrets.
+
+For browser regression tests, install Playwright and Chromium in a separate development environment and run `node tests/newsroom.e2e.cjs` and `node tests/browser.e2e.cjs`. Set `PRESS_CHROME=1` to use installed Chrome. Keep test homes disposable. Never reuse a real profile, publish a real edition or commit a private backup. Read [the newsroom design](docs/ARCHITECTURE.md) before editing approval or delivery.

@@ -120,11 +120,14 @@ def _grams(title):
 def _archive(history, issue):
     seen, titles, conflict = set(), [], False
     if history is not None:
-        if history.is_symlink() or not history.is_dir():
-            raise ValueError
-        for path in sorted(history.glob("*.json"), reverse=True):
-            prior = read(path)
-            if _day(prior["date"]) != path.stem or not isinstance(prior["articles"], list):
+        if isinstance(history, list):
+            records = ((row["date"], row) for row in reversed(history))
+        else:
+            if history.is_symlink() or not history.is_dir():
+                raise ValueError
+            records = ((path.stem, read(path)) for path in sorted(history.glob("*.json"), reverse=True))
+        for name, prior in records:
+            if _day(prior["date"]) != name or not isinstance(prior["articles"], list):
                 raise ValueError
             if prior == issue:
                 continue
