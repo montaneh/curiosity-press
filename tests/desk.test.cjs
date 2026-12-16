@@ -34,9 +34,13 @@ const ctx=vm.createContext({
 const run=code=>vm.runInContext(code,ctx);
 run(html.split('<script>')[1].split('</script>')[0]);
 assert.equal(ui.preview.hidden,true);
-ui.brief.value='每周两条河口生态短讯';
+const hint=html.match(/<textarea\b(?=[^>]*\bid="brief")[^>]*\bplaceholder="([^"]*)"/)?.[1];
+assert.match(hint,/我是一名.*感兴趣/s);
+ui.brief.value='我是一名自然教育老师，对河口生态和湿地修复感兴趣。每周两条短讯。';
 ui.brief.oninput();
-assert.ok(ui.prompt.value.includes(ui.brief.value));
+for(const text of [ui.brief.value,'角色','兴趣领域','栏目','公开','真实姓名']){
+  assert.ok(ui.prompt.value.includes(text),'编辑指令缺少 '+text);
+}
 ui.demo.onclick();
 const sample=JSON.parse(run('JSON.stringify(sample)'));
 assert.ok(!ui.prompt.value.includes(sample.issue.articles[1].url));

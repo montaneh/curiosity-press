@@ -189,8 +189,13 @@ async function handoff(page,home){
   const sources=sample.issue.articles.map(a=>({name:a.source,url:a.sourceUrl,section:a.section,format:'manual'}));
   const profile={interests:'海边的城市与人的日常生活',rules:'关注能在现场核对的观察方法。',paper:sample.paper,
     sources,mode:'agent',schedule:'daily',time:'00:00',maxItems:10};
-  await page.fill('#brief',profile.interests);
-  assert.ok((await page.inputValue('#prompt')).includes(profile.interests));
+  assert.match(await page.getAttribute('#brief','placeholder'),/我是一名.*感兴趣/s);
+  const brief='我是一名社区规划师，对'+profile.interests+'感兴趣。';
+  await page.fill('#brief',brief);
+  const prompt=await page.inputValue('#prompt');
+  for(const text of [brief,'角色','兴趣领域','栏目','公开','真实姓名']){
+    assert.ok(prompt.includes(text),'设置指令缺少 '+text);
+  }
   await page.click('#goImport');
   await page.fill('#package','```json\n'+JSON.stringify(profile)+'\n```');
   await page.click('#examine');

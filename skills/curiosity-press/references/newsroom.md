@@ -4,7 +4,7 @@ Choose only the requested operation. The reader controls their sources, schedule
 
 ## Create or update a private profile
 
-Use [the editorial prompts](editorial.md) to extract interests, trusted sources, exclusions, language, rhythm and editorial rules from the paragraph. Keep the reader's sources distinct from suggestions. Include only verified public URLs they want to follow. If none are verified, ask for a source. Use a regular page when no reliable feed exists and the reader wants an Agent. Keep missing details and assumptions outside the JSON. Do not schedule anything during setup.
+Use [the editorial prompts](editorial.md) to extract interests, trusted sources, exclusions, language, rhythm and editorial rules from the paragraph. Use an optional role, hobby or project to understand the reader's perspective. Express that perspective as questions in `interests`. Keep personal background out of public fields. Preserve requested sections, group sources covering the same question under a common `section`, and give each source one primary section. Describe each section’s selection criteria in `rules`. Keep the reader's sources distinct from suggestions. Include only verified public URLs they want to follow. If none are verified, ask for a source. Use a regular page when no reliable feed exists and the reader wants an Agent. Keep missing details and assumptions outside the JSON. Do not schedule anything during setup.
 
 Return a single JSON block for **导入办报设置 → 核对设置**. This fictional example shows every required field.
 

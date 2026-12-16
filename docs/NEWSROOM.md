@@ -17,9 +17,9 @@ Opening `newsroom.html` directly will show launch instructions. For a single iss
 
 ## Set up your paper once
 
-Write your interests, trusted sources, exclusions, delivery time and preferred language in the opening box. For example, add your source links to a paragraph like this.
+Tell your AI which fields you follow, what questions you want to pursue and which sources you trust. An optional role, hobby or current project helps it group sources into useful sections. No real name is needed. Check that the public byline and description keep your background private. For example, add your source links to a paragraph like this.
 
-> I want a Sunday paper at 08:30 about how coastal cities reuse old piers. Follow the field station and design journal I listed. Give me up to five pieces in English. Prefer original observations, skip advertising and give me one question to test on a walk. Suggest sources separately if you cannot verify mine. I'll use my usual AI chat.
+> I’m a landscape designer interested in urban renewal and coastal ecology. How do cities protect bird habitats when converting old piers into parks? I want a Sunday paper at 08:30. Follow the field station and design journal I listed. Give me up to five pieces in English. Prefer original observations, skip advertising and give me one question to test on a walk. Suggest sources separately if you cannot verify mine. I'll use my usual AI chat.
 
 1. Click **复制一次性设置指令**, check what it contains and paste it into an AI you trust. If it cannot browse, supply public links or material you may share. A normal chat needs no API setup. Copying a prompt does not send it.
 2. Return to the newsroom. Click **已有设置包，去导入**, paste the one JSON settings object and click **核对设置**. Read the source URLs, sections, selection rules, schedule and byline. Check any support link. Ask the same AI to correct mistakes. The [settings and reply examples](BRIEFING.md) use fictional domains.
