@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const path = require('node:path');
 const html = require('node:fs').readFileSync(path.join(__dirname, '..', 'desk.html'), 'utf8');
-const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), m => m[1]);
+const ids = Array.from(html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g), m => m[1]);
 assert.equal(ids.length, new Set(ids).size);
 let downloaded, filename;
 class Node {
@@ -16,6 +16,8 @@ class Node {
   replaceChildren(...items) {this.children = items;}
   click() {filename=this.download;}
   remove() {}
+  scrollIntoView() {}
+  showModal() {this.open=true;}
 }
 const ui = Object.fromEntries(ids.map(id=>[id, new Node()]));
 const document = {
@@ -27,7 +29,7 @@ class URLs extends URL {
 }
 const ctx=vm.createContext({
   document, window:{scrollTo(){}}, location:{protocol:'file:'}, setTimeout(){}, clearTimeout(){},
-  confirm:()=>true, URL:URLs, Blob
+  confirm:()=>true, URL:URLs, Blob, TextEncoder
 });
 const run=code=>vm.runInContext(code,ctx);
 run(html.split('<script>')[1].split('</script>')[0]);
@@ -37,20 +39,54 @@ ui.brief.oninput();
 assert.ok(ui.prompt.value.includes(ui.brief.value));
 ui.demo.onclick();
 const sample=JSON.parse(run('JSON.stringify(sample)'));
+assert.ok(!ui.prompt.value.includes(sample.issue.articles[1].url));
 assert.equal(ui.articles.children.length,2);
 ui.name.value='海边的报纸';
 ui.review.oninput();
 ui.reusePaper.checked=true;
 ui.reusePaper.onchange();
 assert.ok(ui.prompt.value.includes(ui.name.value));
+assert.ok(ui.prompt.value.includes(sample.issue.articles[1].url));
+ui.instant.onclick();
+assert.ok(ui.reader.open);
+assert.ok(ui.proof.srcdoc.includes(ui.name.value));
+assert.ok(!ui.proof.srcdoc.includes(ui.brief.value));
+ui.portable.onclick();
+assert.equal(downloaded.type,'application/zip');
+ui.owner.value='another-editor';
+ui.owner.oninput();
+assert.equal(ui.directions.children[2].href,'https://github.com/another-editor/curiosity-press/upload/main');
+ui.owner.value='somebody/other';
+ui.owner.oninput();
+assert.equal(ui.directions.children.length,0);
 ui.save.onclick();
 assert.equal(filename,'press.json');
 (async()=>{
   const raw=await downloaded.text();
+  assert.ok(!raw.includes(ui.brief.value));
+  ui.keepBrief.onclick();
+  assert.equal(await downloaded.text(),ui.brief.value);
+  assert.equal(filename,'curiosity-private.txt');
+  ui.raw.value='{"paper":{"token":"PRIVATE"}}';
+  ui.parse.onclick();
+  assert.equal(ui.repairBox.hidden,false);
+  assert.ok(!ui.repair.value.includes('PRIVATE'));
+  const flagged=structuredClone(sample);
+  flagged.issue.articles[0].summary='12月14日，街角组观察了两晚。';
+  flagged.issue.articles[1].summary='街角组连续两晚记录灯下的人数。';
+  const checks=ctx.window.PressReview.checkIssue(flagged,new WeakSet());
+  assert.match(checks.articles[0].join(''),/事件发生日/);
+  assert.match(checks.articles[1].join(''),/时间连续性/);
   assert.equal(JSON.parse(raw).paper.name,ui.name.value);
   ui.raw.value='Here\n```json\n'+raw+'\n```';
   ui.parse.onclick();
+  assert.equal(ui.repairBox.hidden,true);
   assert.deepEqual(JSON.parse(run('JSON.stringify(data)')),JSON.parse(raw));
+  ui.keepPaper.checked=true;
+  ui.raw.value=JSON.stringify(sample);
+  ui.parse.onclick();
+  assert.deepEqual(JSON.parse(run('JSON.stringify(data)')),JSON.parse(raw));
+  assert.equal(ui.keepPaper.checked,false);
   const attempt=fn=>{
     const copy=structuredClone(sample);
     fn(copy);

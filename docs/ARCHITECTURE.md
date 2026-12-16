@@ -16,6 +16,8 @@
 - 同一规范 URL 只收一次，忽略片段与常见追踪参数。不同 URL 的相同事件仍需编辑判断。RSS 与 Atom 提供所有已入选文章，站点地图列出所有页面。大规模长期存档需评估构建内存、订阅与搜索页大小，当前整站重建、无分页。
 - [preview.py](../curiosity/preview.py) 只监听本机，预览保留最近一期，关闭后清空。下载的 ZIP 只含这次预览。如需多期站点，用 `build --root`。
 
+- [浏览器单期导出](PORTABLE.md)使用内嵌脚本处理同一份稿件。在线展示工作流仅上游主分支能部署，仅复制编辑台和示例生成的样报。Fork 的站点使用独立的 press.yml 工作流。
+
 ## 2. 我有一批候选，想按规则选稿
 
 [config.py](../curiosity/config.py) 验证 [v1 资料](CONFIG.md)，[sources.py](../curiosity/sources.py) 读取 JSON、RSS 或 Atom 文件，[curate.py](../curiosity/curate.py) 按时间、关键词、分数、审核标记和配额筛选。用 [plan](SNAPSHOTS.md) 查看落选原因。这个流程会随配置变化重算旧期，和已定稿的 Press 流程分开。

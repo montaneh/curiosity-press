@@ -36,6 +36,9 @@ class AutomationTests(unittest.TestCase):
         block = patch("socket.getaddrinfo", side_effect=AssertionError("network access"))
         block.start()
         self.addCleanup(block.stop)
+        capture = redirect_stderr(io.StringIO())
+        self.logs = capture.__enter__()
+        self.addCleanup(capture.__exit__, None, None, None)
 
     def configure(self, **overrides):
         self.settings.write_text(json.dumps({
@@ -48,6 +51,31 @@ class AutomationTests(unittest.TestCase):
 
     def issue(self):
         return json.loads(self.output.read_text("utf-8"))
+
+    def coverage(self):
+        return json.loads(self.logs.getvalue().splitlines()[-1])["coverage"]
+
+    def test_redacted_coverage_after_partial_failure(self):
+        self.configure(feeds=[FEED, LAMP, FEED])
+        with patch.object(auto, "_request", side_effect=[RSS, b"malformed"]), self.assertRaises(ValueError):
+            self.run_issue()
+        report = self.coverage()
+        self.assertEqual([report[k] for k in ("planned", "checked", "failed", "skipped")], [3, 1, 1, 1])
+        self.assertEqual([f["status"] for f in report["feeds"]], ["checked", "failed", "skipped"])
+        for private in [FEED["url"], FEED["name"], "malformed", "窗框"]:
+            self.assertNotIn(private, self.logs.getvalue())
+
+    def test_coverage_separates_no_update_filter_and_prescheduled_skip(self):
+        self.configure(feeds=[dict(FEED, keywords=["北极光"])])
+        with patch.object(auto, "_request", return_value=RSS):
+            self.assertEqual(self.run_issue(), 0)
+            self.assertEqual(self.coverage()["noUpdate"], 0)
+            self.assertEqual(self.coverage()["feeds"][0]["matched"], 0)
+            self.assertEqual(self.run_issue("2026-12-18"), 0)
+            self.assertEqual(self.coverage()["noUpdate"], 1)
+            self.configure(schedule="weekly")
+            self.assertEqual(self.run_issue(), 0)
+            self.assertEqual(self.coverage()["skipped"], 1)
 
     def test_daily_filters_sorts_and_deduplicates(self):
         self.configure(feeds=[dict(FEED, keywords=["月亮"]), LAMP, FEED])
@@ -161,6 +189,20 @@ class AutomationTests(unittest.TestCase):
         self.assertEqual(row["summary"], EDIT["summary"])
         self.assertEqual(row["source"], FEED["name"])
         self.assertEqual(row["url"], "https://sky.example.net/window")
+
+    @patch.dict(os.environ, PROVIDER)
+    def test_ai_rejects_generic_or_unsubstantiated_edits(self):
+        self.configure(mode="ai", brief="请关注夜晚。")
+        for edits in [[dict(EDIT, whyRead="这篇文章非常值得阅读")],
+                      [dict(EDIT, whyRead="窗框给月亮做了一把尺！")],
+                      [dict(EDIT, whyRead="改变观察角度后，先核对这 87 组数据。")],
+                      [dict(EDIT, summary="本文 TODO 待补充")],
+                      [dict(EDIT, summary="查看 https://sky.example.org/")],
+                      [EDIT, dict(EDIT, id=1)]]:
+            with patch.object(auto, "_request", side_effect=[RSS, answer(edits)]), self.assertRaises(ValueError):
+                self.run_issue()
+            self.assertFalse(self.output.exists())
+            self.assertEqual(self.coverage()["checked"], 1)
 
     @patch.dict(os.environ, PROVIDER)
     def test_invalid_ai_reply_fails_closed(self):

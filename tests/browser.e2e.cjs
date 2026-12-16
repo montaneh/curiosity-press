@@ -1,0 +1,134 @@
+/* Optional browser QA. The newspaper and editor themselves need no dependencies. */
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {pathToFileURL}=require('node:url');
+const {execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'press-e2e-'));
+const file=name=>pathToFileURL(path.resolve(name)).href;
+const url=process.argv[2] || file(path.join(root,'desk.html'));
+const text=filename=>fs.readFileSync(filename,'utf8');
+const samples=process.argv[3]?JSON.parse(text(process.argv[3])):[JSON.parse(text(path.join(root,'examples/press.json')))];
+async function width(frame) {
+  const [scroll,screen]=await frame.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
+  assert.ok(scroll<=screen+1,'horizontal overflow '+scroll+' > '+screen);
+}
+async function save(p,selector){
+  const [d]=await Promise.all([p.waitForEvent('download'),p.click(selector)]);
+  const dest=path.join(tmp,d.suggestedFilename());await d.saveAs(dest);return dest;
+}
+async function inspect(reader,total){
+  await reader.locator('article.story').first().waitFor();
+  await width(reader);
+  await reader.locator('[data-save]').first().click();
+  await reader.locator('#saved').click();
+  assert.equal(await reader.locator('article.story:visible').count(),1);
+  await reader.locator('#clear').click();
+  await reader.locator('#query').fill('___absent___');
+  assert.equal(await reader.locator('article.story:visible').count(),0);
+  await reader.locator('#clear').click();
+  await reader.locator('[data-section]').nth(1).click();
+  await reader.locator('article h2 a').first().click();
+  await reader.locator('#back').waitFor();
+  await reader.locator('#back').click();
+  await reader.locator('#browse').waitFor();
+  await reader.locator('#clear').click();
+  assert.equal(await reader.locator('article.story:visible').count(),total);
+}
+(async()=>{
+  const browser=await chromium.launch(process.env.PRESS_CHROME?{channel:'chrome'}:{});
+  try{
+    console.log('Browser',browser.version(),new URL(url).protocol);
+    for(const w of [1280,390,320]){
+      const p=await browser.newPage({viewport:{width:w,height:860},acceptDownloads:true});
+      p.setDefaultTimeout(5000);
+      const errors=[],posts=[];
+      p.on('pageerror',e=>errors.push(e.message));
+      p.on('request',r=>{if(['fetch','xhr','image','beacon'].includes(r.resourceType())||r.method()!=='GET')posts.push(r.resourceType())});
+      p.on('dialog',d=>d.accept());
+      await p.goto(url);
+      await width(p);
+      await p.fill('#brief','测试用偏好，仅供编辑，不可导出');
+      await p.getByText('下次继续用这份偏好').click();
+      const preferences=await save(p,'#keepBrief');
+      await p.fill('#brief','');
+      await p.setInputFiles('#briefFile',preferences);
+      await p.waitForFunction(()=>document.getElementById('brief').value.includes('测试用偏好'));
+      await p.getByText('下次继续用这份偏好').click();
+      await p.click('#readDemo');
+      await p.locator('#reader[open]').waitFor();
+      const proof=()=>p.frames().find(f=>f.name()==='proof'||f.url().startsWith('about:srcdoc'));
+      await p.frameLocator('#proof').locator('#query').waitFor();
+      await inspect(proof(),2);
+      if(w>480){
+        await p.click('#mode');await width(proof());await p.click('#mode');
+      }
+      await p.click('#close');
+      for(const sample of samples){
+        await p.click('[data-step="import"]');
+        await p.fill('#raw','{"paper":{"token":"DO_NOT_INCLUDE"}');
+        await p.click('#parse');
+        assert.ok(await p.isVisible('#repairBox'));
+        assert.ok(!(await p.inputValue('#repair')).includes('DO_NOT_INCLUDE'));
+        await p.fill('#raw',JSON.stringify(sample));
+        await p.click('#parse');
+        await p.locator('#headline').waitFor();
+        await width(p);
+        assert.equal(await p.textContent('#headline'),sample.paper.name);
+        const total=sample.issue.articles.length;
+        assert.equal(await p.locator('#articles article').count(),total);
+        const first=p.locator('#articles article').first();
+        await first.locator('.source-check input').check();
+        assert.match(await p.textContent('#progress'),/已核对 1/);
+        await first.locator('summary').click();
+        await first.locator('input').nth(1).fill('核对稿 · '+sample.issue.articles[0].title);
+        assert.match(await p.textContent('#progress'),/已核对 0/);
+        await width(p);
+        await p.fill('#name','晚间编辑部');
+        await p.selectOption('#style','night');
+        await p.click('#instant');
+        await p.frameLocator('#proof').locator('body.night').waitFor();
+        await width(proof());
+        const zip=await save(p,'#take');
+        await p.click('#close');
+        const json=await save(p,'#save');
+        const obj=JSON.parse(text(json));
+        assert.equal(obj.paper.name,'晚间编辑部');
+        assert.ok(obj.issue.articles[0].title.startsWith('核对稿'));
+        assert.ok(!text(json).includes('测试用偏好'));
+        execFileSync('python3',['-B','-c',[
+          'import sys,pathlib,zipfile,xml.etree.ElementTree as ET',
+          'from curiosity import press',
+          'press.from_packet(press.read(pathlib.Path(sys.argv[3])))',
+          'with zipfile.ZipFile(sys.argv[1]) as z:',
+          '    assert z.testzip() is None',
+          '    assert sorted(z.namelist())==["LICENSE","index.html","rss.xml","sitemap.xml"]',
+          '    for f in ("rss.xml","sitemap.xml"): ET.fromstring(z.read(f))',
+          '    z.extract("index.html",sys.argv[2])'
+        ].join('\n'),zip,tmp,json],{cwd:root});
+        const page=path.join(tmp,'index.html');
+        assert.ok(!text(page).includes('测试用偏好'));
+        const offline=await browser.newPage({viewport:{width:w,height:860}});
+        offline.setDefaultTimeout(5000);
+        await offline.context().setOffline(true);
+        await offline.goto(file(page));
+        await inspect(offline,total);
+        await offline.close();
+        await p.reload();
+        await p.setInputFiles('#upload',json);
+        await p.locator('#headline').waitFor();
+        assert.equal(await p.textContent('#headline'),obj.paper.name);
+        assert.deepEqual(JSON.parse(text(await save(p,'#save'))),obj);
+        await p.click('[data-step="import"]');
+        await p.check('#keepPaper');
+        await p.fill('#raw',JSON.stringify(sample));
+        await p.click('#parse');
+        assert.equal(await p.textContent('#headline'),obj.paper.name);
+      }
+      assert.deepEqual(errors,[]);assert.deepEqual(posts,[]);
+      await p.close();console.log('PASS',w+'px',samples.length,'packet(s), demo, proof, edit, archive, offline reading, reimport');
+    }
+  }finally{await browser.close();fs.rmSync(tmp,{recursive:true,force:true})}
+})().catch(e=>{console.error(e);process.exitCode=1});

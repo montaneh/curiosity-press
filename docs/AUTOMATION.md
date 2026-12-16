@@ -83,3 +83,5 @@ python3 -B -m curiosity.automation --settings private/automation.json --history 
 ## Fork 中启用
 
 见 [GitHub Pages 工作流与开关](PUBLISH.md)。首次请手动发布一期；定时运行需要 main 根目录的 automation.json 和仓库变量 PRESS_AUTO=true。AI 模式的三个值放在 Actions 的 Secrets 中。未开启时仅可手动触发采集，单纯上传 press.json 不会调用模型。
+
+订阅覆盖清单、数字与推荐理由的检查机制见[出刊前自查](QUALITY.md)。

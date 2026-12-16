@@ -1,8 +1,12 @@
 # 出版第一期和第二期
 
-## GitHub Pages · 个人公开阅读站
+## 无需安装，先做一期
 
-先把准备公开的一期做成 press.json。你可以从 [本地编辑台](../desk.html) 下载，也可以让 AI 按 [启动说明](../START-HERE.md) 生成文件。不用在电脑上安装开发工具。
+打开[在线编辑台](https://montaneh.github.io/curiosity-press/)，也可以先看[虚构多期样刊](https://montaneh.github.io/curiosity-press/sample/)。将办报指令发给自己的 AI，在「导入稿件」中粘贴回答。格式有误时，把[修正指令](INTAKE.md)发回原对话。
+
+核对原文和授权，选择「即刻预览」。用「下载 press.json」保留可编辑的稿件。只需要一期网站可直接[下载 ZIP 自行托管](PORTABLE.md)。这些操作都不会公开你的稿件。
+
+## GitHub Pages · 个人公开阅读站
 
 1. [Fork 项目](https://github.com/montaneh/curiosity-press/fork) 到自己的 GitHub 账户。保留 main 为默认分支。打开自己仓库的 **Actions**，确认启用工作流。先检查其中授权的操作。
 2. 打开 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。仓库策略需允许 Actions 写入自己的 main 分支，以便保存历史文件。禁止直接推送的团队请采用下方静态托管方式。
@@ -22,7 +26,7 @@
 
 ## 独立托管 · 包括商业站
 
-在编辑台将发布根地址换成自己的实际网址。使用本地预览下载首期 ZIP，解压后把 index.html 所在目录的**内容**放到允许对应业务的静态托管服务，启用 HTTPS。多期站点则在构建环境运行下面的命令，发布目录选 out。每次在干净的工作目录构建，旧期文件应来自同一份存档。
+在编辑台将发布根地址换成自己的实际网址，选择「下载单期网站 ZIP」。解压后把 index.html 所在目录的**内容**放到允许对应业务的静态托管服务，启用 HTTPS。[单期版](PORTABLE.md)覆盖同一地址会替换旧刊。想在独立主机保留多期，在构建环境运行下面的命令，发布目录选 out。每次在干净的工作目录构建，旧期文件应来自同一份存档。
 
 ```sh
 python3 -B -m curiosity.press import press.json --root .
