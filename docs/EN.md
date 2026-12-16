@@ -2,6 +2,15 @@
 
 **Bring your own AI. Create your own newspaper.**
 
+[Read the fictional newspaper](https://montaneh.github.io/curiosity-press/sample/) · [Mobile view](phone.jpg) · [Browse past editions](https://montaneh.github.io/curiosity-press/sample/archive/)
+
+<a href="https://montaneh.github.io/curiosity-press/sample/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="phone.jpg">
+    <img src="folio.jpg" alt="The finished newspaper homepage with a custom masthead, topic navigation, a lead story, reading notes, source links and two more stories.">
+  </picture>
+</a>
+
 For recurring editions use the [private newsroom](NEWSROOM.md). Start it with Python 3.10+ using `Start.command`, `Start.bat` or `python3 -B -m curiosity.newsroom --open`. Configure your interests, sources and editorial rules once. A scheduled local Agent or an approved feed reader can deliver drafts for review. Approve a specific issue to archive it locally or push to your configured personal Fork. Keep your backup and reading notes private.
 
 ## Publish daily at the same address

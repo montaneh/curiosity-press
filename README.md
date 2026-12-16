@@ -3,9 +3,18 @@
 **Bring your own AI. Create your own curiosity newspaper.**<br>
 带上你自己的 AI，创建一份属于你的好奇心日报。
 
-[**创建我的日报网站 →**](#私人编辑部)　[每天怎样审稿发布？](#怎样发布日报网站)　[看样报和往期](https://montaneh.github.io/curiosity-press/sample/)
+[**翻开《潮汐观察报》→**](https://montaneh.github.io/curiosity-press/sample/)　[创建我的日报网站 →](#私人编辑部)　[每天怎样审稿发布？](#怎样发布日报网站)
 
-![首次设置兴趣、绑定网站、授权定时备稿。每天 AI 送稿，由你审核确认，同一个网址更新并保留往期。](docs/daily-workflow.svg)
+**你的日报网站可以长这样。** 这是虚构样报《潮汐观察报》的读者首页。点击图片就能读全文、展开观察笔记、翻阅往期。
+
+<a href="https://montaneh.github.io/curiosity-press/sample/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/phone.jpg">
+    <img src="docs/folio.jpg" alt="《潮汐观察报》首页。报头下方有海岸生态、城市设计和声音档案三个栏目，头条配有摘要、推荐理由、观察笔记和原文入口。">
+  </picture>
+</a>
+
+你可以换成自己的刊名、栏目、来源和配色。[看手机版](docs/phone.jpg) · [浏览往期](https://montaneh.github.io/curiosity-press/sample/archive/)
 
 ### 你有权决定，自己每天看见怎样的世界。
 
@@ -45,6 +54,8 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 ## 私人编辑部
 
 **设置一次，以后每天审稿、确认发布。** 不用每天复制提示词、下载 ZIP 或上传文件。读者只需收藏一个网址。
+
+![首次设置兴趣、绑定网站、授权定时备稿。每天 AI 送稿，由你审核确认，同一个网址更新并保留往期。](docs/daily-workflow.svg)
 
 ### 第一次，设置自己的日报
 
