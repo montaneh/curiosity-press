@@ -23,7 +23,7 @@ Tell your AI which fields you follow, what questions you want to pursue and whic
 
 1. Click **复制一次性设置指令**, check what it contains and paste it into an AI you trust. If it cannot browse, supply public links or material you may share. A normal chat needs no API setup. Copying a prompt does not send it.
 2. Return to the newsroom. Click **已有设置包，去导入**, paste the one JSON settings object and click **核对设置**. Read the source URLs, sections, selection rules, schedule and byline. Check any support link. Ask the same AI to correct mistakes. The [settings and reply examples](BRIEFING.md) use fictional domains.
-3. **Choose a destination before the first save.** Leave the GitHub username blank for a local paper and click **保存到本机**. To publish each approved edition to your personal Fork, [prepare the Fork](DELIVERY.md) first, enter just your username and choose **核对发布目标 → 确认绑定并允许读取**. Saving does not upload a paper. With a Fork attached, preparing or revising a draft reads GitHub. The destination is fixed for that newsroom.
+3. **Choose a destination before the first save.** Select **只在本机试用** for a local paper and click **保存到本机**. To publish each approved edition to your personal Fork, select **发布到我的网站**, [prepare the Fork](DELIVERY.md) first, enter just your username and choose **核对发布目标 → 确认绑定并允许读取**. Saving does not upload a paper. With a Fork attached, preparing or revising a draft reads GitHub. The destination is fixed for that newsroom.
 
 Later, choose **办报设置 → 用一句话调整** when there is no pending review or delivery. Write only what you want to change. The prompt includes your current settings and sources, so inspect it before sharing. You can also use **编辑设置包**. Saving changes keeps the archive and pauses the local feed scheduler. Update or pause any external Agent schedule separately. To change chat providers, give the next prompt to your new AI. You do not need to rebuild your archive.
 
@@ -67,7 +67,7 @@ Open **历史归档 → 检索文章与私人阅读笔记** to search the full t
 
 | Download | Contents and use |
 |---|---|
-| **下载最新一期 press.json** | On an unbound local paper, export only the last confirmed edition and the public paper settings from that approval. Use the [publishing guide](https://montaneh.github.io/curiosity-press/#publish) for a manual upload. This excludes previous issues, pending drafts, private notes and source reports. |
+| **下载最新一期 press.json** | On an unbound local paper, export only the last confirmed edition and the public paper settings from that approval. Use the [publishing guide](https://montaneh.github.io/curiosity-press/#github) for a manual upload. This excludes previous issues, pending drafts, private notes and source reports. |
 | **下载已出刊网站 ZIP** | All locally approved issues as a static website. Verify the public base URL, rights and content before sharing or uploading the extracted site to your own host. |
 | **下载完整私人备份** | Private settings, approved issue history, source reports, personal notes, the last paper settings and any ordinary saved draft with its coverage and feedback. Store securely outside any public repository. Never upload this file as a site or send it to an AI. |
 

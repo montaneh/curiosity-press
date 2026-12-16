@@ -1,12 +1,14 @@
 # 把做好的日报发布成网站
 
-**[打开发布指南](https://montaneh.github.io/curiosity-press/#publish)**，填写 GitHub 用户名，就能看到自己的「设置 Pages」「上传定稿」「查看部署进度」和读者网址。这个工具只生成链接。你不需要把密码、密钥或私人设置交给它。
+网页编辑台已经生成了报纸？点 **获取网址 → 下载网站 ZIP**，用自己的账号[上传并确认发布](#用网站-zip-上线)。把托管商提供的正式网址分享给读者。下载时不会上传内容。
+
+如果你要用 GitHub 保存往期，[打开 GitHub 发布指南](https://montaneh.github.io/curiosity-press/#github)，填写自己的 GitHub 用户名就能看到各步入口。编辑台只生成链接，不需要你的密码或密钥。
 
 ## 先找到你要发布的文件
 
 | 你在哪里做的报纸 | 发布入口 | 读者能看到什么 |
 |---|---|---|
-| [网页编辑台](https://montaneh.github.io/curiosity-press/)或离线 desk.html | 导入 AI 回答，核对原文、署名和授权，点「即刻预览」，再点 **下载 press.json** | 按下文上传这一期，网站保留已上传的往期 |
+| [网页编辑台](https://montaneh.github.io/curiosity-press/)或离线 desk.html | 导入 AI 回答，核对原文、署名和授权，点「审稿和修改 → 保存可编辑稿」下载 **press.json** | 按下文上传这一期，网站保留已上传的往期 |
 | 私人编辑部，只在本机归档 | 点「确认此版本并归档」并确认，打开「历史归档」，点 **下载最新一期 press.json** | 最新已确认的一期和确认时的刊物设置。没有上传过的旧刊不随文件公开 |
 | 私人编辑部，已绑定 GitHub | 在「今日审稿」预览并点 **确认并公开发布 → 确认公开发布**，等待「已校验」，打开读者网址 | 已确认的报纸和往期。直接按[绑定与核验说明](DELIVERY.md)操作，**不要再走手动上传流程** |
 | 已经有包含 `index.html` 的网站 ZIP | 跳到[用网站 ZIP 上线](#用网站-zip-上线) | ZIP 中的网页和资源会全部公开，请先检查 |
@@ -23,7 +25,7 @@
 
 ## 每期上传一份定稿
 
-1. 在自己的副本点 **Code**，切换到 `main`。留在能看到 README.md 的最外层，点 **Add file → Upload files**。也可以从[发布指南](https://montaneh.github.io/curiosity-press/#publish)直达「上传定稿」。
+1. 在自己的副本点 **Code**，切换到 `main`。留在能看到 README.md 的最外层，点 **Add file → Upload files**。也可以从[GitHub 发布指南](https://montaneh.github.io/curiosity-press/#github)直达「上传定稿」。
 2. 只选审核过的 `press.json`。检查文件名没有变成 `press (1).json` 或 `press.json.txt`。核对目标账号、内容和署名，填写提交说明，选择直接提交到 `main` 并确认。**提交后文件会立即进入公开的 Git 历史，即使建站失败也可能被他人看到。** 若只能提议更改，需等它合并到 `main` 才能触发发布。[GitHub 上传文件说明](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
 3. 点 **Actions → Curiosity Press**，选择和刚才提交对应的运行。等 **build** 和 **deploy** 都成功。只看到测试通过或绿色的 **Verify editions**，还不能确定报纸已经上线。
 4. 到 **Settings → Pages → Visit site**，复制浏览器打开的报纸网址。默认是 `https://你的用户名.github.io/curiosity-press/`。用无痕窗口核对刊名、日期、头条、正文和往期，再分享给读者。[GitHub 网站访问说明](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
@@ -34,13 +36,13 @@
 
 ## 用网站 ZIP 上线
 
-先打开压缩包检查。最外层应有 `index.html`。网页编辑台的「下载单期网站 ZIP」只包含本期。在私人编辑部「历史归档」下载的「已出刊网站 ZIP」包含**全部已确认期次**。从 GitHub 下载的项目源码 ZIP 不能直接当成报纸网站。
+先打开压缩包检查。最外层应有 `index.html`。网页编辑台「获取网址 → 下载网站 ZIP」只包含本期，文件名类似 `newspaper-2026-12-16.zip`。在私人编辑部「历史归档」下载的「已出刊网站 ZIP」包含**全部已确认期次**。从 GitHub 下载的项目源码 ZIP 不能直接当成报纸网站。
 
 可以用支持静态网页的托管服务。例如，用 [Cloudflare Pages 的拖放上传](https://developers.cloudflare.com/pages/get-started/direct-upload/#drag-and-drop)时，无需先创建 GitHub 副本。
 
-1. 打开 **Workers & Pages → Create application → Get started → Drag and drop your files**。选一个站名，上传**网站 ZIP** 或包含 `index.html` 的解压目录，确认后点 **Deploy site**。这会把文件发给托管商并公开。
+1. 登录自己的 Cloudflare 账号，打开 [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)，选择 **Create application → Get started → Drag and drop your files**。选一个站名，上传**网站 ZIP** 或包含 `index.html` 的解压目录，确认后点 **Deploy site**。这会把文件发给托管商并公开。
 2. 打开服务给出的正式网址，检查首页和文章。下次在同一个站点点 **Create a new deployment**，选择 **Production**，上传新版网站。单期版会替换旧刊。整站版只会保留这次压缩包中的期次。
-3. 检查订阅和站点地图是否指向该正式网址。网页编辑台可修改「发布根地址」后重新下载并部署。私人编辑部使用归档时的设置，改动地址后要在下一期确认并重新导出才会生效。已有自定义域名时，建议首次导出前就填好。
+3. 首次快速下载无须事先知道网址，文件中不含 RSS 或站点地图。需要这些功能时，在审稿页展开「已有网址，生成订阅和站点地图」，填写真实「发布根地址」，在该栏点「下载单期网站 ZIP」后重新部署。私人编辑部使用归档时的设置，改动地址后要在下一期确认并重新导出才会生效。已有自定义域名时，建议首次导出前就填好。
 
 ## 定时出刊 · 明确开启
 
@@ -52,7 +54,7 @@
 
 ## 独立托管 · 包括商业站
 
-在编辑台将发布根地址换成自己的实际网址，选择「下载单期网站 ZIP」。解压后把 index.html 所在目录的**内容**放到允许对应业务的静态托管服务，启用 HTTPS。[单期版](PORTABLE.md)覆盖同一地址会替换旧刊。想在独立主机保留多期，在构建环境运行下面的命令，发布目录选 out。每次在干净的工作目录构建，旧期文件应来自同一份存档。
+在审稿页展开「已有网址，生成订阅和站点地图」，将发布根地址换成自己的实际网址，选择「下载单期网站 ZIP」。解压后把 index.html 所在目录的**内容**放到允许对应业务的静态托管服务，启用 HTTPS。[单期版](PORTABLE.md)覆盖同一地址会替换旧刊。想在独立主机保留多期，在构建环境运行下面的命令，发布目录选 out。每次在干净的工作目录构建，旧期文件应来自同一份存档。
 
 ```sh
 python3 -B -m curiosity.press import press.json --root .

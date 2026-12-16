@@ -42,7 +42,7 @@ nav button[aria-current],nav button:hover{color:var(--rust);border-color:current
 nav .flat{margin-left:auto;font-weight:400}
 :focus-visible{outline:2px solid var(--rust);outline-offset:4px}
 :disabled{cursor:default}
-input:not([type=checkbox]),textarea,select{display:block;padding:10px 14px;border:1px solid #aeafa1;border-radius:3px;background:var(--card);min-height:46px;width:100%;font-size:16px;color:var(--ink)}
+input:not([type=checkbox]):not([type=radio]),textarea,select{display:block;padding:10px 14px;border:1px solid #aeafa1;border-radius:3px;background:var(--card);min-height:46px;width:100%;font-size:16px;color:var(--ink)}
 textarea{resize:vertical;line-height:1.75;min-height:98px}
 textarea.large{min-height:177px;padding:18px}
 textarea::placeholder{color:#76786e}
@@ -77,6 +77,19 @@ main>section{padding:clamp(22px,3.1vw,44px) 0}
 #delegateBox .between{align-items:flex-start}
 .publication p:last-child{margin-bottom:0}
 .webLinks{display:grid;gap:6px;margin-top:12px;justify-items:start}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 10px}
+.choices label{display:flex;gap:10px;cursor:pointer;padding:13px;border:1px solid var(--rule);border-radius:4px;background:var(--card)}
+.choices label:has(:checked){border-color:var(--pine);background:#e4ede6;color:var(--pine)}
+.choices input{flex:none;width:18px;height:18px;margin:4px 0 0;accent-color:var(--pine)}
+.choices span{margin:0}
+.choices strong{display:block;color:var(--ink);font-size:16px}
+#binding p:last-child{margin-bottom:0}
+#siteSetup{border-top:1px solid var(--rule);padding-top:14px}
+#siteSetup a{font-weight:600}
+#owner{max-width:30em;margin-top:6px}
+#ownerError:not(:empty){margin-top:8px}
+#siteLinks{display:flex;flex-wrap:wrap;gap:4px 22px}
+#siteLinks a{padding:9px 0}
 #revision{border-top:1px solid var(--rule);padding:12px 0}
 #revision[open]{padding-bottom:18px}
 #revision summary{color:var(--pine)}
@@ -142,6 +155,7 @@ body:has(dialog[open]){overflow:hidden}
   .box{padding:17px}
 }
 @media(max-width:550px){
+  .choices{grid-template-columns:1fr}
   .onboard h1{font-size:clamp(28px,9vw,34px)}
   .assets{grid-template-columns:1fr;gap:8px}
   .assets article{padding-top:12px}
@@ -243,20 +257,37 @@ body:has(dialog[open]){overflow:hidden}
       <div class="steps">
         <p>把刚才复制的指令发给自己的 AI。请它核实来源，没有找到订阅地址的网站可以用外部助手阅读。</p>
         <p>粘贴它返回的 JSON，点击「核对设置」。内容有误可在原对话提出修改。</p>
-        <p>本机保存后，回到「今日审稿」继续。首次保存不会自动联网。设置包和备份请勿上传到公开仓库。</p>
+        <p>首次保存前，选择在本机试用或绑定自己的网站。保存后到「今日审稿」备稿。设置包和私人备份请勿上传。</p>
       </div>
     </aside>
   </div>
   <div id="approval" hidden>
     <div class="assets" id="assetPreview"></div>
     <div class="box" id="binding" hidden>
-      <h3>可选 · 绑定你自己的 GitHub 网站</h3>
-      <p>留空只在本机归档。首次保存后无法更换目标。想换目标，请另建一个编辑部。</p>
-      <label>GitHub 个人用户名
-        <input id="owner" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="39" placeholder="留空即可本机办报">
-      </label>
-      <p class="muted">需要个人公开 Fork，仓库名为 curiosity-press。启用 Actions、Pages 和本机 Git 凭据。绑定后，准备待审稿时会联网读取远端版本。只有你确认出刊时才会推送。</p>
-      <div class="inset" id="siteHint"></div>
+      <h3 id="routeTitle">你想在哪里出刊？</h3>
+      <div class="choices" role="radiogroup" aria-labelledby="routeTitle">
+        <label><input type="radio" name="route" id="localMode" aria-labelledby="localLabel" checked>
+          <span><strong id="localLabel">只在本机试用</strong>无需账号。先试读、归档，以后也可以下载定稿自行发布。</span>
+        </label>
+        <label><input type="radio" name="route" id="webMode" aria-labelledby="webLabel" aria-controls="siteSetup">
+          <span><strong id="webLabel">发布到我的网站</strong>绑定自己的 GitHub 副本。每期确认后直接发布，无需手动上传。</span>
+        </label>
+      </div>
+      <p class="muted">只能在首次保存前绑定网站。之后如需绑定或更换网站，请新建编辑部。</p>
+      <div id="siteSetup" hidden>
+        <a href="https://github.com/montaneh/curiosity-press/fork" target="_blank" rel="noreferrer noopener">创建我的副本（Fork）↗</a>
+        <p class="muted">选择个人账号，保留公开仓库名 curiosity-press，点击 Create fork。已有副本可跳过。</p>
+        <label for="owner">你的 GitHub 用户名</label>
+        <input id="owner" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="只填一次账号名，无需密码" aria-describedby="ownerHelp ownerError">
+        <div class="warn muted" id="ownerError" role="status"></div>
+        <p class="muted" id="ownerHelp">填写用户名只会生成专属链接，不会创建网站或登录账号。</p>
+        <div id="siteSteps" hidden>
+          <div id="siteLinks"></div>
+          <p class="muted">依次打开这两页，先启用工作流，再把 Pages 的 Source 设为 GitHub Actions。</p>
+          <div class="inset" id="siteHint" role="status"></div>
+        </div>
+        <p class="muted">请先配置本机 Git 凭据。绑定后备稿时会联网读取副本，只有确认出刊后才会推送。</p>
+      </div>
     </div>
     <div class="inset" id="bound"></div>
     <div class="tools">
@@ -540,13 +571,33 @@ function setPackage(profile){
 }
 function clearProposal(){
   proposed=null;$('approval').hidden=true;$('setupError').textContent='';
-  $('owner').value='';$('siteHint').textContent='';
+  $('localMode').checked=true;$('owner').value='';updateBinding();
 }
-$('owner').oninput=()=>{
-  const name=$('owner').value.trim().toLowerCase();
-  $('siteHint').textContent=name?'将自动使用发布地址 https://'+name+'.github.io/curiosity-press/':'';
-  $('store').textContent=name?'核对发布目标 →':'保存到本机';
-};
+function choosingSite(){
+  return !state.profile&&!state.target&&$('webMode').checked;
+}
+function updateBinding(){
+  const web=choosingSite();
+  const name=web?$('owner').value.trim().toLowerCase():'';
+  const error=name==='montaneh'?'这是开源项目的账号。请填写你自己的副本所有者用户名。':
+    name&&(!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/.test(name)||name.includes('--'))?
+      '请只填写 GitHub 用户名，不含网址或仓库路径。':'';
+  $('siteSetup').hidden=!web;
+  $('owner').disabled=!web;
+  $('ownerError').textContent=error;
+  $('owner').setAttribute('aria-invalid',String(!!error));
+  $('store').textContent=web?'核对发布目标 →':'保存到本机';
+  $('store').disabled=web&&(!name||!!error);
+  $('siteLinks').replaceChildren();$('siteHint').textContent='';
+  $('siteSteps').hidden=!name||!!error;
+  if(!name||error)return;
+  const repo='https://github.com/'+name+'/curiosity-press/';
+  $('siteLinks').append(link('启用 Actions ↗',repo+'actions','flat',true),
+    link('设置 Pages ↗',repo+'settings/pages','flat',true));
+  $('siteHint').textContent='预计读者网址 · 首期发布并校验后再分享\nhttps://'+name+'.github.io/curiosity-press/';
+  return name;
+}
+$('webMode').onchange=$('localMode').onchange=$('owner').oninput=updateBinding;
 $('package').oninput=clearProposal;
 $('goImport').onclick=()=>setPackage(null);
 $('back').onclick=()=>show(state.profile?'settings':'welcome');
@@ -564,7 +615,6 @@ $('examine').onclick=()=>{
     renderAssets($('assetPreview'),p);
     $('binding').hidden=!!state.profile||!!state.target;
     $('bound').textContent=state.target?'已绑定公开目标 '+state.target+'。将使用该账户的 GitHub Pages 默认地址。':state.profile?'当前编辑部仅在本机出刊。':'';
-    $('store').textContent='保存到本机';
     proposed=p;$('approval').hidden=false;$('approval').scrollIntoView({block:'start'});
   }catch(e){$('setupError').textContent=e.message}
 };
@@ -720,7 +770,7 @@ function offerPublication(root,id){
   const packet=link('下载最新一期 press.json','/edition/'+s.receipt.sha256+'/press.json','act approved');
   packet.id=id;packet.download='press.json';
   const tools=el('div','','tools');
-  tools.append(packet,link('按步骤发布网站 ↗','https://montaneh.github.io/curiosity-press/#publish','flat',true));
+  tools.append(packet,link('用 GitHub 发布这期 ↗','https://montaneh.github.io/curiosity-press/#github','flat',true));
   panel.append(row(el('h3','把这份报纸公开给读者'),el('small',s.receipt.date)),
     el('p','下载不会公开。文件只含最新确认的一期和当时的刊物设置。'),
     tools,el('p','首次请按向导 Fork 项目并上传 press.json。下一期用新的出刊日期，文件名不变。','muted'),
@@ -889,7 +939,7 @@ function render(nextPage){
   $('clock').textContent=s.today?.replaceAll('-',' . ');
   $('status').className='inset';
   $('status').textContent=s.demo?'正在试用虚构稿件。本机示范可随时清空。':
-    s.target?'已连接公开目标 '+s.target+'。保存待审稿时联网核对个人 Fork，确认后才提交。':'';
+    s.target?'已绑定发布目标 '+s.target+'。保存待审稿时联网核对个人 Fork，确认后才提交。':'';
   if(!s.profile){renderHistory();show('welcome');return}
   renderToday();
   $('delegateBox').hidden=s.demo||!s.delegation||s.profile.mode!=='agent';
@@ -981,11 +1031,9 @@ $('demo').onclick=()=>post('demo');
 $('resetDemo').onclick=()=>ask('清空本机示范？','将移除示范设置、示范稿件和所有示范归档。需要保留可以先在历史归档下载备份。','清空示范',()=>post('resetDemo'));
 $('store').onclick=()=>{
   if(!proposed||blockChanges())return;
-  const owner=$('owner').value.trim().toLowerCase();
-  if(!state.profile&&!state.target&&owner){
-    if(!/^[a-z0-9][a-z0-9-]{0,38}$/.test(owner)||owner.endsWith('-')||owner.includes('--')||owner==='montaneh'){
-      $('owner').focus();return toast('请只填个人 Fork 的 GitHub 用户名，不能使用项目上游账号。',true);
-    }
+  if(choosingSite()){
+    const owner=updateBinding();
+    if(!owner)return $('owner').focus();
     const target=owner+'/curiosity-press';
     return ask('绑定 '+target+'？','首次保存后不能更换。报纸将使用 https://'+owner+'.github.io/curiosity-press/ 。准备待审稿时，允许编辑部用本机 Git 凭据联网读取该仓库。现在不会上传稿件，只有确认出刊才会公开推送。','确认绑定并允许读取',
       ()=>post('settings',{profile:proposed,target}));

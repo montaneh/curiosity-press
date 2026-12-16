@@ -33,7 +33,6 @@
       if (a.image) warnings.push('请确认图片许可覆盖本次用途和署名方式。');
       return warnings;
     });
-    if (example(hostOf(paper.baseUrl))) notes.push('正在使用示例站址。公开 ZIP 前请替换发布根地址，GitHub 工作流会自动配置。');
     if (paper.support) notes.push('请确认赞助或订阅网址属于你认可的收款方。');
     if (rows.length>=4 && Math.max(...counts.values())>=rows.length*.75) notes.push('至少四分之三的稿件来自同一站点，请检查是否遗漏其他视角。');
     return {notes,articles,hosts:counts.size,verified:rows.filter(a=>checked.has(a)).length};

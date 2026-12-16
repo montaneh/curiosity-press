@@ -14,12 +14,11 @@
   const pad = n => String(n).padStart(2, '0');
 
   // This fixed function is shipped with the issue. No article text becomes JavaScript.
-  function reader() {
+  function reader(address, feed) {
     const $ = id => document.getElementById(id);
     const stories = [...document.querySelectorAll('article.story')];
     const sections = [...document.querySelectorAll('[data-section]')];
-    const query = $('query'), saved = $('saved'), key = 'cp.portable:' +
-      document.querySelector('link[rel=canonical]').href;
+    const query = $('query'), saved = $('saved'), key = 'cp.portable:' + address;
     const normalize = value => value.normalize('NFKC').toLowerCase();
     const text = stories.map(el => normalize(el.textContent));
     const urls = stories.map(el => el.querySelector('.original').href);
@@ -95,7 +94,7 @@
           event.preventDefault();
           location.hash = target;
         };
-        else if (target === 'rss.xml') a.hidden = true;
+        else if (target === feed) a.hidden = true;
         else a.target = '_blank';
       }
     }
@@ -140,7 +139,7 @@
     </article>`;
   }
 
-  function html({paper:p,issue}, css) {
+  function html({paper:p,issue}, css, {unknownAddress = false, demo = false} = {}) {
     const rows = issue.articles;
     const counts = new Map();
     for (const a of rows) counts.set(a.section, (counts.get(a.section) || 0) + 1);
@@ -151,7 +150,15 @@
     const list = p.modules.includes('reading-list') ? `<section id="list"><h2>原文清单</h2><ol>${rows.map(a =>
       `<li><a rel="noreferrer" href="${url(a.url)}">${escape(a.title)} <small>${escape(a.source)} ↗</small></a></li>`).join('')}</ol></section>` : '';
     const support = p.support ? `<a class="support" href="${url(p.support.url,true)}" rel="noreferrer sponsored">${escape(p.support.label)} ↗</a>` : '';
-    const label = /(^|\.)example\.(org|net|com)$/i.test(new URL(p.baseUrl).hostname) ? '虚构样刊 · ' : '';
+    const example = value => /(^|\.)example\.(org|net|com)$/i.test(new URL(value).hostname);
+    const fictional = demo || (unknownAddress ? rows.every(a => example(a.url)) : example(p.baseUrl));
+    const label = fictional ? '虚构样刊 · ' : '';
+    const metadata = unknownAddress ? '' :
+      `<link rel="canonical" href="${base(p)}"><link rel="alternate" type="application/rss+xml" href="rss.xml">`;
+    const feed = unknownAddress ? '' : '<a href="rss.xml">RSS</a>';
+    // Both branches are fixed code. Never interpolate a user-supplied URL into script.
+    const readerArgs = unknownAddress ? 'location.origin + location.pathname' :
+      "document.querySelector('link[rel=canonical]').href, 'rss.xml'";
     if (!/^#[0-9a-f]{6}$/i.test(p.accent) || /<\/style/i.test(css)) throw Error('请检查样式');
     const rgb = p.accent.slice(1).match(/../g).map(n=>parseInt(n,16));
     const y = rgb[0]*.299 + rgb[1]*.587 + rgb[2]*.114;
@@ -164,7 +171,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>${logo} · ${date}</title><meta name="description" content="${escape(p.description)}">
-<link rel="canonical" href="${base(p)}"><link rel="alternate" type="application/rss+xml" href="rss.xml">
+${metadata}
 <style>${css}</style></head>
 <body class="${escape(p.style)} ${escape(p.theme)}" style="--accent:rgb(${accent.join(',')})">
 <header><div class="top"><span>${label}${escape(p.byline)}</span><time>${date}</time></div>
@@ -180,8 +187,8 @@
 <p id="session" hidden role="status">当前浏览器限制存储，收藏仅在本次阅读中保留。</p>
 <div class="stories">${rows.map((a,i)=>card(a,i,rows.length)).join('')}</div>
 ${list}</main>
-<footer><span>${logo}　/　${escape(p.byline)}</span>${support}<a href="rss.xml">RSS</a><a href="#browse">本期目录 ↑</a></footer>
-<scr` + 'ipt>(' + reader.toString() + ')();</scr' + 'ipt></body></html>\n';
+<footer><span>${logo}　/　${escape(p.byline)}</span>${support}${feed}<a href="#browse">本期目录 ↑</a></footer>
+<scr` + 'ipt>(' + reader.toString() + ')(' + readerArgs + ');</scr' + 'ipt></body></html>\n';
   }
 
   function rss({paper, issue}) {
@@ -223,11 +230,13 @@ ${list}</main>
       ...u16(central.length), ...u16(central.length), ...u32(length), ...u32(offset), ...u16(0)]);
     return new Blob([...local, ...central, end], {type:'application/zip'});
   }
-  function zip(packet, css) {
+  function zip(packet, css, options) {
+    if (options?.unknownAddress === true)
+      return archive({'index.html': html(packet, css, options), LICENSE});
     const sitemap = '<?xml version="1.0" encoding="UTF-8"?>' +
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' +
       base(packet.paper) + '</loc></url></urlset>';
-    return archive({'index.html': html(packet, css), 'rss.xml': rss(packet), 'sitemap.xml': sitemap, LICENSE});
+    return archive({'index.html': html(packet, css, options), 'rss.xml': rss(packet), 'sitemap.xml': sitemap, LICENSE});
   }
   const LICENSE = `
 MIT License

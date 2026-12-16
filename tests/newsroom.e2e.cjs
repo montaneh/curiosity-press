@@ -63,14 +63,14 @@ async function save(page,selector,folder){
   await download.saveAs(dest);
   return dest;
 }
-const guide='https://montaneh.github.io/curiosity-press/#publish';
+const guide='https://montaneh.github.io/curiosity-press/#github';
 async function downloadEdition(page,home,section,id){
   const link=page.locator(section+' #'+id);
   assert.equal(await link.textContent(),'下载最新一期 press.json');
   const url=await link.getAttribute('href');
   assert.ok(url.startsWith(page.url()+'edition/'));
   assert.match(url.slice(page.url().length),/^edition\/[a-f0-9]{64}\/press\.json$/);
-  const wizard=page.locator(section).getByRole('link',{name:'按步骤发布网站 ↗'});
+  const wizard=page.locator(section).getByRole('link',{name:'用 GitHub 发布这期 ↗'});
   assert.equal(await wizard.getAttribute('href'),guide);
   assert.match(await wizard.getAttribute('rel'),/noreferrer/);
   const file=await save(page,'#'+id,home);
@@ -100,6 +100,12 @@ async function boundView(page,pending){
     if(status==='verified')assert.match(await area.textContent(),/已核对线上版本/);
     await width(page);
   }
+  await page.click('[data-page=settings]');
+  await page.click('#modify');
+  await page.click('#examine');
+  await page.locator('#approval').waitFor();
+  assert.ok(await page.isHidden('#binding'));
+  assert.ok((await page.textContent('#bound')).includes(target));
 }
 async function preview(page,headline){
   const [proof]=await Promise.all([page.context().waitForEvent('page'),page.click('#proofLink')]);
@@ -224,6 +230,44 @@ async function demo(page,home){
   assert.equal(cli(home,'status').status,'idle');
 }
 
+async function firstDestination(page){
+  const local=page.getByRole('radio',{name:'只在本机试用'});
+  const web=page.getByRole('radio',{name:'发布到我的网站'});
+  assert.ok(await local.isChecked());
+  assert.ok(await page.isHidden('#siteSetup'));
+  assert.equal(await page.inputValue('#owner'),'');
+  assert.equal(await page.textContent('#store'),'保存到本机');
+  await capture(page,'setup-local');
+  await web.check();
+  assert.ok(await page.isDisabled('#store'));
+  assert.equal(await page.getAttribute('#siteSetup a','href'),'https://github.com/montaneh/curiosity-press/fork');
+  const links=page.locator('#siteLinks a');
+  for(const invalid of ['MONTANEH','somebody/other','-name','a--b','x'.repeat(40)]){
+    await page.fill('#owner',invalid);
+    assert.ok(await page.isDisabled('#store'));
+    assert.ok(await page.isVisible('#ownerError'));
+    assert.equal(await links.count(),0);
+    assert.equal(await page.textContent('#siteHint'),'');
+  }
+  await page.fill('#owner','Synthetic-Editor');
+  const repo='https://github.com/synthetic-editor/curiosity-press/';
+  assert.deepEqual(await links.evaluateAll(items=>items.map(a=>a.href)),[repo+'actions',repo+'settings/pages']);
+  for(const a of await page.locator('#siteSetup a').all())assert.match(await a.getAttribute('rel'),/noreferrer/);
+  const reader='https://synthetic-editor.github.io/curiosity-press/';
+  assert.ok((await page.textContent('#siteHint')).includes(reader));
+  await capture(page,'setup-web');
+  await page.getByRole('button',{name:'核对发布目标 →'}).click();
+  assert.match(await page.textContent('#question'),/synthetic-editor\/curiosity-press/);
+  assert.ok((await page.textContent('#detail')).includes(reader));
+  await page.click('#no');
+  assert.equal((await localState(page)).target,'');
+  // The previous username must not bind a site after switching back to local.
+  await local.check();
+  assert.ok(await page.isHidden('#siteSetup'));
+  assert.equal(await links.count(),0);
+  assert.equal(await page.textContent('#store'),'保存到本机');
+}
+
 async function handoff(page,home){
   const sources=sample.issue.articles.map(a=>({name:a.source,url:a.sourceUrl,section:a.section,format:'manual'}));
   const profile={interests:'海边的城市与人的日常生活',rules:'关注能在现场核对的观察方法。',paper:sample.paper,
@@ -239,9 +283,10 @@ async function handoff(page,home){
   await page.fill('#package','```json\n'+JSON.stringify(profile)+'\n```');
   await page.click('#examine');
   assert.equal(await page.locator('#assetPreview article').count(),5);
-  assert.equal(await page.inputValue('#owner'),'');
+  await firstDestination(page);
   await page.click('#store');
   await page.locator('#agent').waitFor();
+  assert.equal((await localState(page)).target,'');
   assert.match(await page.inputValue('#delegation'),/curiosity\.newsroom brief/);
   await capture(page,'agent');
   await page.click('[data-page=settings]');

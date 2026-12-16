@@ -11,7 +11,7 @@
 1. 将 [Curiosity Press](https://github.com/montaneh/curiosity-press/fork) Fork 到自己的个人账号。使用公开仓库，保留名称 `curiosity-press` 和默认分支 `main`。仓库需允许你直接推送到 `main`。自定义域名、组织仓库和私有部署请选[其他发布方式](PUBLISH.md)。
 2. 在自己的 Fork 中启用 **Actions**，再打开 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。保留默认网址，如 `https://reader.github.io/curiosity-press/`。让仓库变量 `PRESS_AUTO` 保持关闭。已有确认文件时，工作流会拒绝定时或手动勾选 `collect` 的直接采集发布。
 3. 本机安装 Git，预先配置可写个人 Fork 的凭证。编辑台不收集令牌，也不会弹出登录流程。下载与该 Fork 同版本的完整项目，在可信的本地副本中运行。编辑部可以和日常使用的代码仓库分开。
-4. 启动本地编辑部，导入设置并点「核对设置」。在「GitHub 个人用户名」中只填写自己的用户名，再点「核对发布目标」和「确认绑定并允许读取」。程序将使用个人 Pages 地址。首次保存后将锁定目标。已有本机报纸想另办一份公开报纸，可用下方命令另开全新的编辑部，将 `reader` 换成自己的小写用户名。
+4. 启动本地编辑部，导入设置并点「核对设置」。选「发布到我的网站」，在「你的 GitHub 用户名」里填自己的账号名，按专属链接检查 Actions 与 Pages 设置，再点「核对发布目标」和「确认绑定并允许读取」。程序将使用个人 Pages 地址。首次保存后将锁定目标。已有本机报纸想另办一份公开报纸，可用下方命令另开全新的编辑部，将 `reader` 换成自己的小写用户名。
 
 ```sh
 python3 -B -m curiosity.newsroom --home "$HOME/press-public" --github reader/curiosity-press --open

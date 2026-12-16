@@ -22,7 +22,7 @@ Ground factual claims only in the source material you read. The article date is 
 
 ## Standalone issue only
 
-For a chat-only session, provide one JSON block or file for [the browser editor](https://montaneh.github.io/curiosity-press/) or offline desk.html. Keep editorial notes outside the block. Users can paste a repair request back into the same conversation. Preserve verified facts when correcting format. Point to 即刻预览 for instant preview, 下载单期网站 ZIP for a standalone site and 下载 press.json for editable copy. The [fictional archive](https://montaneh.github.io/curiosity-press/sample/) demonstrates multiple issues. Never claim an untested build.
+For a chat-only session, provide one JSON block or file for [the browser editor](https://montaneh.github.io/curiosity-press/) or offline desk.html. Keep editorial notes outside the block. Users can paste a repair request back into the same conversation. Preserve verified facts when correcting format. Point to 生成我的日报网站 for a preview, 获取网址 → 下载网站 ZIP for a standalone site and 保存可编辑稿 for an editable copy. Downloading does not publish anything. The [fictional archive](https://montaneh.github.io/curiosity-press/sample/) demonstrates multiple issues. Never claim an untested build.
 
 With a local Curiosity Press checkout, use Python 3.10+ at its root. Keep unpublished drafts in a private workspace. Before writing, inspect existing paths. Use fresh paths for new drafts and builds. Run the following for a local review.
 

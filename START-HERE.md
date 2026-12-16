@@ -2,15 +2,15 @@
 
 **Bring your own AI. Create your own newspaper.**
 
-**长期办报请先看[私人编辑部](README.md#私人编辑部)。** 用一段话建立长期偏好，授权 Agent 或本机订阅定时备稿。已配置后，下一期直接去「今日审稿」。[设置包](docs/BRIEFING.md)和[当期委托](skills/curiosity-press/references/newsroom.md)各有专用格式。
+[创建我的日报网站](https://montaneh.github.io/curiosity-press/) · [翻阅样报](https://montaneh.github.io/curiosity-press/sample/)
 
-**日报已经做好？** 在「审稿出刊」下载 `press.json`，打开[发布网站指南](https://montaneh.github.io/curiosity-press/#publish)。如果已有网站 ZIP 或已绑定私人编辑部，请[按手头文件选择发布方式](docs/PUBLISH.md)。
+在编辑台写一段话，点「复制要求，发给我的 AI」。去自己的 AI 对话粘贴并发送。回来粘贴完整回答，点「生成我的日报网站」。不需要 API 密钥。下方的长说明供 AI 使用。
 
-## 用普通对话试做一期
+**已经有稿件？** [直接看怎么拿到网站](#读者怎样拿到网站)。想自动备稿、确认后发到同一网址，请看[私人编辑部](README.md#私人编辑部)。
 
-**[直接打开编辑台](https://montaneh.github.io/curiosity-press/) · [翻阅虚构的多期样刊](https://montaneh.github.io/curiosity-press/sample/)**
+## 也可以直接在对话中开始
 
-你是谁？你对哪些领域感兴趣？可以用职业、爱好或正在做的事介绍自己，也可以只写想追问的问题和常看的来源。把编辑台生成的指令发给常用的 AI。也可以直接复制下面这段，把最后一行换成自己的想法。AI 读不了网页时，把本页全文一并粘贴过去。手动对话无需另配 API，也不会自动关联账户或建立定时任务。
+复制下面这段，把最后一行换成自己的想法。AI 读不了网页时，把本页全文一并粘贴过去。
 
 > 请用 Curiosity Press 帮我办报，按这份指南生成可导入的 press.json。先了解我的兴趣和信息源，说明你能实际读取哪些内容，只使用能核实的材料。指南在 https://github.com/montaneh/curiosity-press/blob/main/START-HERE.md
 >
@@ -66,9 +66,8 @@
 
 ## 读者怎样拿到网站
 
-1. 在[编辑台](https://montaneh.github.io/curiosity-press/)选择「导入稿件」，粘贴回答。若格式有误，把[修正指令](docs/INTAKE.md)发回同一段 AI 对话，再导入修正后的稿件。
-2. 核对原文、日期、署名、授权和推荐理由。删除不适合公开的内容，选择「即刻预览」。点「下载 press.json」留存稿件，方便续编。
-3. 一期独立站点用「下载单期网站 ZIP」，解压后打开 index.html。要公开访问，请先填好实际发布根地址，再下载并上传到静态主机。下载本身不会发布。
-4. 要长期保留多期归档，按[发布指南](docs/PUBLISH.md)把审核过的 press.json 上传到自己的 Fork。**公开仓库的文件和历史都可以被查看。** 要定时采集公开订阅，另读[自动出刊指南](docs/AUTOMATION.md)。
+1. 在[编辑台](https://montaneh.github.io/curiosity-press/)点「已有回答，直接粘贴」，粘贴完整回答，点「生成我的日报网站」。若格式有误，把[修正指令](docs/INTAKE.md)交给同一个 AI 重写。
+2. 预览后点「审稿和修改」，核对原文、日期、署名、授权和推荐理由。移除不适合公开的内容。点「保存可编辑稿」可以保留一份 `press.json`。
+3. 点「获取网址 → 下载网站 ZIP」。解压后可以直接打开 index.html。要公开访问，请[将网站 ZIP 上传至自己的账号并确认发布](docs/PUBLISH.md#用网站-zip-上线)，再分享托管商给你的网址。单期网站同址更新会替换上期。
 
-想调整工作方法，可单独复制[编辑提示词](skills/curiosity-press/references/editorial.md)。有文件操作能力的 Agent 可以使用[完整 Skill](skills/curiosity-press/SKILL.md)。
+长期办报、保留多期可使用[私人编辑部](README.md#私人编辑部)，也可以[用 GitHub Pages 上传定稿](docs/PUBLISH.md#首次设置-github-pages)。公开仓库的文件和历史都可以被查看。

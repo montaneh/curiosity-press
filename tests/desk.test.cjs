@@ -36,6 +36,16 @@ run(html.split('<script>')[1].split('</script>')[0]);
 assert.equal(ui.preview.hidden,true);
 const hint=html.match(/<textarea\b(?=[^>]*\bid="brief")[^>]*\bplaceholder="([^"]*)"/)?.[1];
 assert.match(hint,/我是一名.*感兴趣/s);
+ui.brief.value='最近读了《湿地》，想关注观鸟。';
+ui.brief.oninput();
+assert.equal(ui.mockName.textContent,'潮汐观察报');
+ui.brief.value='日报叫《海的边缘》。只给编辑看的要求。';
+ui.brief.oninput();
+assert.equal(ui.mockName.textContent,'海的边缘');
+ui.readDemo.onclick();
+assert.match(ui.proof.srcdoc,/海的边缘/);
+assert.doesNotMatch(ui.proof.srcdoc,/只给编辑/);
+assert.equal(run('data'),null);
 ui.brief.value='我是一名自然教育老师，对河口生态和湿地修复感兴趣。每周两条短讯。';
 ui.brief.oninput();
 for(const text of [ui.brief.value,'角色','兴趣领域','栏目','公开','真实姓名']){

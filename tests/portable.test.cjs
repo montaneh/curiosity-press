@@ -23,6 +23,8 @@ Object.assign(article, {title:hostile, summary:hostile, section:hostile, source:
   note:{title:hostile,text:hostile},image:{url:'https://media.example.org/test.png',
     alt:hostile,credit:hostile,license:hostile,page:'https://media.example.org/source'}});
 const page = html(packet, css);
+assert.ok(page.includes(`<link rel="canonical" href="${packet.paper.baseUrl}">`));
+assert.match(page, /<a href="rss\.xml">RSS<\/a>/);
 assert.ok(page.includes(css));
 assert.ok(!page.includes(hostile));
 assert.ok(!page.includes('<img '));
@@ -75,5 +77,48 @@ with zipfile.ZipFile(BytesIO(sys.stdin.buffer.read())) as package:
   assert.equal(result.site,packet.paper.baseUrl);
   assert.equal(result.title,hostile);
   assert.deepEqual(result.links,packet.issue.articles.map(a=>a.url));
-  console.log('PASS portable HTML, escaping, ZIP CRC + exact contents, RSS, sitemap, MIT notice');
+  const portable = zip(packet,css,{unknownAddress:true});
+  const exported = JSON.parse(execFileSync('python3',['-B','-c',`
+from io import BytesIO
+import json,sys,zipfile
+with zipfile.ZipFile(BytesIO(sys.stdin.buffer.read())) as package:
+    assert package.testzip() is None
+    assert sorted(package.namelist()) == ["LICENSE", "index.html"]
+    print(json.dumps({name: package.read(name).decode() for name in package.namelist()}))
+`],{input:Buffer.from(await portable.arrayBuffer()),encoding:'utf8'}));
+  const detached=exported['index.html'];
+  assert.equal(exported.LICENSE.trim(),read('LICENSE').trim());
+  assert.doesNotMatch(detached,/canonical|rss\.xml|sitemap\.xml|application\/rss\+xml/i);
+  assert.ok(!detached.includes(packet.paper.baseUrl));
+  assert.ok(!detached.includes(hostile));
+  assert.ok(detached.includes(article.sourceUrl));
+  assert.ok(detached.includes(article.url.replace('&','&amp;')));
+  assert.match(detached,/虚构样刊/);
+  assert.match(detached,/class="support"/);
+  assert.match(detached,/href="#story-2"/);
+  assert.match(detached,/id="query"/);
+  assert.match(detached,/id="saved"/);
+  const unknown = structuredClone(packet);
+  delete unknown.paper.baseUrl;
+  assert.equal(html(unknown,css,{unknownAddress:true}),detached);
+  assert.equal(html(packet,css),page);
+  // Start the exported reader without a canonical link. No network or browser required.
+  let readKey;
+  const nodes = new Map();
+  vm.runInNewContext(detached.split('<script>')[1].split('</script>')[0],{
+    window:{addEventListener(){}},
+    location:{protocol:'https:',origin:'https://reader.example.org',pathname:'/latest/',hash:'',search:'?x=1'},
+    document:{
+      body:{classList:{toggle(){}}},
+      querySelectorAll:()=>[],
+      getElementById(id){
+        if(!nodes.has(id))nodes.set(id,{getAttribute:()=>null,value:''});
+        return nodes.get(id);
+      }
+    },
+    localStorage:{getItem(key){readKey=key;return null;}}
+  });
+  assert.equal(readKey,'cp.portable:https://reader.example.org/latest/');
+  assert.equal(typeof nodes.get('query').oninput,'function');
+  console.log('PASS portable HTML, escaping, ZIP CRC + exact contents, optional address, RSS, sitemap, MIT notice');
 })().catch(error=>{console.error(error);process.exitCode=1});
