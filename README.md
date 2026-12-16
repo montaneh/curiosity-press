@@ -1,7 +1,7 @@
 # Curiosity Press
 
-**Bring your own AI. Create your own newspaper.**<br>
-带上你自己的 AI，创建一份属于你的报纸。
+**Bring your own AI. Create your own curiosity newspaper.**<br>
+带上你自己的 AI，创建一份属于你的好奇心日报。
 
 [**启动私人编辑部**](#私人编辑部) · [试做一期](https://montaneh.github.io/curiosity-press/) · [**翻阅多期样报**](https://montaneh.github.io/curiosity-press/sample/) · [下载项目 ZIP](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip) · [Fork 办报](https://github.com/montaneh/curiosity-press/fork) · [English](docs/EN.md) · [贡献一个想法](CONTRIBUTING.md)
 
