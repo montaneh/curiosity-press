@@ -43,6 +43,29 @@ class EditionTests(unittest.TestCase):
         self.assertFalse(press.ingest(self.root, self.packet))
         self.assertEqual(press.read(self.root / 'paper.json'), updated)
 
+    def test_long_edition_guide_respects_settings_and_escapes_text(self):
+        items = self.issue["articles"]
+        items[:] = [dict(self.row, title=f"<headline {i}>", section=f"<topic {i%2}>",
+                         url=f"https://field.example.org/item-{i}") for i in range(12)]
+        files = press.from_packet(self.packet)
+        home = files["index.html"].decode()
+        guide = home.split('<section class="issue-guide module-spotlight">')[1].split("</section>")[0]
+        self.assertIn("&lt;topic 0&gt;", guide)
+        self.assertIn("&lt;headline 11&gt;", guide)
+        self.assertNotIn("<headline", guide)
+        self.assertNotIn("<img", guide)
+        self.assertEqual(guide.count("<li>"), 12)
+        self.assertEqual(home.count("<article "), 12)
+        self.packet["paper"]["modules"] = []
+        self.assertNotIn(b'issue-guide', press.from_packet(self.packet)["index.html"])
+        self.packet["paper"]["modules"] = ["spotlight"]
+        items.pop()
+        self.assertNotIn(b'issue-guide', press.from_packet(self.packet)["index.html"])
+        items.append(dict(self.row, url="https://field.example.org/single-topic"))
+        for item in items:
+            item["section"] = "同一栏"
+        self.assertNotIn(b'issue-guide', press.from_packet(self.packet)["index.html"])
+
     def test_new_edition_and_previous_preserved(self):
         press.ingest(self.root, self.packet)
         prior = deepcopy(self.issue)

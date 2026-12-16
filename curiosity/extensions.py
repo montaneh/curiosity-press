@@ -105,19 +105,40 @@ def folio_plate():
     )
 
 
-def issue_modules(modules, rows, link):
+def _guide(groups, link, article_path, key, title):
+    """Give long editions a compact, keyboard-accessible index in editorial order."""
+    columns = []
+    for (_, section), group in groups.items():
+        pick = group[1] if not columns and len(group) > 1 else group[0]
+        thumbnail = pick.get("image", {}).get("url")
+        titles = "".join(f'<li>{link(article_path(item), item["title"])}</li>' for item in group)
+        columns.append(
+            f'<div><details><summary>{escape(section)}<small>{len(group)} 篇</small></summary>'
+            f'<ol>{titles}</ol></details>'
+            f'{link(article_path(pick), pick["title"], thumbnail=thumbnail)}</div>'
+        )
+    return (f'<section class="issue-guide module-{key}"><div class="guide-heading"><h2>{title}</h2>'
+            f'<span>点栏目名展开本期篇目</span></div>{"".join(columns)}</section>')
+
+
+def issue_modules(modules, rows, link, article_path):
     """Return a section index and any supplemental blocks for just this issue."""
-    cover, blocks = "", []
+    cover, guide, blocks = "", "", []
     for key, module in modules.items():
         title = escape(module["title"])
         if module["kind"] == "cover":
             sections = {}
             for row in rows:
                 pair = row["interest"], row["section"]
-                sections[pair] = sections.get(pair, 0) + 1
+                sections.setdefault(pair, []).append(row)
+            if len(rows) >= 12 and len(sections) > 1 and rows[0].get("reader"):
+                sources = {row["sourceUrl"] for row in rows}
+                cover = f'<div class="cover issue-stats">{len(sections)} 个栏目　·　{len(sources)} 个来源</div>'
+                guide = _guide(sections, link, article_path, key, title)
+                continue
             index = "".join(
-                f'<li>{link("topics/" + slug + "/", name)}<small>{count:02}</small></li>'
-                for (slug, name), count in sections.items()
+                f'<li>{link("topics/" + slug + "/", name)}<small>{len(group):02}</small></li>'
+                for (slug, name), group in sections.items()
             )
             cover = f'<section class="cover module-{key}"><h2>{title}</h2><ul>{index}</ul></section>'
             continue
@@ -139,4 +160,4 @@ def issue_modules(modules, rows, link):
         if items:
             blocks.append(f'<section class="collection module-{key}">'
                           f'<h2>{title}</h2><ol>{"".join(items)}</ol></section>')
-    return cover, "".join(blocks)
+    return cover, guide, "".join(blocks)

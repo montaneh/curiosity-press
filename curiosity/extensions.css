@@ -16,3 +16,35 @@
 .collection small,.collection p{color:var(--gray)}
 .collection p{font-size:15px;margin:6px 0 0}
 @media(max-width:700px){.collection{display:block}.collection h2{margin-bottom:18px}.collection a{display:grid;grid-template-columns:minmax(0,1fr)}}
+
+/* In longer reader editions, each section opens its own list of headlines. */
+.issue-guide{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0 0 32px}
+.issue-guide>div{border-top:2px solid var(--ink)}
+.issue-guide .guide-heading{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--ink);padding:14px 0;margin-bottom:-24px}
+.guide-heading h2{font-size:21px}
+.guide-heading span,.issue-stats{font:13px/1.6 var(--sans);color:var(--gray)}
+.caption:has(+.issue-stats){gap:10px;justify-content:start}
+@media(max-width:850px){
+  .caption:has(+.issue-stats){float:left;margin:14px 0}
+  .cover.issue-stats{margin:0;justify-content:end;padding:16px 0}
+  .issue-stats+.grid{clear:both}
+}
+@media(max-width:359px){.caption:has(+.issue-stats){float:none;margin-bottom:4px}.cover.issue-stats{justify-content:start;padding:0 0 10px}}
+.issue-guide summary{display:flex;align-items:center;padding:10px 0;cursor:pointer;font:650 14px/1.6 var(--sans);color:var(--accent)}
+.issue-guide summary::-webkit-details-marker{display:none}
+.issue-guide small{margin-left:auto;font:12px/1.6 var(--mono);color:var(--gray)}
+.issue-guide summary:after{content:"+";margin-left:8px;font:18px var(--mono)}
+.issue-guide details[open] summary:after{content:"−"}
+.issue-guide details[open]+a{display:none}
+.issue-guide ol{margin:0;padding:0 0 0 1.4em;font-size:15px}
+.issue-guide li{border-top:1px solid var(--line);padding:7px 0}
+.issue-guide img{width:100%;height:auto;aspect-ratio:2;object-fit:cover;display:block;margin:0 0 10px}
+.issue-guide>div>a{display:block;font:700 clamp(17px,1.5vw,21px)/1.5 var(--head);text-wrap:pretty}
+.issue-guide a:hover{color:var(--accent)}
+@media(max-width:900px){.issue-guide{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}}
+@media(max-width:600px){
+  .issue-guide{margin-top:12px}
+  .issue-guide summary{font-size:13px}
+  .issue-guide>div>a{font-size:16px}
+  .issue-guide>div:has(details[open]){grid-column:1/-1}
+}

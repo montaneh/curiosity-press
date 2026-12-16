@@ -4,12 +4,18 @@
 
 [Read the fictional newspaper](https://montaneh.github.io/curiosity-press/sample/) · [Mobile view](phone.jpg) · [Browse past editions](https://montaneh.github.io/curiosity-press/sample/archive/)
 
+Explore a day in the fictional port of Qīwān through **40 stories in 8 sections**, drawn from 19 invented sources. The lead story follows the sounds of a ferry arriving at dusk.
+
 <a href="https://montaneh.github.io/curiosity-press/sample/">
   <picture>
     <source media="(max-width: 600px)" srcset="phone.jpg">
-    <img src="folio.jpg" alt="The finished newspaper homepage with a custom masthead, topic navigation, a lead story, reading notes, source links and two more stories.">
+    <img src="folio.jpg" alt="An illustrated ferry story and eight section previews covering sound, cognition, books and film, coastal life, urban design, music, tools and activities.">
   </picture>
 </a>
+
+Open a section heading below the lead to see all five headlines. Each story links to its fictional source and explains why it was selected. The issue includes 15 reading notes and 9 original illustrations. [Read a research note](https://montaneh.github.io/curiosity-press/sample/articles/503cf6da0f5a99fa3ce8/) or [search all 59 stories across four editions](https://montaneh.github.io/curiosity-press/sample/archive/).
+
+To reproduce the illustrated demo offline, run `python3 -B showcase.py --base-url https://press.example.org/ --output out-showcase` from the repository root. Open `out-showcase/sample/index.html`. The editor keeps a separate three-story packet for quick trials.
 
 For recurring editions use the [private newsroom](NEWSROOM.md). Start it with Python 3.10+ using `Start.command`, `Start.bat` or `python3 -B -m curiosity.newsroom --open`. Configure your interests, sources and editorial rules once. A scheduled local Agent or an approved feed reader can deliver drafts for review. Approve a specific issue to archive it locally or push to your configured personal Fork. Keep your backup and reading notes private.
 

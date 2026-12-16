@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-09",
+  "articles": [
+    {
+      "title": "一座灯塔，两条海岸线",
+      "date": "2026-12-09",
+      "section": "海岸生态",
+      "source": "潮间带手记",
+      "sourceUrl": "https://station.example.org/",
+      "url": "https://station.example.org/lighthouse",
+      "summary": "在旧灯塔窗边固定一块透明画板，间隔六小时描下两条海岸线。两次都能看见的那块礁石，退潮后竟然可以从岸边走到。",
+      "whyRead": "把灯塔栏杆当作固定参照，就能看出水位变化给步行路线带来的影响。"
+    },
+    {
+      "title": "谁把街角的路画弯了？",
+      "date": "2026-12-08",
+      "section": "城市设计",
+      "source": "街角制图室",
+      "sourceUrl": "https://studio.example.org/",
+      "url": "https://studio.example.org/shortcut",
+      "summary": "市场门前的草坪里有一道弧线。清晨摊主打开侧门，送货的小车从车站沿弧线穿过。九点侧门一关，后来的人绕去走铺好的路。",
+      "whyRead": "一张标上开门时间的地图，能多解释一条每天只出现三小时的路。"
+    },
+    {
+      "title": "木栈桥下的第二声脚步",
+      "date": "2026-12-09",
+      "section": "声音档案",
+      "source": "声音地图",
+      "sourceUrl": "https://sound.example.net/",
+      "url": "https://sound.example.net/echo",
+      "summary": "人在旧桥上走过，停在第五块板上。桥头的录音里只有一声，桥下却能听见两声。换一双软底鞋再走，第二声轻了许多。",
+      "whyRead": "桥下的声音来得略晚。怎样区分一块松动的板和水面反射的声音？"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <title>北岸望鸟窗前相隔十分钟的三次速写</title>
+  <defs>
+    <pattern id="sea" patternUnits="userSpaceOnUse" width="99" height="26">
+      <rect width="99" height="26" fill="#216763"/>
+      <path d="M0 8h48m-33 9h16m4 0h48M67 4h26M3 23h28m29 1h34" stroke="#367f76" stroke-width="2"/>
+      <path stroke="#134a4b" d="M0 11h42M60 21h39M55 7h16"/>
+    </pattern>
+    <pattern id="shallow" patternUnits="userSpaceOnUse" width="52" height="11">
+      <rect width="52" height="11" fill="#629f8c"/>
+      <path d="M1 3h24m-8 5h35" stroke="#89baa5" stroke-width="2"/>
+    </pattern>
+    <pattern id="sand" patternUnits="userSpaceOnUse" width="32" height="17">
+      <rect width="32" height="17" fill="#f4cf8a"/>
+      <path d="M0 2h18m-9 6h20m-26 6h9" stroke="#f7deb2" stroke-width="2"/>
+      <path d="M4 7h2m14 6h6m-2-10h3" stroke="#d69d53" stroke-width="1.8"/>
+    </pattern>
+    <g id="post">
+      <path fill="#143f3d" d="M-6 0l-3-51q7-5 18-3L6 0z"/>
+      <path fill="#dd6537" d="M-9-48l18-2-1 15-16 2z"/>
+      <path fill="#f3d198" d="M-8-51q6-5 17-3-9 5-17 3z"/>
+      <path stroke="#a46f43" stroke-width="2" d="M-4-30l2 22M0-32l1 11"/>
+    </g>
+    <g id="gull">
+      <ellipse cx="-6" cy="1" rx="18" ry="3" fill="#bd7e3c"/>
+      <path stroke="#7f4935" stroke-width="2.2" d="M-4-9v10m8-10v9"/>
+      <path fill="#fff6dc" stroke="#153f40" stroke-width="1.7" stroke-linejoin="round" d="M-21-22l21 3q5-1 6-6c3-10 15-6 13 2q-4 2-5 7Q9-3-5-7q-6-2-16-15z"/>
+      <path fill="#184142" d="M-22-22q9-2 16 3l6 6-11-1z"/>
+      <path fill="#7ca294" d="M-11-20q11-2 16 6-6 4-16-6z"/>
+      <path fill="#df532d" d="M18-27l10 4-10 1z"/>
+      <circle cx="14.5" cy="-26" r="1.5" fill="#133838"/>
+    </g>
+    <g id="pair">
+      <use href="#gull" transform="translate(-3 -9) scale(-.85 .85)"/>
+      <use href="#gull" transform="translate(20 6) scale(.95)"/>
+    </g>
+    <g id="flying">
+      <path d="M-24-8Q-6-11 1 1Q14-16 27-14Q19-9 5 4L-2 7Q-4 0-24-8" fill="#fff2cb" stroke="#143e3b" stroke-width="1.5"/>
+      <path d="M-25-8l10 2 6-3zm39-4 7 3 6-6z" fill="#143d3a"/>
+    </g>
+    <g id="current" fill="none">
+      <path d="M5 103q57 0 133 37t245 21M496 146q54-15 135-59t167-36M212 25q100 43 237 4" stroke="#89b4a1" stroke-width="2" stroke-dasharray="66 6 30 19"/>
+      <path stroke="#efe2b9" stroke-width="2.5" d="M10 141l60 8m16 3l31 8M717 94l42-6m-12 14 50-7M25 115l48 8M394 14l-69 8"/>
+      <path stroke="#c9d1ae" stroke-width="2" d="M8 147l40 7M692 91l87-13m-82 39 43-6M304 31l37 1"/>
+    </g>
+    <g id="ripple" fill="none" stroke="#f0eac9" stroke-width="2.5">
+      <path d="M-25-4q-18 5 12 7t39-6M-17 8q28 5 45-3m-8-10L10-6"/>
+    </g>
+  </defs>
+  <rect width="800" height="520" fill="url(#sea)"/>
+  <use href="#current"/>
+  <path fill="url(#shallow)" d="M13 10q205 67 341 53C531 48 566 3 792 20Q684 42 561 114Q471 172 265 156C98 143 33 63 13 10Z"/>
+  <path fill="#d58743" d="M38 22Q208 89 360 75C541 59 574 13 761 24Q644 52 576 96C437 188 117 160 38 22Z"/>
+  <path fill="url(#sand)" d="M38 22Q208 89 360 75C541 59 574 13 761 24Q641 42 568 90C401 169 140 148 38 22Z"/>
+  <path fill="none" stroke="#fff0ce" stroke-width="3" d="M27 22Q82 119 228 143M465 144Q568 109 593 92M614 78q60-30 91-32" stroke-dasharray="27 7 41 11"/>
+  <g fill="#a36736">
+    <ellipse cx="106" cy="64" rx="32" ry="4"/>
+    <path d="M343 129l29-4 14 3zM496 97l-33 2 12 3zM597 55l26-2-6 3z"/>
+  </g>
+  <use href="#post" transform="translate(131 64)"/>
+  <use href="#gull" transform="translate(99 58) scale(-.78 .78)"/>
+  <use href="#pair" transform="translate(159 71)"/>
+  <use href="#pair" transform="translate(212 93) scale(-1 1)"/>
+  <use href="#pair" transform="translate(234 83) scale(.86)"/>
+  <use href="#gull" transform="translate(152 93) scale(.8)"/>
+  <use href="#pair" transform="translate(264 109)"/>
+  <use href="#gull" transform="translate(311 90) scale(.8)"/>
+  <use href="#gull" transform="translate(324 119) scale(-1 1)"/>
+  <use href="#gull" transform="translate(389 108) scale(-.76 .76)"/>
+  <g transform="translate(0 174)">
+    <use href="#current"/>
+    <path fill="url(#shallow)" d="M60 31Q300 114 453 58T772 29Q687 48 583 102C420 181 163 168 60 31Z"/>
+    <path fill="#d98e48" d="M119 60Q297 117 483 61Q647 11 745 33Q679 45 579 100C439 172 218 154 119 60Z"/>
+    <path fill="url(#sand)" d="M119 60Q297 117 483 61Q647 11 745 33Q680 39 570 94C447 147 252 158 119 60Z"/>
+    <path d="M103 58Q171 125 269 136M479 135Q555 114 615 88T733 42" stroke="#f8e9c2" stroke-width="3" fill="none" stroke-dasharray="25 8 44 4"/>
+    <use href="#post" transform="translate(131 64)"/>
+    <use href="#ripple" transform="translate(131 63)"/>
+    <use href="#gull" transform="translate(249 105) scale(-.9 .9)"/>
+    <use href="#pair" transform="translate(323 113) scale(-1 1)"/>
+    <use href="#pair" transform="translate(342 96) scale(.84)"/>
+    <use href="#pair" transform="translate(370 121)"/>
+    <use href="#pair" transform="translate(398 97) scale(.92)"/>
+    <use href="#gull" transform="translate(437 109)"/>
+    <use href="#pair" transform="translate(465 86) scale(.81)"/>
+    <use href="#gull" transform="translate(543 75) scale(-.73 .73)"/>
+    <use href="#flying" transform="translate(278 44) rotate(-13)"/>
+    <use href="#flying" transform="translate(346 58) scale(.9)"/>
+    <use href="#flying" transform="translate(393 32) rotate(20) scale(.86)"/>
+  </g>
+  <g transform="translate(0 348)">
+    <use href="#current"/>
+    <path fill="url(#shallow)" d="M124 63Q287 137 480 62Q624 7 757 29Q652 65 560 112C410 171 246 154 124 63Z"/>
+    <path fill="#d58743" d="M247 112Q335 135 503 71Q644 21 741 32Q673 51 579 94Q426 163 247 112Z"/>
+    <path fill="url(#sand)" d="M247 112Q335 135 503 71Q644 21 741 32Q651 52 575 89Q419 152 247 112Z"/>
+    <path d="M218 104Q348 165 491 129Q563 112 631 73" stroke="#f8e8c2" stroke-width="3" fill="none" stroke-dasharray="15 5 39 12"/>
+    <path d="M27 34q142 41 258 44m-127-39q51 12 96 14m-70 28q88 21 130 16" stroke="#a9c7a6" stroke-width="2.5" fill="none" stroke-dasharray="37 8 20 21"/>
+    <use href="#post" transform="translate(131 64)"/>
+    <path fill="#133d3d" d="M130 50l-38 16 19-1-13 8 37-8z"/>
+    <use href="#ripple" transform="translate(131 49)"/>
+    <use href="#ripple" transform="translate(129 58) scale(1.6 .7)"/>
+    <use href="#gull" transform="translate(473 98) scale(-.8 .8)"/>
+    <use href="#pair" transform="translate(540 83) scale(-.93 .93)"/>
+    <use href="#gull" transform="translate(575 69) scale(.92)"/>
+    <use href="#pair" transform="translate(598 58)"/>
+    <use href="#gull" transform="translate(652 49) scale(.9)"/>
+    <use href="#gull" transform="translate(693 40) scale(-.81 .81)"/>
+  </g>
+  <path d="M0 173h800M0 347h800" stroke="#f4dfb9" stroke-width="7"/>
+</svg>

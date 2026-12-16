@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <title>从东堤搬到石榴坡，窗台上同一只红搪瓷杯</title>
+  <defs>
+    <pattern id="wall" width="13" height="16" patternUnits="userSpaceOnUse">
+      <rect width="13" height="16" fill="#113d3d"/>
+      <path stroke="#235150" d="M2 0v14M8 3v6m0 3v4"/>
+    </pattern>
+    <pattern id="sky" width="12" height="5" patternUnits="userSpaceOnUse">
+      <rect width="12" height="5" fill="#f9e5bf"/>
+      <path stroke="#efd7a6" d="M0 2h12"/>
+    </pattern>
+    <pattern id="hills" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <rect width="6" height="6" fill="#85aa93"/>
+      <path stroke="#5d8d7d" stroke-width="2" d="M0 0v6"/>
+    </pattern>
+    <pattern id="ripples" width="63" height="14" patternUnits="userSpaceOnUse">
+      <rect width="63" height="14" fill="#35817b"/>
+      <path stroke="#94bfaa" stroke-width="2" d="M0 11h34m-21-8h43"/>
+      <path stroke="#226463" d="M0 6h15m29 6h19"/>
+    </pattern>
+    <pattern id="plaster" width="9" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <rect width="9" height="5" fill="#d05934"/>
+      <path stroke="#b9402f" stroke-width="2" d="M0 0h9"/>
+    </pattern>
+    <pattern id="bricks" width="48" height="22" patternUnits="userSpaceOnUse">
+      <rect width="48" height="22" fill="#df9f53"/>
+      <path stroke="#b8723c" stroke-width="1.6" fill="none" d="M0 1h48M0 12h48M12 1v11m21 0v11"/>
+    </pattern>
+    <g id="window">
+      <path fill="#699480" d="M-15-16h244v413H-15z"/>
+      <path fill="#173e3d" d="M-10-10h234v390H-10z"/>
+      <path stroke="#ead29d" stroke-width="2.5" d="M-5 372V-5h224v375" fill="none"/>
+      <rect width="214" height="365" fill="url(#sky)"/>
+      <circle cx="72" cy="146" r="49" fill="#e25a34"/>
+      <g fill="#fff5d9">
+        <path d="M0 79h96q-9-7-23-7Q59 54 41 65Q20 39 0 49zM134 166h80v-29q-21-4-31 17q-23-4-49 12z"/>
+        <path d="M0 157h55v3H0zm120 16h94v2h-94zM54 85h91v2H54z"/>
+      </g>
+      <g fill="none" stroke="#174143" stroke-width="3">
+        <path d="M111 91q11-3 19 6 5-12 21-13m5-27q9-1 14 6 6-10 16-10M83 56q8 1 13 7 4-10 14-10"/>
+      </g>
+      <path fill="url(#hills)" d="M0 172q45 2 79 28 33 17 58-1 35-25 77-22v52H0Z"/>
+      <path fill="#2a645c" d="M0 190q38 9 63 27h76q34-20 75-23v30H0z"/>
+      <path fill="url(#ripples)" d="M0 219h214v146H0z"/>
+      <path stroke="#f8c878" stroke-width="3" d="M41 224h65m-57 7h24m-12 6h32m-55 7h35m-24 6h43m-61 6h22m-12 8h28m-47 12h30m-37 10h34"/>
+      <path fill="#fff5d9" d="M92 260v-39l-25 39zm4-32v32h18z"/>
+      <path fill="#163c3d" d="M62 263h57l-7 8H72z"/>
+      <path stroke="#fff2cf" stroke-width="2.5" d="M81 277h36m-17 6h34M5 310h48m68-19h48m-40 6h30M37 345h70m-24-9h99"/>
+      <path stroke="#154342" stroke-width="5" d="M0 36h214"/>
+      <path stroke="#fdf1d2" stroke-width="2" d="M0 40h214"/>
+    </g>
+    <g id="sill">
+      <path fill="#ebbd76" d="M0 365h214l18 29H-18z"/>
+      <path fill="#f8dfaa" d="M-18 394h250v9H-18z"/>
+      <path fill="#0e3032" d="M-18 403h250l-9 11H-11z"/>
+      <path stroke="#f5d79a" stroke-width="2.5" d="M0 370h211M22 379h103m-131 8h51m58 2h103"/>
+      <ellipse cx="89" cy="380" rx="64" ry="6" fill="#9f633a"/>
+      <path d="M130 327h16q18 0 18 18t-18 20h-14" fill="none" stroke="#8d3427" stroke-width="11"/>
+      <path d="M133 326h14q15 0 15 18t-21 18h-8" fill="none" stroke="#e36037" stroke-width="7"/>
+      <path fill="#bc3826" d="M64 317h75l-3 54q-1 9-9 9H77q-9 0-10-8z"/>
+      <path fill="#ed5631" d="M67 318h64l-3 52q0 5-5 5H76q-5 0-6-6z"/>
+      <path fill="#f99858" d="M75 328h7l1 39-6-2zm10 0h2l1 32-2-1z"/>
+      <ellipse cx="102" cy="317" rx="39" ry="7" fill="#fbe6ba" stroke="#153e40" stroke-width="4"/>
+      <path fill="#fff1cc" d="M109 321q6 11 14 1l-2-2z"/>
+      <path fill="#143a39" d="M68 375q39 7 68 0l-3 5q-31 5-62-1z"/>
+    </g>
+    <g id="gable">
+      <path fill="url(#plaster)" d="M109 180l59-50 46 40v195H109z"/>
+      <path fill="#823b2e" d="M109 181l60-48 45 42v14l-45-40-60 51z"/>
+      <path fill="#143d3d" d="M182 143v-34h18v47zm-3-39h24v8h-24zM99 180l69-61 46 40v17l-46-42-64 54z"/>
+      <path fill="#e9ad61" d="M100 179l68-59 46 41v5l-46-40-66 57z"/>
+      <circle cx="168" cy="188" r="16" fill="#f1b762"/>
+      <circle cx="168" cy="188" r="12" fill="#194344"/>
+      <path stroke="#eab067" stroke-width="2" d="M168 176v24m-12-12h24"/>
+      <path fill="#9d3929" d="M116 237h35v50h-35zm55 0h35v50h-35z"/>
+      <path fill="#193e3d" d="M120 229h32v50h-32zm55 0h32v50h-32z"/>
+      <path stroke="#edba71" stroke-width="3" d="M136 229v50m55-50v50m-72-30h32m23 0h32M115 279h40m15 0h41"/>
+      <path fill="#a6422e" d="M109 327l105-35v73H109z"/>
+    </g>
+  </defs>
+  <rect width="800" height="520" fill="url(#wall)"/>
+  <g transform="translate(33 56)">
+    <use href="#window"/>
+    <use href="#sill"/>
+  </g>
+  <g transform="translate(293 56)">
+    <use href="#window"/>
+    <use href="#gable"/>
+    <use href="#sill"/>
+  </g>
+  <g transform="translate(553 56)">
+    <use href="#window"/>
+    <use href="#gable"/>
+    <path fill="url(#bricks)" d="M0 81h81v284H0z"/>
+    <path fill="#ae703a" d="M61 81h19v284H61zM0 90h81v17H0z"/>
+    <path fill="#143e40" d="M0 72h87v16H0zm0 60h45v59H0zm0 102h45v59H0z"/>
+    <path stroke="#f4c785" stroke-width="4" d="M0 72h87M0 191h53M0 293h53M20 132v57M20 234v57M0 161h45M0 263h45"/>
+    <path stroke="#153f40" stroke-width="2.5" fill="none" d="M47 72V22M28 26h37M28 42h37M80 125q61 62 115-13"/>
+    <use href="#sill"/>
+  </g>
+</svg>

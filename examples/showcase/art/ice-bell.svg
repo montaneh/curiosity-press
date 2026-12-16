@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <title>收市的鱼摊，碎冰和一只搪瓷盆</title>
+  <defs>
+    <pattern id="shutter" width="70" height="22" patternUnits="userSpaceOnUse">
+      <rect width="70" height="22" fill="#527b6c"/><path d="M0 1h70m0 17H0" stroke="#143b38" stroke-width="5"/>
+      <path stroke="#a3b9a3" stroke-width="2" d="M0 6h70"/>
+    </pattern>
+    <pattern id="counter" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <rect width="8" height="8" fill="#df9d57"/><path d="M0 0v8" stroke="#bc713b" stroke-width="3"/>
+    </pattern>
+    <g id="fish">
+      <path fill="#f3e4bd" d="M-91 0Q-37-63 57-8l40-26v68L57 9Q-37 63-91 0"/>
+      <path d="M-27-25Q-48 0-27 25M0-17q-16 17 0 34M23-12q-10 12 0 24" stroke="#db5734" stroke-width="6" fill="none"/>
+      <circle cx="-58" cy="-3" r="6" fill="#1a403c"/>
+    </g>
+    <g id="ice" stroke="#f1f4dd" stroke-linejoin="round" stroke-width="4">
+      <path fill="#65aeae" d="M-27-12L-1-28 27-14 24 18 2 30-27 16Z"/>
+      <path fill="#c1e2cf" d="M-27-12L-1-28 27-14 1 0Z"/><path d="M1 0l1 30"/>
+    </g>
+  </defs>
+  <rect width="800" height="520" fill="url(#shutter)"/>
+  <path fill="#163e3b" d="M0 0h61v357h640V0h99v520H0zM0 0h800v77H0z"/>
+  <path fill="url(#counter)" d="M0 377h800v143H0z"/>
+  <path stroke="#7e422e" stroke-width="3" d="M0 412h800M0 467h800M57 520l136-143m483 143-97-143"/>
+  <g transform="translate(18 140) rotate(16)">
+    <path fill="#153c3a" d="M-65-30H360V176H-65Z"/>
+    <path fill="#db5634" d="M-55-17h397v162H-55Z"/>
+    <path stroke="#f4b46c" stroke-width="6" d="M-55 2h386M-55 124h386"/>
+    <path fill="#803922" d="M277-20h35v170h-35zM-5-20h35v170H-5z"/>
+    <use href="#fish" x="152" y="63"/>
+  </g>
+  <ellipse cx="466" cy="458" rx="259" ry="37" fill="#804732"/>
+  <path fill="#fff0ce" d="M292 350q32 133 188 119 159 0 193-119z"/>
+  <path fill="#de5833" d="M309 391q172 46 345 0l-12 15q-154 45-323 0z"/>
+  <ellipse cx="482" cy="352" rx="195" ry="45" fill="#db5937"/>
+  <ellipse cx="482" cy="352" rx="182" ry="35" fill="#ffedc6"/>
+  <ellipse cx="482" cy="359" rx="155" ry="24" fill="#87b5a1"/>
+  <use href="#ice" transform="translate(392 279) rotate(21)"/>
+  <use href="#ice" transform="translate(433 330) rotate(-17) scale(.8)"/>
+  <use href="#ice" transform="translate(470 351) rotate(16) scale(.62)"/>
+  <g stroke="#f0b24e" stroke-width="8" stroke-linecap="round" fill="none">
+    <path d="M445 249q38-20 34-67m-48 53q23-19 24-39m11 71q54-33 51-79"/>
+  </g>
+  <path stroke="#133735" stroke-width="6" d="M632 0v145"/>
+  <circle cx="632" cy="170" r="88" fill="#133735"/><circle cx="632" cy="170" r="77" fill="#dc5837" stroke="#eac28c" stroke-width="4"/>
+  <use href="#fish" transform="translate(632 170) rotate(-12) scale(.65)"/>
+</svg>

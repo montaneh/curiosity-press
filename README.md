@@ -5,16 +5,31 @@
 
 [**翻开《潮汐观察报》→**](https://montaneh.github.io/curiosity-press/sample/)　[创建我的日报网站 →](#私人编辑部)　[每天怎样审稿发布？](#怎样发布日报网站)
 
-**你的日报网站可以长这样。** 这是虚构样报《潮汐观察报》的读者首页。点击图片就能读全文、展开观察笔记、翻阅往期。
+**你的日报网站可以长这样。** 《潮汐观察报》这一期从 **19 个来源** 选出 **40 篇**，分成 **8 个栏目**。点图进站，看看一座虚构的海港城市怎样度过一天。
 
 <a href="https://montaneh.github.io/curiosity-press/sample/">
   <picture>
     <source media="(max-width: 600px)" srcset="docs/phone.jpg">
-    <img src="docs/folio.jpg" alt="《潮汐观察报》首页。报头下方有海岸生态、城市设计和声音档案三个栏目，头条配有摘要、推荐理由、观察笔记和原文入口。">
+    <img src="docs/folio.jpg" alt="《潮汐观察报》头版。头条是晚班渡轮靠岸前的四十秒，下方有声音档案、认知研究、书与影像、海岸生态、城市设计、音乐现场、工具实验和生活提案八栏图文导读。">
   </picture>
 </a>
 
-你可以换成自己的刊名、栏目、来源和配色。[看手机版](docs/phone.jpg) · [浏览往期](https://montaneh.github.io/curiosity-press/sample/archive/)
+**先挑一篇读。** [三座阳台，怎样合奏一首曲子？](https://montaneh.github.io/curiosity-press/sample/articles/5bcd1a996a33f1fb0f81/) · [《一扇窗的航程》里，谁把海挪走了？](https://montaneh.github.io/curiosity-press/sample/articles/70a934dfefc0a9117b66/) · [把一天的树荫，折进一把纸扇](https://montaneh.github.io/curiosity-press/sample/articles/50d608e60011229a4d48/)
+
+在「本期焦点」点栏目名，展开这一栏的 5 个标题。每篇都有推荐理由和原文入口，15 篇还附有阅读笔记。样报中的城市、作品、研究和来源均为虚构，9 幅插图为本项目原创。
+
+<details>
+<summary>展开看一篇完整的研究选读，编辑怎样解读数字、指出局限？</summary>
+
+24 人各看两条街，连续看图时有 8 人记对了店铺顺序，停下来猜再看时有 15 人记对。多出的 7 人，能说明猜测有助于记忆吗？
+
+[![《记住一条街，要给它留几个缺口？》文章页，包含研究摘要、插图、读数笔记、原文链接和推荐理由](docs/reading.jpg)](https://montaneh.github.io/curiosity-press/sample/articles/503cf6da0f5a99fa3ce8/)
+
+[打开文章](https://montaneh.github.io/curiosity-press/sample/articles/503cf6da0f5a99fa3ce8/) · [对照虚构研究原稿](https://montaneh.github.io/curiosity-press/sample/sources/cognition/gap-map/)
+
+</details>
+
+**换成你的兴趣、来源、刊名和配色，就能办一份自己的报纸。** [看手机版](docs/phone.jpg) · [翻阅 4 期共 59 篇](https://montaneh.github.io/curiosity-press/sample/archive/) · [开始办报](#私人编辑部)
 
 ### 你有权决定，自己每天看见怎样的世界。
 
@@ -63,7 +78,7 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 
 [下载项目](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip)并解压。电脑需要 Python 3.10 或更高版本。Mac 双击 `Start.command`，Windows 双击 `Start.bat`，打开本机编辑部。[其他启动方式](docs/NEWSROOM.md)
 
-> 我是一名社区规划师，想办一份《潮汐观察报》。每天早上 8:30，请从我给的观鸟站周报、设计师日志和港口录音里，挑最多 8 篇。分海岸生态、城市设计、声音档案三栏。合并转载，附上原文和散步时可以验证的问题。只准备待审稿，由我决定是否发布。
+> 我是一名社区规划师，想办一份《潮汐观察报》。我关心人们如何感知一座城市，也喜欢音乐和摄影书。每天早上 8:30，从我给的研究简报、观鸟站周报、设计师日志、书店通讯和港口录音里选稿。分声音档案、认知研究、书与影像、海岸生态、城市设计、音乐现场、工具实验、生活提案八栏。每天最多 40 篇，有价值才收。合并转载，每篇附原文和推荐理由，研究稿写清证据和局限。只准备待审稿，由我决定是否发布。
 
 把自己的来源网址一起写进去。点「复制一次性设置指令」，交给你的 AI。将它返回的设置包粘回「已有设置包，去导入」，点「核对设置」，检查栏目、来源和时间。
 
@@ -106,9 +121,9 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 
 **昨天的日报去哪了？** 读者打开网站的「搜索与收藏」，点日期即可阅读往期。你也可以在自己的「历史归档」中查文章、写私人笔记。[试着翻阅样报的往期 →](https://montaneh.github.io/curiosity-press/sample/archive/)
 
-![读者网站的「过往期次」列出连续三天的日报，可按日期打开或跨期搜索](docs/daily-archive.png)
+[![《潮汐观察报》归档列出四期共 59 篇，按日期打开或跨期搜索](docs/archive.jpg)](https://montaneh.github.io/curiosity-press/sample/archive/)
 
-上图由三期示例稿实际生成。[查看验收范围](docs/ACCEPTANCE.md)
+在归档搜索「认知研究」，可以翻到三期里的 7 篇选读。[查看验收范围](docs/ACCEPTANCE.md)
 
 <details>
 <summary>已经选了「只在本机试用」，或想调整兴趣和来源？</summary>
@@ -203,7 +218,13 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 python3 -B -m curiosity.press desk
 ```
 
-打开终端显示的地址，导入后选择「本地预览」试读完整引擎生成的本期网站。也可以在命令行构建虚构样刊。
+打开终端显示的地址，导入后选择「本地预览」试读完整引擎生成的本期网站。想复现 README 顶部的[完整样报](examples/showcase/)，运行下面的命令，再打开 `out-showcase/sample/index.html`。原稿和插图已随项目提供，无需联网或 AI 密钥。
+
+```sh
+python3 -B showcase.py --base-url https://press.example.org/ --output out-showcase
+```
+
+编辑台另有 3 篇的精简示例，适合快速试改。可单独构建。
 
 ```sh
 python3 -B -m curiosity.press build --input examples/press.json --output out

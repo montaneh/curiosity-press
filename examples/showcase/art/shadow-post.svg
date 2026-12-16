@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <title>明信片上，旧邮局屋檐、圆钟和花圃的卷花栏杆</title>
+  <defs>
+    <pattern id="desk" width="73" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <rect width="73" height="22" fill="#174444"/>
+      <path stroke="#245552" stroke-width="2" d="M0 4h73m-45 5h32m-62 7h43m5-2h27"/>
+      <path stroke="#0e3e3c" stroke-width="2" d="M0 1h45m-30 12h52"/>
+    </pattern>
+    <pattern id="fold" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(39)">
+      <rect width="6" height="6" fill="#d85034"/>
+      <path stroke="#aa3e29" stroke-width="2" d="M0 0v6"/>
+    </pattern>
+    <pattern id="paper" width="23" height="11" patternUnits="userSpaceOnUse">
+      <rect width="23" height="11" fill="#fff0d5"/>
+      <path stroke="#eddbba" stroke-width="1" d="M4 3h10m-3 5h8"/>
+    </pattern>
+    <pattern id="blue" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(41)">
+      <rect width="6" height="6" fill="#699b9b"/>
+      <path stroke="#245673" stroke-width="3" d="M0 0v6"/>
+    </pattern>
+    <pattern id="leaf" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <rect width="6" height="6" fill="#88ac80"/>
+      <path stroke="#467b63" stroke-width="2" d="M0 0v6"/>
+    </pattern>
+    <g id="pencil">
+      <path fill="#0c3332" d="M0 5l36-12h280v22H36z"/>
+      <path fill="#f1bb79" d="M0 0l37-11v22z"/>
+      <path fill="currentColor" d="M0 0l13-4v8zM36-11h280v22H36l-6-7 4-7-3-4z"/>
+      <path fill="#113d3d" opacity=".38" d="M30 4h286v7H36z"/>
+      <path fill="none" stroke="#fbe8bf" stroke-width="2" d="M34-6h262M17-3l11-3"/>
+    </g>
+    <g id="leaflet">
+      <path fill="url(#leaf)" d="M0 0Q-1-42 96-46Q72 9 0 0"/>
+      <path d="M-4 2Q50-18 78-37" fill="none" stroke="#153f3c" stroke-width="2"/>
+    </g>
+    <g id="flower" fill="#f3b444">
+      <ellipse cy="-15" rx="9" ry="20"/><ellipse cy="15" rx="9" ry="20"/>
+      <ellipse cy="-15" rx="9" ry="20" transform="rotate(60)"/><ellipse cy="15" rx="9" ry="20" transform="rotate(60)"/>
+      <ellipse cy="-15" rx="9" ry="20" transform="rotate(120)"/><ellipse cy="15" rx="9" ry="20" transform="rotate(120)"/>
+      <circle r="12" fill="#d95532"/><circle r="7" fill="#173e3b"/>
+    </g>
+    <g id="volute" fill="none" stroke="#115b52" stroke-width="7">
+      <path d="M0 210V62C0 5 72 8 72 50C72 84 32 84 31 62Q31 48 44 49"/>
+      <path d="M0 60q2 38 49 58c55 25 8 95-22 63-21-22 12-43 18-22"/>
+      <path d="M0 179Q5 140 26 152"/>
+      <circle cx="45" cy="49" r="6" fill="#12584d" stroke="none"/>
+      <circle cx="45" cy="159" r="6" fill="#12584d" stroke="none"/>
+    </g>
+    <g id="tick" stroke="#db5431" stroke-width="6">
+      <path d="M0-69v13M0 69V56"/>
+    </g>
+    <g id="column" fill="#245673">
+      <path d="M0 0h24v7H0zm4 10h16v76H4zM0 89h24v8H0z"/>
+      <path stroke="#f6e7c9" stroke-width="2" d="M8 10v76m4-76v76"/>
+    </g>
+  </defs>
+  <rect width="800" height="520" fill="url(#desk)"/>
+  <g transform="translate(162 9) rotate(12)">
+    <rect x="-2" y="12" width="553" height="394" fill="#0d3332"/>
+    <rect width="550" height="390" fill="#eb9c4e"/>
+    <path d="M0 0l275 301L550 0v390H0z" fill="url(#fold)"/>
+    <path d="M0 0l275 291L550 0" fill="none" stroke="#f9c584" stroke-width="4"/>
+  </g>
+  <g transform="translate(81 125) rotate(-8)">
+    <rect x="-7" y="14" width="600" height="350" fill="#103433"/>
+    <rect x="-3" y="5" width="600" height="350" fill="#dab880"/>
+    <rect width="600" height="350" fill="url(#paper)"/>
+    <rect x="15" y="15" width="570" height="320" stroke="#d49d5c" stroke-width="2" fill="none"/>
+    <path d="M29 51h172m-96 7h118M40 73h86M80 109h64M339 50h76m-88 8h64" stroke="#d6bf92" stroke-width="1.5"/>
+    <!-- The three pencil studies share a single baseline. -->
+    <g transform="translate(30 90)">
+      <path d="M8 110L122 18l114 92v12H8z" fill="url(#blue)"/>
+      <path d="M0 105L122 3l122 102-7 8L122 17 6 113z" fill="#245673"/>
+      <path d="M27 100L122 25l95 75H27z" fill="#245673"/>
+      <path d="M40 95L122 33l81 62H40z" fill="url(#blue)"/>
+      <path d="M7 108h230v14H7zm8 19h211v7H15zm-3 94h219v8H12z" fill="#245673"/>
+      <path stroke="#fcebcf" stroke-width="2" d="M16 113h205"/>
+      <circle cx="122" cy="74" r="20" fill="#fcebcf"/>
+      <circle cx="122" cy="74" r="16" fill="#285d75"/>
+      <path d="M107 74h29m-14-14v29" stroke-width="3.5" stroke="#fcebcf"/>
+      <use href="#column" x="21" y="128"/><use href="#column" x="69" y="128"/>
+      <use href="#column" x="152" y="128"/><use href="#column" x="199" y="128"/>
+      <path d="M102 221v-47a20 20 0 0 1 40 0v47z" fill="url(#blue)"/>
+    </g>
+    <g transform="translate(318 154)">
+      <circle r="91" fill="url(#paper)" stroke="#d75534" stroke-width="3"/>
+      <circle r="82" fill="none" stroke="#da5631" stroke-width="10"/>
+      <circle r="73" fill="none" stroke="#d75534" stroke-dasharray="2.3 5.34" stroke-width="5"/>
+      <use href="#tick"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(60)"/>
+      <use href="#tick" transform="rotate(90)"/><use href="#tick" transform="rotate(120)"/><use href="#tick" transform="rotate(150)"/>
+      <path d="M0 16V-53M-9 6L37-22" stroke="#d65430" stroke-width="8" stroke-linecap="round"/>
+      <circle r="11" fill="#d65430"/><circle r="5" fill="#f7c373"/>
+      <path stroke="#df6b38" stroke-width="3" d="M-59 127h137m-88-12h60m-45 25h57m-92 11H98"/>
+    </g>
+    <g transform="translate(487 117)">
+      <use href="#volute" transform="scale(.93 .95)"/>
+      <use href="#volute" transform="scale(-.93 .95)"/>
+      <path fill="none" stroke="#115b52" stroke-width="7" d="M-79 0v200M79 0v200M0-26v59M-83 14H82M-80 197H83"/>
+      <path fill="#115b52" d="M0-47l13 23L0-8l-13-16z"/>
+      <circle cx="-79" r="9" fill="#115b52"/><circle cx="79" r="9" fill="#115b52"/>
+      <circle r="10" cy="105" fill="#115b52"/>
+      <circle r="4" cy="105" fill="#f8d589"/>
+    </g>
+    <g transform="translate(544 57) rotate(9)">
+      <path fill="#e7643b" d="M-26-32h52v64h-52z"/>
+      <path d="M-26-32h52v64h-52z" stroke="#fff0d5" stroke-dasharray="4 4" stroke-width="5" fill="none"/>
+      <path fill="#ffe7c6" d="M-18-24h36v48h-36z"/>
+      <circle cx="5" cy="-9" r="9" fill="#dd5936"/>
+      <path d="M-18 2l12-9 10 10 14-5v19h-36z" fill="#226968"/>
+      <path stroke="#ffe7c6" stroke-width="1.6" d="M-17 7h19m-13 4h25M1 15h15"/>
+    </g>
+    <g transform="translate(502 56) rotate(-10)" stroke="#815540" stroke-width="2" fill="none">
+      <circle r="20"/><circle r="24"/>
+      <path d="M18-9q12-8 29 0t32 0M20-1q12-8 29 0t32 0M18 7q12-8 29 0t32 0"/>
+    </g>
+  </g>
+  <g transform="translate(0 482)">
+    <path d="M-4 105Q40-38 180-89M17 40l24-164" stroke="#c3b772" stroke-width="5" fill="none"/>
+    <use href="#leaflet" transform="translate(24 2) rotate(-100)"/>
+    <use href="#leaflet" transform="translate(77 -26) rotate(48)"/>
+    <use href="#leaflet" transform="translate(118 -61) rotate(31) scale(.84)"/>
+    <use href="#leaflet" transform="translate(39 -95) rotate(-41) scale(.75)"/>
+    <use href="#flower" transform="translate(111 -62)"/>
+    <use href="#flower" transform="translate(173 -92) scale(.62)"/>
+    <use href="#flower" transform="translate(42 -117) scale(.53)"/>
+  </g>
+  <use href="#pencil" transform="translate(665 204) rotate(56)" color="#317d70"/>
+  <use href="#pencil" transform="translate(609 280) rotate(43)" color="#e15834"/>
+  <use href="#pencil" transform="translate(532 335) rotate(35)" color="#3b7998"/>
+</svg>

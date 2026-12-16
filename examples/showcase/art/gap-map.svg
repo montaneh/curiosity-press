@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <title>栖湾两条街的十二间店，有一家店面留白</title>
+  <defs>
+    <pattern id="grain" width="8" height="6" patternUnits="userSpaceOnUse">
+      <path d="M1 1h3m2 3h1" stroke="#163c3c" opacity=".23" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="edge" width="9" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0v7" stroke="#173e3c" stroke-width="4"/>
+    </pattern>
+    <pattern id="blind" width="8" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 1h8" stroke="#f9d9a8" stroke-width="2"/>
+    </pattern>
+    <pattern id="glass" width="31" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M4 0v18m5 0V0" stroke="#fef1d2" stroke-width="2" opacity=".48"/>
+    </pattern>
+    <g id="sash">
+      <rect x="-13" y="-21" width="26" height="42" fill="#fff0c9"/>
+      <rect x="-10" y="-18" width="20" height="36" fill="#143e3e"/>
+      <path d="M0-18v36M-10-6h20" stroke="#f8dbaf" stroke-width="2"/>
+      <path d="M-15 22h30" stroke="#173e3c" stroke-width="4"/>
+    </g>
+    <g id="door">
+      <path d="M0 0v-60h27V0" fill="#fff0ce"/>
+      <path d="M3 0v-57h21V0" fill="#143b3b"/>
+      <path d="M6-54h15v29H6z" fill="#6c9b89"/>
+      <path d="M6-54h15v29H6z" fill="url(#glass)"/>
+      <path d="M8-17h11v11H8z" fill="#317571"/>
+      <circle cx="20" cy="-21" r="1.6" fill="#f2b54b"/>
+    </g>
+    <g id="window">
+      <path d="M0-57h63v47H0z" fill="#123e40"/>
+      <path d="M2-55h59v38H2z" fill="#75a894"/>
+      <path d="M2-55h59v38H2z" fill="url(#glass)"/>
+      <path d="M21-55v39m21 0v-39" stroke="#193e3b" stroke-width="2.5"/>
+      <path d="M-3-10h69" stroke="#fff0cf" stroke-width="5"/>
+    </g>
+    <g id="awning">
+      <path d="M-1 8v-7l9-20h104l9 20v8" fill="#fff1ce"/>
+      <path fill="currentColor" d="M-1 8V1l9-20h12L14 1v7q-7 9-15 0M30 8V1l3-20h13L45 1v7q-7 9-15 0M60 8v-27h13l2 20v7q-8 9-15 0M90 8V1l-4-20h13l6 20v7q-7 9-15 0"/>
+      <path fill="#fff1ce" d="M14 7h16q-8 11-16 0m31 0h15q-7 11-15 0m30 0h15q-7 11-15 0m30 0h16q-8 11-16 0"/>
+      <path stroke="#143d3b" opacity=".35" stroke-width="1.4" d="M0 1h120"/>
+    </g>
+    <g id="planter">
+      <path fill="#174b43" d="M0 0q-16-20-9-35Q1-27 0-6q5-31 16-34Q21-18 0 0m-3 0q-22-6-20-24Q-7-22-3 0"/>
+      <path fill="#db5a34" d="M-15-5h30l-4 21h-22z"/>
+      <path d="M-16-1h32" stroke="#ffdfae" stroke-width="3"/>
+    </g>
+    <g id="bakery">
+      <path fill="#e8a94e" d="M0 0v-120l60-43 60 43V0"/>
+      <path fill="url(#grain)" d="M0 0v-120l60-43 60 43V0"/>
+      <path fill="#153e3d" d="M96-130v-31h11v40M-6-123l66-49 66 49v10l-66-49-66 49z"/>
+      <circle cx="60" cy="-134" r="12" fill="#153e3d" stroke="#fff1d2" stroke-width="4"/>
+      <path d="M49-134h22m-11-11v22" stroke="#f8e0b9" stroke-width="2"/>
+      <path fill="#193f3d" d="M16-112h88v28H16z"/>
+      <path fill="#ffdb88" d="M41-99q5-10 19-8t19 8q3 10-19 10t-19-10"/>
+      <path stroke="#b67543" stroke-width="2" d="M50-105l4 7m4-9 4 8m4-8 4 7"/>
+      <path d="M23-98h11m52 0h11" stroke="#f0e5be" stroke-width="3"/>
+      <use href="#door" transform="translate(9)"/>
+      <use href="#window" transform="translate(45)"/>
+      <path fill="#e8b75c" d="M48-18q7-14 16 0m1 0q10-18 19 0m1 0q11-16 18 0"/>
+      <use href="#awning" color="#df5837" transform="translate(0 -63)"/>
+    </g>
+    <g id="fish">
+      <path fill="#2d7974" d="M0 0v-144h120V0"/>
+      <path fill="url(#grain)" d="M0 0v-144h120V0"/>
+      <path fill="#123e40" d="M-4-147h128v8H-4zM0-135h120v5H0zM0-76h120v8H0z"/>
+      <use href="#sash" transform="translate(26 -106)"/>
+      <use href="#sash" transform="translate(60 -106)"/>
+      <use href="#sash" transform="translate(94 -106)"/>
+      <use href="#door" transform="translate(84)"/>
+      <use href="#window" transform="translate(10)"/>
+      <path fill="#153f3c" d="M9-53h64v35H9z"/>
+      <path fill="#fae4b7" d="M14-33q17-22 40-3l12-9v19l-12-6q-23 17-40-1"/>
+      <circle cx="24" cy="-35" r="2" fill="#123e40"/>
+      <path fill="#f4c064" d="M-3-65h126l-7 8H3z"/>
+    </g>
+    <g id="arcade">
+      <path d="M0 0v-116h13v-15h20q27-33 54 0h20v15h13V0" fill="#dd5835"/>
+      <path d="M0 0v-116h13v-15h20q27-33 54 0h20v15h13V0" fill="url(#grain)"/>
+      <path fill="#fff0d3" d="M0-115h120v4H0zm5-8h110v4H5zM0-70h120v5H0z"/>
+      <circle cx="60" cy="-132" r="7" fill="#f3bd61"/>
+      <path fill="#193d3d" stroke="#fae5be" stroke-width="3" d="M11-80v-11a13 13 0 0 1 26 0v11zM47-80v-11a13 13 0 0 1 26 0v11zM83-80v-11a13 13 0 0 1 26 0v11z"/>
+      <path fill="#133c3b" stroke="#fae5be" stroke-width="4" d="M9-1v-32a24 24 0 0 1 48 0v32M65-1v-32a23 23 0 0 1 46 0v32"/>
+      <path d="M12-30h42v27H12zm56-1h40v26H68z" fill="#417b73"/>
+      <path d="M12-30h42v27H12zm56-1h40v26H68z" fill="url(#glass)"/>
+      <path d="M88-31V0M33-31V0" stroke="#f8e5c0" stroke-width="2"/>
+      <path d="M13-13h39m16 0h39" stroke="#143e40" stroke-width="4"/>
+    </g>
+    <g id="corner">
+      <path fill="#fbe5bb" d="M0 0v-135h120V0"/>
+      <path fill="#123c3d" d="M-4-132l13-28h102l14 28z"/>
+      <path d="M-4-132l13-28h102l14 28z" fill="url(#blind)"/>
+      <path fill="#173e3c" d="M-4-132h128v7H-4zM0-73h120v4H0z"/>
+      <use href="#sash" transform="translate(32 -101) scale(1 .94)"/>
+      <use href="#sash" transform="translate(88 -101) scale(1 .94)"/>
+      <path d="M9-79v-36m12 0v36m22 0v-36m11 0v36m12 0v-36m11 0v36m22 0v-36m11 0v36" stroke="#398078" stroke-width="9"/>
+      <path d="M5-78h110" stroke="#1b4141" stroke-width="3"/>
+      <use href="#door" transform="translate(45)"/>
+      <use href="#window" transform="translate(8) scale(.51 1)"/>
+      <use href="#window" transform="translate(78) scale(.53 1)"/>
+      <use href="#awning" color="#23716d" transform="translate(0 -57) scale(1 .67)"/>
+      <use href="#planter" transform="translate(94 -13) scale(.8)"/>
+    </g>
+    <g id="linen">
+      <path fill="#78a58e" d="M0 0v-118h120V0"/>
+      <path d="M0-119h120v29H0z" fill="url(#edge)"/>
+      <path d="M0-121h120m-120 33h120" stroke="#133c3c" stroke-width="7"/>
+      <use href="#door" transform="translate(86)"/>
+      <use href="#window" transform="translate(11)"/>
+      <path fill="#dd5937" d="M6-85h108l9 18H-3z"/>
+      <path d="M-3-64h126" stroke="#153e3e" stroke-width="5"/>
+      <circle cx="60" cy="-104" r="18" fill="#153e3c" stroke="#fbe8b7" stroke-width="3"/>
+      <path fill="#fbe8b7" d="M55-114q5 9 10 0l8 7-4 6-3-3v10H54v-10l-3 3-4-6z"/>
+      <path stroke="#f8d089" stroke-width="3" d="M15-41h56"/>
+      <path fill="#f7dfb3" d="M17-41h12v19H17zm15 0h12v23H32zm16 0h18v17H48z"/>
+    </g>
+    <g id="lane">
+      <path fill="#103a3c" d="M0 0h800v12H0z"/>
+      <path fill="#f4ddac" d="M0 3h800v5H0z"/>
+      <path stroke="#ffebc1" stroke-width="4" stroke-dasharray="27 22" d="M0 42h800"/>
+      <path fill="#133c3b" d="M0 61h800v6H0z"/>
+      <path fill="#f9e4bb" d="M0 56h800v5H0z"/>
+    </g>
+    <g id="lamp">
+      <path d="M0 0v-73m-6 72H6m-13-53H7M-9-69H9" stroke="#143b3c" stroke-width="5"/>
+      <path fill="#123d3d" d="M-8-68H8L5-53H-5zM-12-70l12-9 12 9z"/>
+      <path d="M-5-67H5l-2 10H-3z" fill="#ffcc65"/>
+    </g>
+    <g id="wheel">
+      <circle r="12" fill="none" stroke="#123b3c" stroke-width="3"/>
+      <circle r="9" fill="none" stroke="#f3deae" stroke-width="1.5"/>
+    </g>
+    <g id="bicycle">
+      <use href="#wheel"/><use href="#wheel" x="38"/>
+      <path stroke="#173e3e" stroke-width="3" fill="none" d="M38 0l-7-25h7M0 0l12-18h21L19 0H0m19 0L9-24H3m6 0h7"/>
+    </g>
+  </defs>
+  <path fill="#f3d9a8" d="M0 0h800v520H0z"/>
+  <path fill="url(#grain)" d="M0 0h800v520H0z"/>
+  <circle cx="560" cy="79" r="63" fill="#de5834"/>
+  <path fill="#fff1cd" d="M18 49h201q-10-8-33-7-23-32-68-9-33-6-46 8zM583 35h184q-20-8-43-6-20-20-55-9-20-11-53 9z"/>
+  <path stroke="#1b4341" fill="none" stroke-width="3" d="M390 32q11-4 21 5 3-10 16-12M445 15q8 0 13 7 3-9 13-10M338 21q9-1 16 7 1-7 11-9"/>
+  <path fill="#659a87" d="M0 99q51-26 95-14 85-37 176 6 117 11 164-21 57-8 128 29 70-48 135-31 76-21 102-13v221H0z"/>
+  <path fill="url(#edge)" d="M0 99q51-26 95-14 85-37 176 6 117 11 164-21 57-8 128 29 70-48 135-31 76-21 102-13v102H0z"/>
+  <path fill="#143e3e" d="M0 139h800v104H0z"/>
+  <path fill="#559083" d="M0 214h800v306H0z"/>
+  <path fill="url(#grain)" d="M0 214h800v306H0z"/>
+  <g transform="translate(40 212)">
+    <use href="#corner"/>
+    <use href="#arcade" x="120"/>
+    <use href="#fish" x="240"/>
+    <use href="#bakery" x="360"/>
+    <use href="#linen" x="480"/>
+    <g transform="translate(600)">
+      <path fill="#d96440" d="M0 0v-131h120V0"/>
+      <path fill="url(#grain)" d="M0 0v-131h120V0"/>
+      <path stroke="#1f4743" stroke-width="8" d="M-4-132h128M0-71h120"/>
+      <path d="M2-124h116" stroke="#ffdfa4" stroke-width="5" stroke-dasharray="8 5"/>
+      <use href="#sash" transform="translate(23 -98) scale(.85 .95)"/>
+      <use href="#sash" transform="translate(97 -98) scale(.85 .95)"/>
+      <circle cx="60" cy="-98" r="22" fill="#123d3c" stroke="#edb460" stroke-width="3"/>
+      <path fill="#ffe2ad" d="M45-101h25q0 14-12 14t-13-14m-1 15h31v2H44z"/>
+      <path fill="none" stroke="#ffe2ad" stroke-width="2" d="M68-99q13 1-3 8m-12-14q3-2 1-4t1-5m5 9q3-2 1-4t1-5"/>
+      <use href="#window" transform="translate(47)"/>
+      <use href="#door" transform="translate(10)"/>
+      <use href="#awning" color="#e7a648" transform="translate(0 -56) scale(1 .6)"/>
+    </g>
+  </g>
+  <use href="#lane" y="212"/>
+  <use href="#lamp" transform="translate(39 222)"/>
+  <use href="#lamp" transform="translate(759 222)"/>
+  <use href="#bicycle" transform="translate(294 218)"/>
+  <use href="#planter" transform="translate(545 200)"/>
+  <path fill="#f4daab" d="M0 280h800v163H0z"/>
+  <path fill="url(#grain)" d="M0 280h800v163H0z"/>
+  <path fill="#143f3d" d="M0 359h40v91H0zm760 0h40v91h-40z"/>
+  <g transform="translate(40 445)">
+    <use href="#bakery" transform="translate(120 0) scale(-1 .88)"/>
+    <use href="#corner" x="120"/>
+    <use href="#arcade" x="240"/>
+    <path d="M370-4v-114l50-39 50 39V-4z" fill="#fff2ce" stroke="#153e3c" stroke-width="4" stroke-dasharray="10 6"/>
+    <path fill="#dc5834" d="M388-93c2-39 63-43 64-6 1 26-25 24-25 42h-17c0-28 24-26 23-42-1-13-25-13-27 8z"/>
+    <circle cx="419" cy="-36" r="10" fill="#dc5834"/>
+    <use href="#fish" transform="translate(600) scale(-1 1)"/>
+    <use href="#linen" x="600"/>
+  </g>
+  <use href="#lane" y="445"/>
+  <use href="#lamp" transform="translate(160 455)"/>
+  <use href="#lamp" transform="translate(640 455)"/>
+  <use href="#planter" transform="translate(543 436)"/>
+  <use href="#bicycle" transform="translate(373 450) scale(-1 1)"/>
+  <path d="M0 515h800" stroke="#133c3d" stroke-width="10"/>
+</svg>

@@ -46,14 +46,26 @@ nav a[aria-current]{background:var(--ink);color:var(--paper);padding-inline:17px
 .support{padding:5px 14px;border-radius:24px;border:1px solid currentColor}
 footer{margin-top:40px;border-top:3px solid var(--ink)}
 @media(min-width:851px){
+  /* Illustrated leads keep the artwork alongside the copy. */
+  .lead:has(.plate){grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:0 var(--inset);align-items:start}
+  .lead:has(.plate)>div{display:contents}
+  .lead:has(.plate)>div>*{grid-column:1}
+  .lead:has(.plate)>div>.plate{grid-column:2;grid-row:1/8;margin:0;align-self:center}
+  .lead:has(.plate) h2{font-size:clamp(29px,3vw,40px)}
+  .lead:has(.plate) p{margin-bottom:0}
+  .lead:has(.plate) .annotation{margin-bottom:0}
+  .lead:has(.plate) .meta{margin-top:12px}
+  .lead:has(.plate) .reason{grid-column:1;margin-top:18px;display:block;background:none;padding:0 0 0 14px;border-left:2px solid var(--accent);font:15px/1.8 var(--sans)}
+  .lead:has(.plate) .reason:before{display:none}
+  .lead:has(.plate) .reason b{margin-bottom:3px}
   .caption:has(+.cover){float:left;margin:18px 0;gap:12px}
   .cover{padding:18px 0;margin:0;justify-content:flex-end;padding-left:30px}
   .grid{clear:both}
-  .brief:last-child:nth-child(even){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--inset);align-items:center}
-  .brief:last-child:nth-child(even)>div:only-child{grid-column:1/-1}
-  .brief:last-child:nth-child(even) .reason{margin-top:0}
-  .brief:not(:last-child):nth-child(even){position:relative}
-  .brief:not(:last-child):nth-child(even):after{content:"";position:absolute;inset:28px calc(var(--inset) * -.5) 32px auto;width:1px;background:var(--line)}
+  .brief:last-child:nth-of-type(even){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--inset);align-items:center}
+  .brief:last-child:nth-of-type(even)>div:only-child{grid-column:1/-1}
+  .brief:last-child:nth-of-type(even) .reason{margin-top:0}
+  .brief:not(:last-child):nth-of-type(even){position:relative}
+  .brief:not(:last-child):nth-of-type(even):after{content:"";position:absolute;inset:28px calc(var(--inset) * -.5) 32px auto;width:1px;background:var(--line)}
 }
 @media(max-width:850px){
   .lead{grid-template-columns:1fr}

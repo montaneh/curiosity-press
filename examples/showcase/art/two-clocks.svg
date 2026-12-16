@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <title>从栖湾车站的站牌望向两点整的钟楼</title>
+  <defs>
+    <pattern id="afternoon" patternUnits="userSpaceOnUse" width="20" height="6">
+      <rect width="20" height="6" fill="#ecd4a5"/><path stroke="#f8e8c6" stroke-width="2" d="M0 2h20"/>
+    </pattern>
+    <pattern id="shade" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(32)">
+      <rect width="7" height="7" fill="#1b6060"/><path stroke="#397f78" stroke-width="3" d="M0 0v7"/>
+    </pattern>
+    <pattern id="brick" patternUnits="userSpaceOnUse" width="26" height="14">
+      <rect width="26" height="14" fill="#d55733"/><path stroke="#ae4529" d="M0 0h26M0 7h26M6 0v7m13 0v7"/>
+    </pattern>
+    <pattern id="panes" patternUnits="userSpaceOnUse" width="36" height="38">
+      <path fill="#123d40" d="M0 0h18v27H0z"/><path stroke="#f4b954" stroke-width="4" d="M4 4v17"/>
+    </pattern>
+    <pattern id="dust" width="11" height="13" patternUnits="userSpaceOnUse">
+      <path stroke="#112f32" d="M1 2h1m4 5h2M2 11h1"/><path stroke="#fff9d9" d="M7 2h2m-6 5h1m5 4h1"/>
+    </pattern>
+    <g id="post">
+      <path fill="#103b3d" d="M-19 0h38v355h6v13h-2v58h7v28h-60v-28h7v-58h-2v-13h6z"/>
+      <path fill="#387f79" d="M-13 17h7v338h-7zm-5 357h10v50h-10z"/>
+      <path stroke="#e5aa53" stroke-width="4" d="M-24 357h48M-28 433h56M-19 72h38"/>
+      <circle cy="28" r="6" fill="#f4ddac"/>
+    </g>
+    <g id="dent"><path stroke="#113b3e" stroke-width="5" d="M0-59v13"/><path stroke="#c58545" stroke-width="2" d="M6-58l-1 6m7-5-1 5m7-3-2 5m7-3-2 5"/></g>
+    <g id="arch"><path fill="#123c3c" d="M0 0v-43a16 16 0 0 1 32 0V0Z"/><path fill="#e6aa4e" d="M5 0v-43q0-8 8-10V0Z"/><path stroke="#103b3d" stroke-width="4" d="M0-33h33M0-15h33"/></g>
+    <g id="traveller" fill="#10383c">
+      <circle cy="-66" r="7"/><path d="M-4-59q12-3 14 14l3 23H7L5 0h-5l-1-24L-6 0h-6l5-24h-6l2-24zM-12-34h-12v19h13z"/>
+    </g>
+  </defs>
+  <rect width="800" height="520" fill="url(#afternoon)"/>
+  <circle cx="561" cy="156" r="109" fill="#da5935"/>
+  <path fill="#fff1d3" d="M54 131h276q-25-14-53-9-31-36-81-10-75-7-142 19M488 205h267q-34-12-86-13-30-41-86-7-41-3-61 12z"/>
+  <path stroke="#fff1d3" stroke-width="4" d="M96 142h123m22 0h57m257 74h178m-213 7h92"/>
+  <path fill="none" stroke="#163a38" stroke-width="3" d="M260 176q14-2 24 7 2-12 17-16m-12-13q10-1 18 5 3-8 15-10M264 207q10 0 19 7 4-10 15-11"/>
+  <path fill="url(#shade)" d="M0 271q151-45 248 8t218 0q112-58 187-37t147-53v202H0Z"/>
+  <path fill="#234f4a" d="M0 336q130-34 211-20t182-5q119-23 169 0t238-27v101H0Z"/>
+  <path fill="#c75b37" d="M516 312l8-72h16l6 72m34 17 7-68h14l6 68"/>
+  <path stroke="#f6d99c" stroke-width="8" d="M520 258h22m42 24h21"/>
+  <path stroke="#173e40" stroke-width="5" d="M521 242h22m41 19h20"/>
+  <!-- Sunlit post office and the station-facing dial. -->
+  <path fill="#123e40" d="M170 304h461l61 60H141z"/>
+  <path fill="url(#shade)" d="M169 311h453l35 35H150z"/>
+  <path fill="#e7ac57" d="M157 353h510v73H157z"/>
+  <path fill="url(#panes)" d="M172 371h480v54H172z"/>
+  <path fill="#ffefcc" d="M156 353h516v10H156z"/>
+  <path fill="#153c3c" d="M332 424V148h161v276Z"/>
+  <path fill="url(#brick)" d="M342 417V150h142v267Z"/>
+  <path fill="#ebaf56" d="M345 292h132v125H345z"/>
+  <path fill="#153c3b" d="M320 298h181v-14H320zm10-149 58-58h49l65 58z"/>
+  <path fill="url(#shade)" d="M347 139l51-46h11l-19 46zm74-46 36 46h27l-49-46z"/>
+  <path fill="#133b3d" d="M383 103V87l29-17 29 17v16zm-7-19h72v7h-72z"/>
+  <path stroke="#ecaf56" stroke-width="6" d="M394 100V89m18 11V89m18 11V89"/>
+  <path stroke="#ffe5b1" stroke-width="6" d="M326 149h172m-174 140h174m-164 85h157"/>
+  <g transform="translate(412 217)">
+    <circle r="69" fill="#143f41"/><circle r="63" fill="#fff0d1" stroke="#e4ae5d" stroke-width="3"/>
+    <use href="#dent"/><use href="#dent" transform="rotate(30)"/><use href="#dent" transform="rotate(60)"/>
+    <use href="#dent" transform="rotate(90)"/><use href="#dent" transform="rotate(120)"/><use href="#dent" transform="rotate(150)"/>
+    <use href="#dent" transform="rotate(180)"/><use href="#dent" transform="rotate(210)"/><use href="#dent" transform="rotate(240)"/>
+    <use href="#dent" transform="rotate(270)"/><use href="#dent" transform="rotate(300)"/><use href="#dent" transform="rotate(330)"/>
+    <path fill="none" stroke="#123a3e" stroke-width="8" stroke-linecap="round" d="M0-48V0l30.31-17.5"/>
+    <circle r="7" fill="#da5634"/>
+  </g>
+  <use href="#arch" x="355" y="367"/><use href="#arch" x="396" y="367"/><use href="#arch" x="437" y="367"/>
+  <path fill="#143f40" d="M384 430v-28a28 25 0 0 1 56 0v28zM348 416v-34h22v34zm106 0v-34h22v34z"/>
+  <path fill="#f8d692" d="M401 429v-26q1-14 11-14v40z"/>
+  <!-- The platform lines converge under the clock. -->
+  <path fill="#cea35d" d="M0 416h800v104H0Z"/>
+  <path fill="#f7dba7" d="M364 418h121l310 102H115Z"/>
+  <path fill="#32736a" d="M0 431l351-13-121 37 358-4-178 20-146 4-53 45H0zm800-20-302 5 302 91Z"/>
+  <path fill="#143b3b" d="m0 468 323-41L46 520H0ZM800 444l-250-20 233 96h17Z"/>
+  <path stroke="#f8e1b7" stroke-width="4" d="m0 472 289-39m-211 87 192-69m530 11-147-23"/>
+  <use href="#traveller" transform="translate(359 450) scale(.69)"/>
+  <use href="#traveller" transform="translate(502 470) scale(1.04)"/>
+  <use href="#traveller" transform="translate(535 465) scale(-.8 .8)"/>
+  <path stroke="#d75b37" stroke-width="6" d="M491 411h21l8 16M529 421h12"/>
+  <!-- Train front and station awning. -->
+  <path d="M0 227h96l183 93v94L0 480Z" fill="#f6d995"/>
+  <path fill="#113938" d="M0 233h98l168 91v43L0 360z"/>
+  <path fill="#db5935" d="M0 360l277 9v30L0 447z"/>
+  <path fill="#143b3c" d="M0 445l279-46v16L0 476Z"/>
+  <path fill="url(#shade)" d="M0 246h74v93H0zm92 1 40 22v76l-40-3zm53 30 29 16v54l-29-1zm35 19 15 8v45h-15zm21 10 19 10v35h-19zm34 15 14 6v27h-14z"/>
+  <circle cx="38" cy="394" r="16" fill="#173d3c"/><circle cx="38" cy="394" r="11" fill="#ffe395"/>
+  <path fill="#133b3e" d="M0 0h237L0 186zm800 0H595l205 148Z"/>
+  <g stroke="#236663" stroke-width="4" fill="none"><path d="M0 39h189L0 137zm800-9H655l145 90z"/><path d="m0 94 82-55-13 68L0 48m800 21-55-35-2 50z"/></g>
+  <path stroke="#153b3b" stroke-width="4" fill="none" d="M800 194Q686 252 586 232m151 209V171h-51v17h79M730 243l-37-56m-41 241V242m-18 0h40m-22 31 23-31"/>
+  <path fill="none" stroke="#153b3b" stroke-width="2" d="M800 241q-72 32-190 27"/>
+  <path fill="#13413f" d="M800 311l-197 48v60h197Z"/>
+  <path fill="url(#shade)" d="M800 324l-197 42v17l197-21Z"/>
+  <path fill="#e6af59" d="M790 373v31l-34 2v-29zm-54 6v28h-21v-25zm-37 5v24h-15v-21z"/>
+  <!-- Two station signposts create a photographer's frame. -->
+  <use href="#post" x="198" y="52"/><use href="#post" x="627" y="52"/>
+  <path fill="#113737" d="M163 0h499v43l-29 21H191l-28-21z"/>
+  <path fill="none" stroke="#448579" stroke-width="3" d="M178 0v35l20 14h423l26-14V0"/>
+  <path stroke="#ecaf51" stroke-width="5" d="M225 21h159m58 0h153"/>
+  <circle cx="413" cy="21" r="13" fill="#dd5733"/>
+  <path fill="#102f32" d="M0 502h227l88 18H0zm600 0h200v18H469Z"/>
+  <rect width="800" height="520" fill="url(#dust)" opacity=".19"/>
+</svg>

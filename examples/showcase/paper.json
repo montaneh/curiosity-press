@@ -1,0 +1,14 @@
+{
+  "name": "潮汐观察报",
+  "byline": "小岛编辑部",
+  "description": "在栖湾，听海也读城。",
+  "baseUrl": "https://press.example.org/coast/",
+  "style": "paper",
+  "accent": "#08675d",
+  "theme": "folio",
+  "modules": [
+    "spotlight",
+    "reading-list"
+  ],
+  "support": null
+}

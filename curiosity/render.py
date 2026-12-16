@@ -18,10 +18,12 @@ def article_path(row):
 
 
 def _links(path):
-    def link(target, label, active=False):
+    def link(target, label, active=False, thumbnail=None):
         href = posixpath.relpath(target + "index.html", path or ".")
         current = ' aria-current="page"' if active and path == target else ""
-        return f'<a href="{esc(href)}"{current}>{esc(label)}</a>'
+        image = (f'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="{esc(thumbnail)}">'
+                 if thumbnail else "")
+        return f'<a href="{esc(href)}"{current}>{image}{esc(label)}</a>'
     return link
 
 
@@ -142,10 +144,12 @@ def _card(link, row, index, single=False):
 
 def _listing(path, heading, rows, modules=None):
     link = _links(path)
-    cover, blocks = issue_modules(modules or {}, rows, link)
-    cards = "".join(_card(link, row, n) for n, row in enumerate(rows, 1))
+    cover, guide, blocks = issue_modules(modules or {}, rows, link, article_path)
+    cards = [_card(link, row, n) for n, row in enumerate(rows, 1)]
+    if guide:
+        cards.insert(1, guide)
     return (f'<div class="caption"><h1>{esc(heading)}</h1><span class="eyebrow">{len(rows):02} 篇</span></div>'
-            f'{cover}<div class="grid">{cards}</div>{blocks}')
+            f'{cover}<div class="grid">{"".join(cards)}</div>{blocks}')
 
 
 def render(cfg, issues):

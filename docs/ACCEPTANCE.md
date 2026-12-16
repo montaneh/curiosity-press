@@ -1,5 +1,11 @@
 # Curiosity Press 验收记录
 
+## 四期虚构样报 · 2026-12-16
+
+- [样报](https://montaneh.github.io/curiosity-press/sample/)由 [独立样刊目录](../examples/showcase/) 构建。最新一期 8 栏各 5 篇、19 个来源、15 则阅读笔记、9 幅原创 SVG 插图。归档共 4 期 59 篇，每篇对应一份本地虚构原始记录。单期编辑台仍使用 [3 篇短样](../examples/press.json)。
+- 用 `python3 -B showcase.py --base-url https://press.example.org/ --output out-showcase` 在新目录生成 171 个文件。用 `python3 -B -m unittest discover -s tests -p 'test_showcase.py' -v` 核对离线重建、相对链接、原稿、插图、订阅和逐期编辑自查。保留的示例域名与需要人工复核的措辞会触发提示。
+- Chrome 在 1200、980、820、390、320 像素窗口实测展开八栏目录、进入认知研究文章、查看笔记和原始材料、收藏、跨期搜索及从最早一期逐次翻到最新。窄屏为浏览器模拟。内容为虚构示例，未用真实订阅、个人稿件或定时任务。
+
 ## 0.4.0 私人编辑部 · 2026-12-16
 
 - 在临时目录使用虚构数据。真实 Chrome 159 的 1280、390、320 像素窗口通过本机编辑部和单期编辑台两组脚本。窄屏模拟不等于真机验收。

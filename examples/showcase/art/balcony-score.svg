@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <title>栖湾内院的单簧管、大提琴和小鼓</title>
+  <defs>
+    <pattern id="paper" width="12" height="5" patternUnits="userSpaceOnUse">
+      <rect width="12" height="5" fill="#f4deb4"/><path stroke="#fdedcc" d="M0 2h12"/>
+    </pattern>
+    <pattern id="hatch" patternTransform="rotate(32)" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#185352"/><path stroke="#3a8378" stroke-width="2" d="M1 0v6"/>
+    </pattern>
+    <pattern id="red" patternUnits="userSpaceOnUse" width="18" height="7">
+      <rect width="18" height="7" fill="#d85a37"/><path fill="#bf4f30" d="M0 0h18v1H0zM4 4h8v1H4z"/>
+    </pattern>
+    <pattern id="louver" width="7" height="9" patternUnits="userSpaceOnUse">
+      <rect width="7" height="9" fill="#2a6f69"/><path stroke="#154747" stroke-width="3" d="M0 0h7"/>
+    </pattern>
+    <pattern id="grain" width="11" height="13" patternUnits="userSpaceOnUse">
+      <path stroke="#112f32" d="M1 2h1m4 5h2M2 11h1"/><path stroke="#fff9d9" d="M7 2h2m-6 5h1m5 4h1"/>
+    </pattern>
+    <g id="pot">
+      <path fill="#134443" d="M0 0q-30-2-30-34 25 5 30 34-8-32 8-54 15 24-8 54 13-37 40-32-6 30-40 32z"/>
+      <path fill="#3e887b" d="M0 0q-8-23-37-19Q-26 3 0 0q14-22 38-15Q26 5 0 0z"/>
+      <path fill="#eab258" d="M-24-3h48v7h-4l-5 27h-30l-5-27h-4z"/>
+      <path fill="#c15030" d="M0 4h20l-5 27H0z"/>
+    </g>
+    <g id="lamp"><path stroke="#133d40" stroke-width="3" d="M0 0v11"/><circle cy="15" r="6" fill="#fff4cf" stroke="#163839" stroke-width="2"/></g>
+    <g id="bar">
+      <path fill="#103839" d="M-3 0h6v56h-6zM0 12 7 28 0 44-7 28Z"/>
+      <path stroke="#f0b751" stroke-width="2.5" d="M-3 28h6"/>
+    </g>
+    <g id="grille">
+      <path fill="#123a3c" d="M0 0h214v8H0zm0 53h214v10H0z"/>
+      <path stroke="#f7deb1" stroke-width="3" d="M0 0h214"/>
+      <use href="#bar" x="9"/><use href="#bar" x="37"/><use href="#bar" x="65"/><use href="#bar" x="93"/>
+      <use href="#bar" x="121"/><use href="#bar" x="149"/><use href="#bar" x="177"/><use href="#bar" x="205"/>
+    </g>
+    <g id="cloth">
+      <path fill="#fffae3" d="M0 0q16-5 40 0 1 24 11 47-21 2-43-4L6 21 2 31Z"/>
+      <path fill="#d6d7b6" d="M13 10q-1 21 8 33l-9-3zm17-1q3 16 13 34l-8-3z"/>
+    </g>
+    <g id="side">
+      <path fill="#e7aa54" d="M0 0h75l176 82v438H0Z"/>
+      <path fill="#123d3d" d="M0 0h103l161 75v18L46 0z"/>
+      <path fill="url(#hatch)" d="M0 0h30l218 100v14L0 8Z"/>
+      <path fill="#f9e6bb" d="M25 323V102q-2-60 83-35 103 22 105 96v141z"/>
+      <path fill="#133b3d" d="M37 322V116q0-62 72-37 90 21 94 91v138z"/>
+      <path fill="url(#hatch)" d="M43 138Q40 69 110 90q76 24 84 78Z"/>
+      <path fill="url(#louver)" d="M0 154l31-6v179H0zm210 10 30-8v154l-30-4z"/>
+      <path fill="#153d3e" d="M0 402l238-40v158H0Z"/>
+      <path fill="url(#red)" d="M0 444l238-66v142H0Z"/>
+      <path fill="#fff0ca" d="M20 458l106-31v93H20Z"/>
+      <path fill="url(#hatch)" d="M34 464l80-21v77H34z"/>
+      <path fill="#123c3f" d="M148 420l68-19v119h-68z"/>
+      <path fill="#ffdba2" d="M167 427l5-2v95h-5z"/>
+    </g>
+    <g id="foliage">
+      <path fill="#103d3b" d="M0 520V391q47 0 61 80-3-37 5-57 45 17 34 73 26-33 59-26-4 28-43 44 64-22 89 15z"/>
+      <path fill="#397f71" d="M0 433q28 5 45 50-1-26 12-46 37 25 28 69 17-35 47-36-13 39-45 50H28z"/>
+      <path stroke="#efb256" stroke-width="3" fill="none" d="M73 520q1-29-14-68m20 68q12-22 36-38M52 520q-9-30-42-62"/>
+    </g>
+  </defs>
+  <rect width="800" height="520" fill="url(#paper)"/>
+  <circle cx="473" cy="70" r="57" fill="#db5934"/>
+  <path stroke="#fff1cc" stroke-width="5" d="M169 48h161m-104 8h67m175-11h154m-112 8h48"/>
+  <path fill="none" stroke="#133e40" stroke-width="3" d="M322 36q12-4 21 5 4-9 17-11m-5 23q11-5 19 3 5-7 14-10"/>
+  <!-- Three façades around the inner court. -->
+  <path fill="url(#red)" d="M220 89h360v431H220Z"/>
+  <path fill="#133b3c" d="M214 79h372v14H214zm44 32h284v11H258zm25-30V52h29v29zm219 0V49h31v32z"/>
+  <path stroke="#f3bf69" stroke-width="4" d="M222 99h405M256 126h283"/>
+  <path fill="#efbb66" d="M306 283v-75a94 74 0 0 1 188 0v75Z"/>
+  <path fill="#123b3d" d="M316 282v-71a84 67 0 0 1 168 0v71Z"/>
+  <path fill="url(#hatch)" d="M324 207a76 55 0 0 1 152 0Z"/>
+  <path fill="url(#louver)" d="M281 178h29v108h-29zm209 0h29v108h-29z"/>
+  <path fill="#163b3c" d="M246 341h305l-50 33H288Z"/>
+  <path fill="#f4c078" d="M252 389h296v131H252z"/>
+  <path fill="#163b3c" d="M358 520v-71a42 42 0 1 1 84 0v71Zm-67 0v-94h42v94zm184 0v-94h42v94z"/>
+  <path fill="url(#hatch)" d="M372 520v-69a28 28 0 0 1 56 0v69Z"/>
+  <use href="#side"/><use href="#side" transform="translate(800) scale(-1 1)"/>
+  <g fill="none" stroke="#113e3e" stroke-width="3">
+    <path d="M0 3Q161 198 400 88Q627 192 800 4"/>
+  </g>
+  <use href="#lamp" x="163" y="111"/><use href="#lamp" x="245" y="124"/><use href="#lamp" x="314" y="115"/>
+  <use href="#lamp" x="487" y="115"/><use href="#lamp" x="554" y="122"/><use href="#lamp" x="643" y="104"/>
+  <!-- The clarinettist faces the centre of the courtyard. -->
+  <path fill="#de5935" d="M61 339q5-101 54-112 33-8 50 43l11 68Z"/>
+  <path fill="#f2ba65" d="M103 208l26-5v25l-14 20-18-15Z"/>
+  <path fill="#f8c67a" d="M90 187q19-35 47-18l9 10 1 15 10 12-9 3-2 14-10 4-24-6z"/>
+  <path fill="#102e31" d="M137 176q-12 15-31 20l-5 30q-32 6-32-22-14 5-15-10 0-16 20-14 2-31 39-33 29 0 33 26Z"/>
+  <path fill="none" stroke="#d95a35" stroke-width="5" d="M72 193q10-39 48-35"/>
+  <circle cx="136" cy="192" r="2.7" fill="#153a3b"/><circle cx="99" cy="210" r="5" fill="#fff2c8"/>
+  <path fill="#fff0c8" d="M95 227l20 18-12 17-16-28zm33 1 8 20-14-4z"/>
+  <g transform="translate(147 215) rotate(-36)">
+    <path fill="#0f3032" stroke="#f8e4b1" stroke-width="2.5" d="M-2 0h4l4 15v84l10 18h-32l10-18V15z"/>
+    <path stroke="#f5bc5f" stroke-width="4" d="M-6 19H6M-6 89H6M-15 113h30"/>
+    <path stroke="#f4e6c1" stroke-width="3" stroke-dasharray="4 5" d="M0 26v53"/>
+  </g>
+  <path fill="none" stroke="#f8c67a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M138 253l15 27 31-16m-85 0 18 23 50-46"/>
+  <path fill="#ebac4d" d="M85 277l7-28q21-2 29 19l-24 19Z"/>
+  <path stroke="#d85836" stroke-width="4" d="M95 259l17 15m-19-5 12 12"/>
+  <!-- The cellist, with a bow held across the strings. -->
+  <path fill="#f8e5b4" d="M329 298l4-60q10-39 51-36 56 1 70 43l7 53z"/>
+  <path fill="#d78046" d="M362 186h31v23l-10 13-21-16z"/>
+  <path fill="#ecaa62" d="M356 174q5-28 38-13l4 22 5 6-7 2-6 12q-19 4-29-9Z"/>
+  <path fill="#0e3031" d="M349 190q-14-23 2-38 8-11 20-8 13-12 25-3 14 2 9 14 9 6 1 14l-31-2-8 19-6-8z"/>
+  <circle cx="391" cy="179" r="2.5" fill="#123638"/>
+  <path fill="none" stroke="#edaa60" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M440 225l11-8-14-26m-106 48 8 11 32 4"/>
+  <g transform="rotate(12 410 257)">
+    <path fill="#cd4729" stroke="#f6b654" stroke-width="3" d="M400 222q-29 4-21 27 14 5 3 11-26 17-4 39 22 21 61 1 21-18-1-40-11-6 1-12 8-21-23-26z"/>
+    <path fill="#f4903b" d="M410 224q-30 2-28 21 14 9 0 20-23 26 23 40z"/>
+    <path fill="#153739" d="M409 171h8v86h-14zm-6 123 7-21 8 21zm-13-45q9-5 5 8t-8 6q6-6 3-14zm40 0q-9-5-5 8t8 6q-6-6-3-14z"/>
+    <path stroke="#113839" stroke-width="4" d="M403 177h20m-19 9h17"/>
+    <circle cx="414" cy="167" r="7" fill="#e88a3a"/>
+    <path stroke="#ffe1a4" stroke-width="2" d="M411 178l-4 108m8-108-2 108m-14-20h22"/>
+  </g>
+  <path stroke="#123b3d" stroke-width="5" d="M346 244l134 30"/>
+  <path stroke="#fbe8bc" stroke-width="3" d="M349 247l130 31"/>
+  <path stroke="#efa862" stroke-width="11" stroke-linecap="round" d="M348 248l14 2m68-55 8 1"/>
+  <!-- A brush roll on the snare, facing back towards the cello. -->
+  <path fill="#327a75" d="M600 329q3-99 61-104 63-14 85 109Z"/>
+  <path fill="#f8dda3" d="M650 205h29v28l-24 21-8-26z"/>
+  <path fill="#f5b869" d="M639 172q33-19 47 23l-13 23-27 9-9-7v-10l-10-3 8-12z"/>
+  <path fill="#153435" d="M633 179q19-35 57-14 23 17 6 45l-16 15-6-23-10-3-4-21z"/>
+  <path fill="#d65433" d="M609 175q17-10 27-12 4-30 39-24 33 1 34 36Z"/>
+  <path stroke="#f4b859" stroke-width="5" d="M637 164l72 4"/>
+  <circle cx="645" cy="192" r="2.7" fill="#163a3a"/>
+  <path fill="none" stroke="#efb260" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M630 251l-14 19-26-11m115-12 5 31-55-26"/>
+  <path fill="#f4e2b9" d="M670 254l9-25 27 2 18 26-27 17z"/>
+  <path stroke="#f5e4b5" stroke-width="4" stroke-linecap="round" d="M668 244l-73 44m-23-39 67 36"/>
+  <path fill="url(#red)" stroke="#143c3c" stroke-width="3" d="M564 291h107v41H564z"/>
+  <ellipse cx="618" cy="290" rx="54" ry="9" fill="#fff0cc" stroke="#133a3a" stroke-width="3"/>
+  <path fill="none" stroke="#ffc963" stroke-width="3" d="M566 297l12 27 13-27 14 27 13-27 13 27 13-27 13 27 12-27"/>
+  <!-- White cues drape over three separate railings. -->
+  <use href="#grille" transform="translate(11 335) skewY(-6) scale(1.15 1.1)"/>
+  <use href="#grille" transform="translate(276 292) scale(1.16 1)"/>
+  <use href="#grille" transform="translate(541 313) skewY(6) scale(1.15 1.1)"/>
+  <path fill="#143d3e" d="M0 399l271-28v14L0 421zm264-51h272v15H264zm267 23 269 28v22l-269-36z"/>
+  <path stroke="#f9d6a3" stroke-width="5" d="M0 397l271-28m-5-23h266m0 23 268 28"/>
+  <use href="#cloth" transform="translate(74 328) rotate(-6) scale(1.18 1.23)"/>
+  <use href="#cloth" transform="translate(306 292) scale(.94)"/>
+  <use href="#cloth" transform="translate(655 323) rotate(7) scale(1.2)"/>
+  <use href="#pot" transform="translate(29 302) scale(1.15)"/>
+  <use href="#pot" transform="translate(770 294) scale(1.3)"/>
+  <use href="#pot" transform="translate(502 271) scale(.65)"/>
+  <use href="#foliage"/><use href="#foliage" transform="translate(800) scale(-1 1)"/>
+  <rect width="800" height="520" fill="url(#grain)" opacity=".23"/>
+</svg>
