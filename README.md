@@ -3,7 +3,9 @@
 **Bring your own AI. Create your own curiosity newspaper.**<br>
 带上你自己的 AI，创建一份属于你的好奇心日报。
 
-[**创建我的日报网站 →**](https://montaneh.github.io/curiosity-press/)　[先看一份样报](https://montaneh.github.io/curiosity-press/sample/)　[已有稿件，怎么发布？](#怎样发布日报网站)
+[**创建我的日报网站 →**](#私人编辑部)　[每天怎样审稿发布？](#怎样发布日报网站)　[看样报和往期](https://montaneh.github.io/curiosity-press/sample/)
+
+![首次设置兴趣、绑定网站、授权定时备稿。每天 AI 送稿，由你审核确认，同一个网址更新并保留往期。](docs/daily-workflow.svg)
 
 ### 你有权决定，自己每天看见怎样的世界。
 
@@ -40,9 +42,78 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 
 ---
 
-## 怎样定制我的日报？
+## 私人编辑部
 
-**告诉 AI 你想读什么，它帮你选稿。你决定刊登什么，读者打开你的网址就能看。** 做第一期，只要浏览器和常用的 AI 对话窗口。
+**设置一次，以后每天审稿、确认发布。** 不用每天复制提示词、下载 ZIP 或上传文件。读者只需收藏一个网址。
+
+### 第一次，设置自己的日报
+
+**1　用一段话告诉 AI，你想读什么**
+
+[下载项目](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip)并解压。电脑需要 Python 3.10 或更高版本。Mac 双击 `Start.command`，Windows 双击 `Start.bat`，打开本机编辑部。[其他启动方式](docs/NEWSROOM.md)
+
+> 我是一名社区规划师，想办一份《潮汐观察报》。每天早上 8:30，请从我给的观鸟站周报、设计师日志和港口录音里，挑最多 8 篇。分海岸生态、城市设计、声音档案三栏。合并转载，附上原文和散步时可以验证的问题。只准备待审稿，由我决定是否发布。
+
+把自己的来源网址一起写进去。点「复制一次性设置指令」，交给你的 AI。将它返回的设置包粘回「已有设置包，去导入」，点「核对设置」，检查栏目、来源和时间。
+
+**2　首次保存前，选「发布到我的网站」**
+
+点「创建我的副本」，把项目复制到你的 GitHub 个人账号，保留名称 `curiosity-press`。填自己的用户名，依次启用 Actions、将 [Pages 的 Source 设为 GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。电脑上需安装 Git，并具备向这个公开副本提交的权限。
+
+点 **核对发布目标 → 确认绑定并允许读取**。这一步只绑定网站，首期仍要等你审稿确认。[首次绑定详解](docs/DELIVERY.md#发布之前)
+
+下图以虚构的《潮汐观察报》为例。账号、发布和线上校验状态为模拟，请用你自己的账号。
+
+![首次保存时选择发布到我的网站，按自己的用户名生成 Actions、Pages 设置入口和预计读者网址](docs/daily-site.png)
+
+**3　让自己的 AI 每天定时交稿**
+
+在「办报设置」点 **复制「交给 Agent 定时备稿」指令**，发给能在同一台电脑上运行 Python、读写文件、查阅来源和设置定时任务的 AI 助手。授权创建一条每天的备稿任务，核对运行时间，试收第一份待审稿。**只复制指令不会启动任务。**
+
+![办报设置中的「让 Agent 定时送稿」和复制委托按钮](docs/daily-agent.png)
+
+到点时电脑和 AI 助手需要可用，编辑部窗口可以关闭。普通聊天窗口无法自动交稿。也可[使用公开订阅源和自己的模型接口](docs/BRIEFING.md#怎么选备稿方式)，点「启用自动备稿」，保持本机服务运行。两种方式选一种即可。
+
+## 怎样发布日报网站？
+
+**每天打开「今日审稿」。** AI 按你选定的来源备稿，参考往期去重，报告哪些来源已查、受阻或未查。没有可靠新稿就不出刊。你可以核对原文和使用许可，换头条、删稿，或让 AI 改稿。
+
+**有修改先点「保存修订」，再点「预览完整网站」。** 确认日期、文章和发布目标，点 **确认并公开发布**，在弹窗中点 **确认公开发布**。不确认，读者看到的仍是上期。
+
+![今日审稿页面左侧可核对原文和修改文章，右侧显示目标网站及「确认并公开发布」按钮](docs/daily-review.png)
+
+<details>
+<summary>查看最后一次确认的弹窗</summary>
+
+![发布前核对自己的仓库、本期日期、篇数和版本，确认后才会公开](docs/daily-confirm.png)
+
+</details>
+
+**确认后，系统自动归档并更新原网站。** 等待「已送出，待校验」变为 **已校验**，点「读者网址」查看新刊。首次把这个网址发给读者，以后每天沿用。请保持编辑部服务运行直至校验完成，也可以点「校验线上版本」。[发布卡住时怎么办？](docs/DELIVERY.md)
+
+![校验通过后，编辑部显示「已校验」、读者网址和来源覆盖情况](docs/daily-verified.png)
+
+**昨天的日报去哪了？** 读者打开网站的「搜索与收藏」，点日期即可阅读往期。你也可以在自己的「历史归档」中查文章、写私人笔记。[试着翻阅样报的往期 →](https://montaneh.github.io/curiosity-press/sample/archive/)
+
+![读者网站的「过往期次」列出连续三天的日报，可按日期打开或跨期搜索](docs/daily-archive.png)
+
+上图由三期示例稿实际生成。[查看验收范围](docs/ACCEPTANCE.md)
+
+<details>
+<summary>已经选了「只在本机试用」，或想调整兴趣和来源？</summary>
+
+网站只能在首次保存前绑定。已保存为本机出刊的编辑部需要[另开一个编辑部](docs/DELIVERY.md#发布之前)才能绑定。原有本机往期不会自动公开。之前上传到其他主机的单期站点也不会自动迁移。请勿同时开启直接发布的 `PRESS_AUTO`，也不要向已绑定的仓库手动上传单期稿件。
+
+以后想换方向，点 **办报设置 → 用一句话调整**，比如「加一个无障碍设计栏目，只收一手案例，其他不变」。核对 AI 调整的设置包再保存，往期与笔记保留。若改时间，请同步更新 AI 助手里的原任务。使用本机订阅备稿时，修改设置后要重新启用。
+
+</details>
+
+<details>
+<summary>只想在线试做一期？查看单期编辑和 ZIP 上传图解</summary>
+
+### 网页版定制与试读
+
+只想试做一期，可以用浏览器和普通 AI 聊天窗口。此方式每期需要自己上传，同址更新会替换上期。已经绑定私人编辑部的用户请直接在编辑部确认发布。
 
 [打开编辑台](https://montaneh.github.io/curiosity-press/)，点「用示例改一改」，把这段话换成你的想法。可以把常看的网址一起贴进去，不用逐个填表。
 
@@ -54,7 +125,7 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 
 点「复制要求，发给我的 AI」，到自己的 AI 对话里粘贴并发送。若它打不开指定来源，就提供有权使用的原文、日期和链接。把完整回答粘回编辑台，点 **生成我的日报网站**。
 
-## 怎样发布日报网站？
+### 手动发布单期网站
 
 已经存过稿件？在[编辑台](https://montaneh.github.io/curiosity-press/)点「打开稿件」，选中 `press.json`，再点「预览网站」。
 
@@ -70,19 +141,9 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 2. **上传并发布。** 登录自己的 [Cloudflare Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)，选 **Create application → Get started → Drag and drop your files**。起个站名，拖入刚下载的 ZIP，确认可以公开后点 **Deploy site**。[查看上传说明](https://developers.cloudflare.com/pages/get-started/direct-upload/#drag-and-drop)
 3. **分享网址。** 打开 Cloudflare 给你的 **`.pages.dev`** 网址，核对日期和头条。把这个网址发给读者，他们就能直接读报。
 
-网页版一次发布一期，同址更新会替换上期。想每天自动备稿、保留往期，请看[私人编辑部](#私人编辑部)。
+</details>
 
-## 私人编辑部
-
-**想每天只审稿？** 完成首次设置后，你的 AI 助手或订阅源按计划备稿。每天看原文、挑头条、预览，确认后网站更新，往期自动归档。读者一直用同一个网址。
-
-1. **打开编辑部。** 电脑需要 Python 3.10 或更高版本。[下载并解压项目](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip)，Mac 双击 `Start.command`，Windows 双击 `Start.bat`。可以先点「一键试用虚构编辑部」。
-2. **说一次你的要求。** 把「一次性设置指令」交给 AI，粘回它整理的设置，点「核对设置」。首次保存前选 **发布到我的网站**，按提示[绑定自己的 GitHub 网站](docs/DELIVERY.md)并配置本机 Git 凭据。选「只在本机试用」会保留本机档案，之后需要新建编辑部才能绑定。
-3. **安排备稿。** [授权能读写本机文件的定时 AI 助手，或开启本机订阅备稿](docs/BRIEFING.md)。普通聊天窗口需要手动交稿。定时备稿默认关闭，开启后也要由你确认发布。
-
-以后想换方向，点 **办报设置 → 用一句话调整**，比如「加一个无障碍设计栏目，只收一手案例，其他不变」，把指令交给 AI，核对并保存回稿。你可以换 AI，保留已有档案。
-
-[查看发布步骤](docs/PUBLISH.md) · [已经有 press.json](https://montaneh.github.io/curiosity-press/#github) · [完整教程](docs/NEWSROOM.md) · [贡献模板、模块或想法](CONTRIBUTING.md) · [English](docs/EN.md)
+[备稿设置](docs/BRIEFING.md) · [绑定与发布](docs/DELIVERY.md) · [手动发布](docs/PUBLISH.md) · [贡献模板、模块或想法](CONTRIBUTING.md) · [English](docs/EN.md)
 
 ---
 

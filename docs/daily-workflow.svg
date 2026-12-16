@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="238" viewBox="0 0 920 238" role="img" aria-labelledby="title desc">
+  <title id="title">私人编辑部如何每天出刊</title>
+  <desc id="desc">首次写下偏好，绑定自己的网站，安排 AI 定时备稿。以后每天 AI 送来待审稿，你核对并确认后，网站才会更新，网址不变，往期保留。</desc>
+  <style>
+    text { text-anchor:middle; font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size:22px; font-weight:600; fill:#202c28 }
+    .label { fill:#fffefa; font-size:23px }
+    .note { font-size:17px; font-weight:400; fill:#485a52 }
+    .action { fill:#fffefa }
+    .arrow { fill:none; stroke:#056151; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <rect width="920" height="238" rx="8" fill="#f8f6ee"/>
+  <path d="M0 119H920V230Q920 238 912 238H0Z" fill="#e9f2ea"/>
+  <path d="M8 0H150V238H8Q0 238 0 230V8Q0 0 8 0" fill="#21332b"/>
+  <path d="M0 119H150V238H8Q0 238 0 230Z" fill="#075e4d"/>
+  <path d="M150 119H920" stroke="#b8c6bc"/>
+  <text class="label" x="75" y="68">只设一次</text>
+  <text x="274" y="51">写下办报要求</text>
+  <text class="note" x="274" y="82">兴趣、来源和选稿标准</text>
+  <text x="530" y="51">绑定个人网站</text>
+  <text class="note" x="530" y="82">使用自己的 GitHub 账号</text>
+  <text x="786" y="51">约好备稿时间</text>
+  <text class="note" x="786" y="82">在 AI 助手中授权定时任务</text>
+  <text class="label" x="75" y="187">此后每天</text>
+  <text x="274" y="170">AI 送来待审稿</text>
+  <text class="note" x="274" y="201">按你的要求选稿、去重</text>
+  <rect x="432" y="137" width="196" height="84" rx="5" fill="#075e4d"/>
+  <text class="action" x="530" y="170">你审核并确认</text>
+  <text class="note action" x="530" y="201">未确认就不发布</text>
+  <text x="786" y="170">原网址更新</text>
+  <text class="note" x="786" y="201">新刊上首页，往期可查</text>
+  <path class="arrow" d="M389 60h26m-8-8 8 8-8 8 M645 60h26m-8-8 8 8-8 8 M389 179h26m-8-8 8 8-8 8 M645 179h26m-8-8 8 8-8 8"/>
+</svg>

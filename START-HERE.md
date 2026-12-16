@@ -2,11 +2,15 @@
 
 **Bring your own AI. Create your own newspaper.**
 
-[创建我的日报网站](https://montaneh.github.io/curiosity-press/) · [翻阅样报](https://montaneh.github.io/curiosity-press/sample/)
+[创建我的日报网站](README.md#私人编辑部) · [每天审稿发布](README.md#怎样发布日报网站) · [翻阅样报](https://montaneh.github.io/curiosity-press/sample/)
 
-在编辑台写一段话，点「复制要求，发给我的 AI」。去自己的 AI 对话粘贴并发送。回来粘贴完整回答，点「生成我的日报网站」。不需要 API 密钥。下方的长说明供 AI 使用。
+每天出刊请从[私人编辑部图解](README.md#私人编辑部)开始。首次绑定网站、授权 AI 定时备稿后，每天确认即可更新同一网址，自动保留往期。下面的单期方法适合先试做一份。
 
-**已经有稿件？** [直接看怎么拿到网站](#读者怎样拿到网站)。想自动备稿、确认后发到同一网址，请看[私人编辑部](README.md#私人编辑部)。
+## 用普通聊天窗口试做一期
+
+在[网页编辑台](https://montaneh.github.io/curiosity-press/)写一段话，点「复制要求，发给我的 AI」。去自己的 AI 对话粘贴并发送。回来粘贴完整回答，点「生成我的日报网站」。不需要 API 密钥。下方的长说明供 AI 使用。
+
+**已经有稿件？** [直接看怎么拿到网站](#读者怎样拿到网站)。
 
 ## 也可以直接在对话中开始
 

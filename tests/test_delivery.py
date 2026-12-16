@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from curiosity import delivery, press, publication, room
+from curiosity.assignment import assignment
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = "reader/curiosity-press"
@@ -183,15 +184,16 @@ class DeliveryTests(unittest.TestCase):
     def change(self, action, **fields):
         return self.inbox.change(action, dict(version=self.inbox.load()["version"], **fields))
 
-    def build_approved(self):
-        draft = self.prepare_room()
+    def build_approved(self, draft=None):
+        if draft is None:
+            draft = self.prepare_room()
         frozen = room.read_archive(self.inbox.artifact("proof", draft["digest"]))
         state = self.change("approve", digest=draft["digest"])
         self.assertEqual(state["status"], "sent", state["job"])
         release = self.inbox.load()["release"]
         self.assertEqual(release["commit"], self.git(self.remote, "rev-parse", "main"))
         self.assertEqual(draft["receipt"], release["receipt"])
-        deployed = self.root / "runner"
+        deployed = self.root / ("runner-" + draft["issue"]["date"])
         self.git(self.root, "clone", "--no-local", str(self.remote), str(deployed))
         packet = press.read(deployed / "press.json")
         self.assertFalse(press.ingest(deployed, packet))
@@ -205,6 +207,57 @@ class DeliveryTests(unittest.TestCase):
         output = deployed / "out"
         press.write_site(output, files)
         return deployed, output, files, draft
+
+    def test_bind_once_then_review_two_daily_agent_editions_at_one_address(self):
+        profile, first, second = room.example(datetime(2026, 12, 16))
+        profile["interests"] = "PRIVATE EDITORIAL NOTE"
+        self.mock(room, "ROOT", new=self.repo)
+        self.mock(room.quality, "_link_kind", return_value=None)  # fictional sources in this isolated Git fixture
+        home = self.root / "private"
+        now = datetime(2026, 12, 15, 8)
+        self.inbox = room.Room(home, clock=lambda: now)
+        self.change("settings", profile=profile, target=TARGET)
+        base = self.paper["baseUrl"]
+        original = None
+        for issue in (first, second):
+            # Restart without specifying a target or re-importing a previous issue.
+            now = datetime.fromisoformat(issue["date"] + "T08:29")
+            self.inbox = room.Room(home, clock=lambda: now)
+            self.assertEqual(self.inbox.state()["target"], TARGET)
+            self.assertFalse(assignment(self.inbox)["canPrepare"])
+            now = now.replace(minute=30)
+            task = assignment(self.inbox)
+            self.assertTrue(task["canPrepare"])
+            if original is not None:
+                self.assertIn(first["articles"][0]["url"], task["prompt"])
+            head = self.git(self.remote, "rev-parse", "main")
+            state = self.inbox.change("submit", {
+                "version": task["version"], "issue": issue, "coverage": ["checked"] * len(profile["sources"])
+            })
+            self.assertEqual(state["status"], "pending")
+            self.assertFalse(assignment(self.inbox)["canPrepare"])
+            self.assertEqual(self.git(self.remote, "rev-parse", "main"), head)
+            self.assertTrue(state["draft"]["ready"], state["draft"]["warnings"])
+            runner, output, files, draft = self.build_approved(state["draft"])
+            self.assertEqual(self.git(self.remote, "rev-parse", "main^"), head)
+            self.assertEqual(press.read(runner / "paper.json")["baseUrl"], base)
+            self.assertIn(issue["articles"][0]["title"], files["index.html"].decode())
+            if original is None:
+                original = (runner / "issues" / (first["date"] + ".json")).read_bytes()
+            else:
+                self.assertEqual((runner / "issues" / (first["date"] + ".json")).read_bytes(), original)
+                for edition in (first, second):
+                    path = "issues/" + edition["date"] + "/index.html"
+                    self.assertIn(path, files["archive/index.html"].decode())
+                    self.assertIn(edition["articles"][0]["title"], files[path].decode())
+            publication.seal(runner, output)
+            served = {base + name.removesuffix("index.html"): body for name, body in files.items()}
+            served[base + "edition-check.json"] = (output / "edition-check.json").read_bytes()
+            with patch.object(publication.automation, "_request", side_effect=lambda url, **kw: served[url]):
+                verified = self.change("verify")
+            self.assertEqual(verified["status"], "verified")
+            self.assertEqual(verified["history"][0]["date"], draft["issue"]["date"])
+        self.assertEqual([x["date"] for x in verified["history"]], [second["date"], first["date"]])
 
     def test_room_checks_the_remote_public_copy_and_retries_without_push(self):
         runner, output, files, draft = self.build_approved()

@@ -4,6 +4,14 @@
 
 For recurring editions use the [private newsroom](NEWSROOM.md). Start it with Python 3.10+ using `Start.command`, `Start.bat` or `python3 -B -m curiosity.newsroom --open`. Configure your interests, sources and editorial rules once. A scheduled local Agent or an approved feed reader can deliver drafts for review. Approve a specific issue to archive it locally or push to your configured personal Fork. Keep your backup and reading notes private.
 
+## Publish daily at the same address
+
+1. **Set up once.** Before saving for the first time, choose **发布到我的网站** and [connect your GitHub Pages site](DELIVERY.md). Enable Actions and Pages on your personal Fork and configure local Git access.
+2. **Schedule drafts.** Under **办报设置**, copy the scheduling instructions to a local AI agent that can run Python, access your approved sources and schedule work. Authorize the schedule and check the first delivery. Ordinary chat requires manual handoff. Alternatively, configure [feeds and your own model](NEWSROOM.md#get-a-draft) and keep the local service running.
+3. **Review each day.** In **今日审稿**, check sources, edit and save, then preview the whole site. Select **确认并公开发布** and confirm the version and destination. After verification, share the reader URL. New editions appear at that same URL with previous issues in the archive. No daily ZIP transfer is needed.
+
+[See the illustrated walkthrough](../README.md#私人编辑部) · [Browse the fictional archive](https://montaneh.github.io/curiosity-press/sample/archive/)
+
 ## Get a public URL for one issue
 
 [Open the editor](https://montaneh.github.io/curiosity-press/). Describe your interests, trusted sources, sections and editorial rules in one paragraph. Pick a palette, copy the prompt into your usual AI chat and paste back the full response. Click **生成我的日报网站** to preview. Choose **审稿和修改** to edit. After review, click **获取网址 → 下载网站 ZIP**. Sign in to your own [Cloudflare Pages account](https://dash.cloudflare.com/?to=/:account/workers-and-pages), [upload that ZIP and confirm publication](https://developers.cloudflare.com/pages/get-started/direct-upload/#drag-and-drop). Share the resulting site URL. A new single issue at the same URL replaces the previous issue.
