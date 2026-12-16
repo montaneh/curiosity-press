@@ -3,7 +3,7 @@
 **Bring your own AI. Create your own curiosity newspaper.**<br>
 带上你自己的 AI，创建一份属于你的好奇心日报。
 
-[**创建我的日报网站 →**](https://montaneh.github.io/curiosity-press/)　[先看一份样报](https://montaneh.github.io/curiosity-press/sample/)
+[**创建我的日报网站 →**](https://montaneh.github.io/curiosity-press/)　[先看一份样报](https://montaneh.github.io/curiosity-press/sample/)　[已有稿件，怎么发布？](#怎样发布日报网站)
 
 ### 你有权决定，自己每天看见怎样的世界。
 
@@ -50,15 +50,27 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 
 写「日报叫《城市与海》」会立即换报头。点 **纸色、薄荷、夜读** 换配色，再点 **试看版面**。这时用的是虚构样稿。
 
-## 怎样得到自己的网址？
-
-1. **让 AI 编稿。** 点「复制要求，发给我的 AI」，到自己的 AI 对话里粘贴并发送。若它打不开指定来源，就提供有权使用的原文、日期和链接。
-2. **看自己的报纸。** 粘回完整回答，点「生成我的日报网站」。点「审稿和修改」核对原文、署名和授权，换头条、改栏目或删稿，再预览。
-3. **发布给读者。** 点「获取网址 → 下载网站 ZIP」。登录自己的 [Cloudflare Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)，按页面提示[拖入 ZIP 并确认发布](https://developers.cloudflare.com/pages/get-started/direct-upload/#drag-and-drop)。把它给你的 `.pages.dev` 网址发给读者。
-
-**下载后仍在本机，上传并发布后才公开。** 网页版一次做一期，同址更新会替换上期。想每天自动备稿、保留往期，直接用下面的[私人编辑部](#私人编辑部)。
-
 [![在编辑台写一段话，立即试看自己的刊名与配色](docs/desk.jpg)](https://montaneh.github.io/curiosity-press/)
+
+点「复制要求，发给我的 AI」，到自己的 AI 对话里粘贴并发送。若它打不开指定来源，就提供有权使用的原文、日期和链接。把完整回答粘回编辑台，点 **生成我的日报网站**。
+
+## 怎样发布日报网站？
+
+已经存过稿件？在[编辑台](https://montaneh.github.io/curiosity-press/)点「打开稿件」，选中 `press.json`，再点「预览网站」。
+
+在预览窗口点左上角的「审稿和修改」，核对原文、署名和授权。定稿后重新预览，点右上角的 **获取网址 →**。
+
+![《城市与海》预览窗口，右上角的「获取网址」按钮通往发布页](docs/preview.jpg)
+
+看到 **「让别人读到你的日报」** 后，核对刊名、日期和篇数，按图中从左到右的三步操作。
+
+![发布页从左到右依次显示下载网站 ZIP、上传到自己的 Cloudflare Pages 账号、分享读者网址](docs/publish.jpg)
+
+1. **下载网站。** 点「下载网站 ZIP」，保留压缩包，无需解压。下载只保存在本机，此时还没公开。
+2. **上传并发布。** 登录自己的 [Cloudflare Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)，选 **Create application → Get started → Drag and drop your files**。起个站名，拖入刚下载的 ZIP，确认可以公开后点 **Deploy site**。[查看上传说明](https://developers.cloudflare.com/pages/get-started/direct-upload/#drag-and-drop)
+3. **分享网址。** 打开 Cloudflare 给你的 **`.pages.dev`** 网址，核对日期和头条。把这个网址发给读者，他们就能直接读报。
+
+网页版一次发布一期，同址更新会替换上期。想每天自动备稿、保留往期，请看[私人编辑部](#私人编辑部)。
 
 ## 私人编辑部
 
