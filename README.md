@@ -1,6 +1,6 @@
 # Curiosity Press
 
-**Bring your own AI. Create your own curiosity newspaper.**<br>
+**Bring your own AI. Create your own curiosity daily.**<br>
 带上你自己的 AI，创建一份属于你的好奇心日报。
 
 [**翻开《潮汐观察报》→**](https://montaneh.github.io/curiosity-press/sample/)　[创建我的日报网站 →](#私人编辑部)　[每天怎样审稿发布？](#怎样发布日报网站)
