@@ -1,5 +1,7 @@
 # Public issue contract
 
+Use the [English example](../../../examples/press-en.json) or the Chinese example below. Optional `paper.language` accepts only `en` and `zh-CN`. The default is `zh-CN`. Keep the article text in the requested language and preserve original names, titles and quoted wording. Never put `language` inside `issue`.
+
 Send one UTF-8 JSON object under 8 MiB, with the required keys shown. Use plain text and no comments. The draft is meant for review in desk.html. Anything included may become public, including the byline, any outbound support link, and the content of the recommendation. The example is fictional.
 
 ```json

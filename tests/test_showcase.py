@@ -50,32 +50,37 @@ class DemoTests(unittest.TestCase):
 
     def test_all_demo_pages_labeled_and_links_work_offline(self):
         pages = showcase.build(BASE)
-        sources = set()
+        sources = {"sample/": set(), "sample/en/": set()}
         for name, data in pages.items():
             if not name.startswith("sample/") or not name.endswith(".html"):
                 continue
             page = data.decode()
             with self.subTest(name=name):
-                self.assertIn("虚构样刊", page)
-                self.assertIn("返回编辑台", page)
+                en = name.startswith("sample/en/")
+                folder = "sample/en/" if en else "sample/"
+                self.assertIn('lang="en"' if en else 'lang="zh-CN"', page)
+                self.assertIn("Fictional sample" if en else "虚构样刊", page)
+                self.assertIn("Open editor" if en else "返回编辑台", page)
+                if en:
+                    self.assertNotRegex(page.replace("中文", ""), "[一-龥]")
                 self.assertIn('download="desk.html"', page)
                 parser = Links(page)
                 targets = set()
                 for link in parser.urls:
                     self.assertFalse(urlsplit(link).scheme or link.startswith("/"), link)
-                    path = posixpath.normpath(posixpath.join(posixpath.dirname(name), link))
+                    path = posixpath.normpath(posixpath.join(posixpath.dirname(name), urlsplit(link).path))
                     self.assertIn(path, pages)
                     targets.add(path)
                 self.assertIn("index.html", targets)
                 self.assertIn("desk.html", targets)
-                if not name.startswith("sample/sources/"):
-                    self.assertEqual(parser.feedlinks, [BASE + "sample/rss.xml", BASE + "sample/atom.xml"])
-                if name.startswith("sample/articles/"):
-                    notes = [path for path in targets if path.startswith("sample/sources/") and path.count("/") == 4]
+                if not name.startswith(folder + "sources/"):
+                    self.assertEqual(parser.feedlinks, [BASE + folder + "rss.xml", BASE + folder + "atom.xml"])
+                if name.startswith(folder + "articles/"):
+                    notes = [path for path in targets if path.startswith(folder + "sources/") and path.count("/") == 4 + en]
                     self.assertEqual(len(notes), 1)
-                    sources.add(notes[0])
-                    self.assertIn("回到报纸读推荐理由", pages[notes[0]].decode())
-        self.assertEqual(len(sources), 59)
+                    sources[folder].add(notes[0])
+                    self.assertIn("Back to the editor" if en else "回到报纸读推荐理由", pages[notes[0]].decode())
+        self.assertEqual([len(s) for s in sources.values()], [59, 59])
 
     def test_four_issues_and_public_feeds(self):
         pages = showcase.build(BASE)
@@ -122,9 +127,13 @@ class DemoTests(unittest.TestCase):
                         self.assertTrue(value.startswith("#"))
 
     def test_sample_editions_pass_editorial_checks_in_order(self):
-        paper = press.read(showcase.SAMPLE / "paper.json")
+        for folder in [showcase.SAMPLE, showcase.SAMPLE / "en"]:
+            self.check_editions(folder)
+
+    def check_editions(self, folder):
+        paper = press.read(folder / "paper.json")
         history = []
-        for issue in press.archive(showcase.SAMPLE):
+        for issue in press.archive(folder):
             report = quality.audit(dict(paper=paper, issue=issue), history)
             self.assertEqual(report["errors"], 0)
             self.assertTrue(all(f["code"] in {"example_url", "claim_scope"} for f in report["findings"]))

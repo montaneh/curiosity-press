@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="238" viewBox="0 0 920 238" role="img" aria-labelledby="title desc">
+  <title id="title">How your private newsroom publishes an issue</title>
+  <desc id="desc">Describe your paper, connect your site and authorize a schedule once. Your AI prepares each draft. After you approve, readers get a new issue at the same URL and can still read older ones.</desc>
+  <style>
+    text { text-anchor:middle; font-family:"Helvetica Neue",Arial,sans-serif; font-size:19px; font-weight:600; fill:#202c28 }
+    .label { fill:#fffefa; font-size:20px }
+    .note { font-size:15px; font-weight:400; fill:#485a52 }
+    .action { fill:#fffefa }
+    .arrow { fill:none; stroke:#056151; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <rect width="920" height="238" rx="8" fill="#f8f6ee"/>
+  <path d="M0 119H920V230Q920 238 912 238H0Z" fill="#e9f2ea"/>
+  <path d="M8 0H150V238H8Q0 238 0 230V8Q0 0 8 0" fill="#21332b"/>
+  <path d="M0 119H150V238H8Q0 238 0 230Z" fill="#075e4d"/>
+  <path d="M150 119H920" stroke="#b8c6bc"/>
+  <text class="label" x="75" y="68">Set up once</text>
+  <text x="274" y="51">Describe your paper</text>
+  <text class="note" x="274" y="82">Interests, sources and rules</text>
+  <text x="530" y="51">Connect your site</text>
+  <text class="note" x="530" y="82">Your own GitHub fork</text>
+  <text x="786" y="51">Set a schedule</text>
+  <text class="note" x="786" y="82">Authorize your AI agent</text>
+  <text class="label" x="75" y="187">Each day</text>
+  <text x="274" y="170">AI drafts the issue</text>
+  <text class="note" x="274" y="201">Check sources and duplicates</text>
+  <rect x="432" y="137" width="196" height="84" rx="5" fill="#075e4d"/>
+  <text class="action" x="530" y="170">Review and approve</text>
+  <text class="note action" x="530" y="201">You make the final call</text>
+  <text x="786" y="170">Same URL</text>
+  <text class="note" x="786" y="201">New issue and past editions</text>
+  <path class="arrow" d="M389 60h26m-8-8 8 8-8 8 M645 60h26m-8-8 8 8-8 8 M389 179h26m-8-8 8 8-8 8 M645 179h26m-8-8 8 8-8 8"/>
+</svg>

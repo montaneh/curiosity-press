@@ -1,0 +1,32 @@
+[
+  {
+    "title": "A bench turns on the pier",
+    "url": "https://studio.example.org/bench",
+    "date": "2026-12-16",
+    "summary": "The seat now faces the queue. The observer saw conversations begin across the bench.",
+    "whyRead": "A headcount misses the people who stay standing to chat.",
+    "score": 93,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "A street drawn by footsteps",
+    "url": "https://studio.example.org/path",
+    "date": "2026-12-16",
+    "summary": "An arc crosses the lawn to the side door of the market.",
+    "whyRead": "Check the path again after the side door closes.",
+    "score": 78,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "The shaded walk home",
+    "url": "https://studio.example.org/shade",
+    "date": "2026-12-15",
+    "summary": "Warehouse walls shaded half the afternoon route.",
+    "whyRead": "A map of trees alone would miss the cool stretch beside the wall.",
+    "score": 91,
+    "approved": true,
+    "tags": []
+  }
+]

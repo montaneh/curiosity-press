@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "The Tidal Observer",
+    "byline": "Island Desk",
+    "description": "Field notes from a city by the sea."
+  },
+  "publish": {
+    "baseUrl": "https://press.example.org/coast/"
+  },
+  "theme": {
+    "style": "paper",
+    "accent": "#006b60"
+  },
+  "issues": [
+    "2026-12-15",
+    "2026-12-16"
+  ],
+  "interests": [
+    {
+      "id": "shore",
+      "name": "Coastal life",
+      "keywords": [
+        "pool",
+        "coast",
+        "seagrass"
+      ],
+      "limit": 2
+    },
+    {
+      "id": "city",
+      "name": "Urban design",
+      "keywords": [
+        "walk",
+        "street",
+        "pier"
+      ],
+      "limit": 2
+    }
+  ],
+  "sources": [
+    {
+      "id": "station",
+      "name": "Intertidal Notes",
+      "url": "https://station.example.org/",
+      "format": "json",
+      "file": "station-en.json",
+      "enabled": true
+    },
+    {
+      "id": "studio",
+      "name": "Corner Cartography",
+      "url": "https://studio.example.org/",
+      "format": "json",
+      "file": "studio-en.json",
+      "enabled": true
+    }
+  ],
+  "curation": {
+    "minScore": 60,
+    "lookbackDays": 3,
+    "maxItems": 4,
+    "perSource": 2,
+    "requireApproval": true,
+    "requireWhyRead": true,
+    "exclude": [
+      "sponsored"
+    ],
+    "order": "score"
+  },
+  "language": "en"
+}

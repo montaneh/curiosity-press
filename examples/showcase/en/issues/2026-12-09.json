@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-09",
+  "articles": [
+    {
+      "title": "One lighthouse, two shorelines",
+      "date": "2026-12-09",
+      "section": "Coastal Life",
+      "source": "Intertidal Notes",
+      "sourceUrl": "https://station.example.org/",
+      "url": "https://station.example.org/lighthouse",
+      "summary": "Six hours apart, an observer traced the shoreline on clear sheets fixed to a lighthouse window. A rock out at sea in both drawings turns out to be within walking distance of shore at low tide.",
+      "whyRead": "Use the railings as a fixed point and watch the tide redraw a footpath."
+    },
+    {
+      "title": "Who put the bend in the path?",
+      "date": "2026-12-08",
+      "section": "Urban Design",
+      "source": "Street Corner Atlas",
+      "sourceUrl": "https://studio.example.org/",
+      "url": "https://studio.example.org/shortcut",
+      "summary": "An arc cuts across the lawn outside the market. At dawn a stallholder opens a side gate and delivery carts follow the curve from the station. When the gate shuts at nine, the next arrivals take the long way around on the paved path.",
+      "whyRead": "Put opening hours on a map and you can account for a road that exists for just three hours a day."
+    },
+    {
+      "title": "A second footstep under the pier",
+      "date": "2026-12-09",
+      "section": "Sound Archive",
+      "source": "The Sound Map",
+      "sourceUrl": "https://sound.example.net/",
+      "url": "https://sound.example.net/echo",
+      "summary": "A walker paused on the fifth plank of the old pier. The recorder at the entrance picked up one footfall. The one underneath caught two. On another pass in softer shoes, the second sound was much quieter.",
+      "whyRead": "That second sound comes a fraction late. How would you tell a loose board from an echo off the water?"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ from .config import _text, _array, _shape, _unique, public_url
 from .curate import text_key, url_key
 from .extensions import validate_press
 from .features import validate_features
+from .i18n import language
 from .render import render
 from .site import fingerprint, validate_files, write_site
 from .sources import _day
@@ -34,7 +35,8 @@ def read(path):
 
 
 def profile(paper, base=None):
-    _shape(paper, "name byline description baseUrl style accent theme modules support", "paper")
+    fields = "name byline description baseUrl style accent theme modules support"
+    _shape(paper, fields + (" language" if isinstance(paper, dict) and "language" in paper else ""), "paper")
     brand = {k: _text(paper[k], k, 512 if k == "description" else 120)
              for k in ("name", "byline", "description")}
     for url in [paper["baseUrl"]] + ([base] if base is not None else []):
@@ -47,10 +49,14 @@ def profile(paper, base=None):
         raise ValueError("choose paper, mint or night")
     if not re.fullmatch("#[0-9a-fA-F]{6}", _text(paper["accent"], "accent")):
         raise ValueError("accent must be #rrggbb")
-    return dict(brand=brand, publish=dict(baseUrl=url.rstrip("/") + "/"),
+    return dict(brand=brand, language=language(paper), publish=dict(baseUrl=url.rstrip("/") + "/"),
                 theme=dict(style=paper["style"], accent=paper["accent"]),
                 press=validate_press({k: paper[k] for k in ("theme", "modules", "support")}),
                 reader=True)
+
+
+def section_id(name):
+    return "s-" + hashlib.sha256(name.encode()).hexdigest()[:16]
 
 
 def compile_site(paper, editions, base=None):
@@ -82,7 +88,7 @@ def compile_site(paper, editions, base=None):
                 raise ValueError(f"{day} #{index}: duplicate original, first used {seen[key]}")
             seen[key] = day
             section = item["section"].strip()
-            slug = "s-" + hashlib.sha256(section.encode()).hexdigest()[:16]
+            slug = section_id(section)
             sections[slug] = section
             group.append(dict(item, reader=True, section=section, sourceName=item["source"], issue=day, interest=slug))
     cfg["interests"] = [dict(id=k, name=v) for k, v in sections.items()]

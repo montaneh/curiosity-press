@@ -2,10 +2,11 @@
 
 ## 配置 v1
 
-完整字段见 `examples/coast.json`。配置是 UTF-8 JSON 对象，所有字段必填，拒绝未知字段和重复键。上限 256 KiB。
+完整字段见 `examples/coast.json`。配置是 UTF-8 JSON 对象，除顶层 `language` 外所有字段必填，拒绝未知字段和重复键。上限 256 KiB。
 
 | 设置 | 字段 | 作用 |
 |---|---|---|
+| 出版语言 | `language` | 选 `zh-CN`（默认）或 `en`，见[英文示例](../examples/coast-en.json)。仅控制生成网站的界面语言，保留输入内容 |
 | 品牌 | `brand.name / byline / description` | 刊名、编辑署名、简介分别用于报头、网页元数据与订阅 |
 | 兴趣 | `interests[].id / name / keywords / limit` | 用于栏目路径的短名、显示名称、任一命中的词、每期上限。数组顺序决定同时命中时归属哪一栏 |
 | 来源 | `sources[].id / name / url / format / file / enabled` | 稳定标识、名称、公开出处、json 或 rss 或 atom、相对文件名和开关。只读启用的文件，网址仅供署名与点击 |

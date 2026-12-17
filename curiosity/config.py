@@ -5,6 +5,8 @@ from datetime import date
 from pathlib import Path, PureWindowsPath
 from urllib.parse import parse_qsl, urlsplit
 
+from .i18n import language
+
 _SLUG = re.compile(r"[a-z][a-z0-9-]{0,39}")
 _BAD_TEXT = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff\ufffe\uffff]")
 
@@ -73,7 +75,9 @@ def _records(items, field, keys, maximum):
 
 
 def validate(c):
-    _shape(c, "version brand publish theme issues interests sources curation", "configuration")
+    fields = "version brand publish theme issues interests sources curation"
+    _shape(c, fields + (" language" if isinstance(c, dict) and "language" in c else ""), "configuration")
+    language(c)
     _integer(c["version"], "version", 1, 1)
     _shape(c["brand"], "name byline description", "brand")
     for k, v in c["brand"].items():

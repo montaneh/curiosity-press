@@ -1,51 +1,48 @@
-# Curiosity Press
+# Curiosity Press · Publishing in English
 
-**Bring your own AI. Create your own newspaper.**
+**Bring your own AI. Create your own curiosity daily.**
 
-[Read the fictional newspaper](https://montaneh.github.io/curiosity-press/sample/) · [Mobile view](phone.jpg) · [Browse past editions](https://montaneh.github.io/curiosity-press/sample/archive/)
+[English overview](../README.md#english) · [中文介绍](../README.md#简体中文) · [Read The Tidal Observer](https://montaneh.github.io/curiosity-press/sample/en/) · [Open the editor](https://montaneh.github.io/curiosity-press/?lang=en)
 
-Explore a day in the fictional port of Qīwān through **40 stories in 8 sections**, drawn from 19 invented sources. The lead story follows the sounds of a ferry arriving at dusk.
+Your paper can follow the questions and sources you care about, with a new issue daily or every Sunday. The [illustrated walkthrough](../README.md#private-newsroom) shows how to connect a website, review a draft and keep past issues at the same address.
 
-<a href="https://montaneh.github.io/curiosity-press/sample/">
-  <picture>
-    <source media="(max-width: 600px)" srcset="phone.jpg">
-    <img src="folio.jpg" alt="An illustrated ferry story and eight section previews covering sound, cognition, books and film, coastal life, urban design, music, tools and activities.">
-  </picture>
-</a>
+## Choose your publishing method
 
-Open a section heading below the lead to see all five headlines. Each story links to its fictional source and explains why it was selected. The issue includes 15 reading notes and 9 original illustrations. [Read a research note](https://montaneh.github.io/curiosity-press/sample/articles/503cf6da0f5a99fa3ce8/) or [search all 59 stories across four editions](https://montaneh.github.io/curiosity-press/sample/archive/).
+| Goal | Start here | What happens next |
+|---|---|---|
+| Approve each new issue from your computer | [Private newsroom](NEWSROOM.md) | Connect once. A scheduled agent or feed reader prepares drafts. Your approval updates your site and archives the issue. |
+| Try one edition with a chat assistant | [Web editor](https://montaneh.github.io/curiosity-press/?lang=en) | Review and download a website ZIP. Replacing it on your host replaces the previous issue. |
+| Publish manually with a searchable history | [GitHub Pages guide](https://montaneh.github.io/curiosity-press/?lang=en#github) | Upload each final `press.json` to an independent fork. Actions archives each date and rebuilds the site. |
 
-To reproduce the illustrated demo offline, run `python3 -B showcase.py --base-url https://press.example.org/ --output out-showcase` from the repository root. Open `out-showcase/sample/index.html`. The editor keeps a separate three-story packet for quick trials.
+### Approve and publish from the private newsroom
 
-For recurring editions use the [private newsroom](NEWSROOM.md). Start it with Python 3.10+ using `Start.command`, `Start.bat` or `python3 -B -m curiosity.newsroom --open`. Configure your interests, sources and editorial rules once. A scheduled local Agent or an approved feed reader can deliver drafts for review. Approve a specific issue to archive it locally or push to your configured personal Fork. Keep your backup and reading notes private.
+[Download and unzip the project](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip). Install Python 3.10 or later. Open `Start-English.command` on macOS or `Start-English.bat` on Windows. From a terminal, use `python3 -B -m curiosity.newsroom --lang en --open`. Select **Try the demo** for offline practice, then **Clear demo and exit → Clear demo** before creating your paper.
 
-## Publish daily at the same address
+![Set up once, have an agent draft each edition, approve the version you want and keep past issues at the same URL.](en-daily-workflow.svg)
 
-1. **Set up once.** Before saving for the first time, choose **发布到我的网站** and [connect your GitHub Pages site](DELIVERY.md). Enable Actions and Pages on your personal Fork and configure local Git access.
-2. **Schedule drafts.** Under **办报设置**, copy the scheduling instructions to a local AI agent that can run Python, access your approved sources and schedule work. Authorize the schedule and check the first delivery. Ordinary chat requires manual handoff. Alternatively, configure [feeds and your own model](NEWSROOM.md#get-a-draft) and keep the local service running.
-3. **Review each day.** In **今日审稿**, check sources, edit and save, then preview the whole site. Select **确认并公开发布** and confirm the version and destination. After verification, share the reader URL. New editions appear at that same URL with previous issues in the archive. No daily ZIP transfer is needed.
+1. Describe your interests, questions, sources and schedule. Use **Copy setup prompt**, send it to your AI, then **Import settings → Review settings**. Check your newspaper language and byline.
+2. Before the first save, choose **Publish to my website**. [Connect your personal GitHub fork](NEWSROOM.md#optional-github-pages-setup). You need Git and permission to push to that public repository.
+3. In **Settings**, use **Copy scheduling prompt** with an agent capable of local file access, Python and scheduling. Authorize one recurring task. Check that the first draft arrives. Ordinary chat needs manual delivery. [Compare drafting options](NEWSROOM.md#get-a-draft)
+4. In **Review**, verify dates, sources, claims and permissions. Save edits and preview the website. Check the exact version and destination before selecting **Approve and publish → Publish publicly**. Wait for **Verified** and share the **Reader URL**. [Browse an example archive](https://montaneh.github.io/curiosity-press/sample/en/archive/)
 
-[See the illustrated walkthrough](../README.md#私人编辑部) · [Browse the fictional archive](https://montaneh.github.io/curiosity-press/sample/archive/)
+Use only one delivery method per site. Keep `PRESS_AUTO` off and skip manual uploads for a connected newsroom. Keep local backups private.
 
-## Get a public URL for one issue
+### Publish a single website ZIP
 
-[Open the editor](https://montaneh.github.io/curiosity-press/). Describe your interests, trusted sources, sections and editorial rules in one paragraph. Pick a palette, copy the prompt into your usual AI chat and paste back the full response. Click **生成我的日报网站** to preview. Choose **审稿和修改** to edit. After review, click **获取网址 → 下载网站 ZIP**. Sign in to your own [Cloudflare Pages account](https://dash.cloudflare.com/?to=/:account/workers-and-pages), [upload that ZIP and confirm publication](https://developers.cloudflare.com/pages/get-started/direct-upload/#drag-and-drop). Share the resulting site URL. A new single issue at the same URL replaces the previous issue.
+Open the [editor](https://montaneh.github.io/curiosity-press/?lang=en) or open `desk.html` offline. Describe your paper, copy the prompt to your usual AI and paste back the full response. Choose **Build my newspaper**. Send the correction prompt back to the same conversation if needed. Use **Review and edit** to check each story, then **Save editable draft** for a local `press.json`.
 
-## Keep past issues on GitHub Pages
+Select **Publish → Download website ZIP**. [Upload the ZIP to your own Cloudflare Pages account](https://developers.cloudflare.com/pages/get-started/direct-upload/#drag-and-drop) and confirm deployment. Check the public URL before sharing it. For other static hosts, unzip the download and place `index.html` at the site root.
 
-[Open the publishing guide](https://montaneh.github.io/curiosity-press/#github) and enter your GitHub username to generate shortcuts to your Fork’s setup, upload and deployment status pages. For an unbound local paper, use **历史归档 → 下载最新一期 press.json**. This file contains only the last confirmed issue and its publication settings. Upload it following step 3 below. Once **deploy** succeeds, open **Settings → Pages → Visit site** and share that URL. For the next issue, upload the same filename with a new date. For a bound newsroom, approve directly in the local desk and skip manual uploads. Never upload the private backup.
+### Manually maintain an archive on GitHub Pages
 
-## Other ways to publish
+Use this route only for an independent publication with no connected newsroom. [Fork the project](https://github.com/montaneh/curiosity-press/fork), enable Actions and set **Settings → Pages → Source** to **GitHub Actions**. The workflow needs permission to write `paper.json` and `issues/YYYY-MM-DD.json` to `main`.
 
-[Open the editor](https://montaneh.github.io/curiosity-press/) · [Read a fictional multi-issue paper](https://montaneh.github.io/curiosity-press/sample/)
+Upload the reviewed public `press.json` to the root of `main`. **Committing that file triggers publication.** Wait for deployment, then choose **Settings → Pages → Visit site**. For each new issue, use the same filename with a new date and unique original URLs. Never upload your private backup.
 
-Tell a chat assistant what you follow and which sources you trust. Review a daily or weekly issue and publish an independent, portable static newspaper. Your archive survives switching assistants. The current editor and built-in navigation use Simplified Chinese. Articles can be in your own language.
+## Interface and newspaper language
 
-1. Open the editor above or [download the project](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip) and open desk.html offline. Describe your interests and sources in step 01 and copy the prompt to your AI. A file-capable agent can use [the Skill](../skills/curiosity-press/SKILL.md). No separate model key is needed for chat handoff.
-2. Paste the full answer. If parsing fails, send the repair prompt back to the same conversation. Verify original sources, publication dates, evidence limits and rights. Review every item. Click **预览网站** for a preview or **保存可编辑稿** to save press.json. For RSS and a sitemap, expand **已有网址，生成订阅和站点地图**, enter the actual site URL and use the export button in that section. Downloads stay local.
-3. [Fork](https://github.com/montaneh/curiosity-press/fork), enable GitHub Actions and set Settings → Pages → Source to GitHub Actions. Upload only the final public press.json at the root of main. This triggers publication. The workflow needs permission to write paper.json and issues/YYYY-MM-DD.json back to main. Use a different date for the next issue. Keep private notes and credentials out of all public commits.
-4. For daily or Sunday runs, configure approved RSS/Atom sources via [automation.json](../skills/curiosity-press/references/automation.md) and set the Actions variable PRESS_AUTO to true only when ready to publish automatically. AI mode requires a trusted compatible endpoint and separate repository secrets. A chat alone cannot schedule a publication.
+Use the language switch in the top bar, or open the [English](https://montaneh.github.io/curiosity-press/?lang=en) or [Chinese](https://montaneh.github.io/curiosity-press/?lang=zh-CN) editor directly. The interface can differ from the language of your newspaper. In a [public packet](../examples/press-en.json) or private profile, `paper.language` controls drafting instructions and the generated reader interface. It accepts `en` and `zh-CN`. Omit it to retain the original Chinese default. Supply your masthead, sections and stories in the intended language. Switching languages never translates existing articles.
 
-For independent hosting, unzip and upload the contents with index.html at the site root. Replacing a single issue ZIP at the same URL replaces the prior edition. For a multi-issue archive use the Pages workflow above or the Python builder. Optional local preview with Python 3.10+ runs via `python3 -B -m curiosity.press desk`.
+The separate feed publisher reads `language` at the top level of `automation.json`. Match it to your paper. Excerpts retain the source wording. [Automation settings and publishing risks](../skills/curiosity-press/references/automation.md)
 
-[MIT](../LICENSE) permits commercial use. Respect [hosting limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and the rights of content owners. Support links point to external services. No payment processing or access control is bundled. [Contribute a theme, module or idea](../CONTRIBUTING.md).
+[Write your first brief](../START-HERE.md#english) · [Contribute](../CONTRIBUTING.md#english) · [Software license](../LICENSE) · [Content rights](../NOTICE.md)

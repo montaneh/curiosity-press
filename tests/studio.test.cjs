@@ -73,10 +73,28 @@ async function exported() {
 async function run() {
   assert.deepEqual(state(), read('coast'));
   assert.deepEqual(await exported(), read('coast'));
+  nodes.language.click();
+  assert.deepEqual(await exported(), read('coast-en'));
+  nodes.language.click();
+  assert.deepEqual(await exported(), read('coast'));
+  // Even a file identical to the current example belongs to the user.
+  for (const name of ['coast', 'coast-en']) {
+    const imported = read(name);
+    await nodes.file.onchange({target: {files: [new Blob([JSON.stringify(imported)])]}});
+    nodes.language.click();
+    assert.deepEqual(await exported(), imported);
+    nodes.reset.click();
+    assert.deepEqual(state(), read(name === 'coast' ? 'coast-en' : 'coast'));
+  }
   const input = nodes.brand.items[0].items[0];
   input.value = '<b>样稿</b>';
   input.oninput();
   assert.equal(nodes.name.textContent, '<b>样稿</b>');
+  const edited = state();
+  nodes.language.click();
+  assert.deepEqual(await exported(), edited);
+  nodes.language.click();
+  assert.deepEqual(await exported(), edited);
   themes[2].click();
   assert.equal(state().theme.style, 'night');
   nodes.narrow.click();
@@ -116,6 +134,7 @@ async function run() {
     c => c.publish.baseUrl = 'https://site.example/../',
     c => c.sources.forEach(s => s.enabled = false),
     c => c.theme.accent = '#000',
+    c => c.language = 'fr',
     c => c.extra = true
   ];
   for (const change of changes) {
@@ -123,6 +142,6 @@ async function run() {
     change(bad);
     assert.throws(() => env.validate(bad), String(change));
   }
-  console.log('PASS mock DOM: both config exports, import, reset, preview text, modes, themes, list edits, ' + changes.length + ' invalid profiles');
+  console.log('PASS mock DOM: language switches, config exports, import, reset, preview text, modes, themes, list edits, ' + changes.length + ' invalid profiles');
 }
 run().catch(err => { console.error(err); process.exitCode = 1; });

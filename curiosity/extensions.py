@@ -105,7 +105,7 @@ def folio_plate():
     )
 
 
-def _guide(groups, link, article_path, key, title):
+def _guide(groups, link, article_path, key, title, t):
     """Give long editions a compact, keyboard-accessible index in editorial order."""
     columns = []
     for (_, section), group in groups.items():
@@ -113,19 +113,22 @@ def _guide(groups, link, article_path, key, title):
         thumbnail = pick.get("image", {}).get("url")
         titles = "".join(f'<li>{link(article_path(item), item["title"])}</li>' for item in group)
         columns.append(
-            f'<div><details><summary>{escape(section)}<small>{len(group)} 篇</small></summary>'
+            f'<div><details><summary>{escape(section)}<small>{t.count(len(group))}</small></summary>'
             f'<ol>{titles}</ol></details>'
             f'{link(article_path(pick), pick["title"], thumbnail=thumbnail)}</div>'
         )
     return (f'<section class="issue-guide module-{key}"><div class="guide-heading"><h2>{title}</h2>'
-            f'<span>点栏目名展开本期篇目</span></div>{"".join(columns)}</section>')
+            f'<span>{t("点栏目名展开本期篇目", "Select a section to see all its stories")}</span></div>{"".join(columns)}</section>')
 
 
-def issue_modules(modules, rows, link, article_path):
+def issue_modules(modules, rows, link, article_path, t):
     """Return a section index and any supplemental blocks for just this issue."""
     cover, guide, blocks = "", "", []
     for key, module in modules.items():
         title = escape(module["title"])
+        if t.english:
+            title = {("spotlight", "本期焦点"): "Section guide",
+                     ("reading-list", "原文清单"): "Original sources"}.get((key, title), title)
         if module["kind"] == "cover":
             sections = {}
             for row in rows:
@@ -133,8 +136,10 @@ def issue_modules(modules, rows, link, article_path):
                 sections.setdefault(pair, []).append(row)
             if len(rows) >= 12 and len(sections) > 1 and rows[0].get("reader"):
                 sources = {row["sourceUrl"] for row in rows}
-                cover = f'<div class="cover issue-stats">{len(sections)} 个栏目　·　{len(sources)} 个来源</div>'
-                guide = _guide(sections, link, article_path, key, title)
+                stats = t(f"{len(sections)} 个栏目　·　{len(sources)} 个来源",
+                          f"{len(sections)} sections · {len(sources)} " + ("source" if len(sources) == 1 else "sources"))
+                cover = f'<div class="cover issue-stats">{stats}</div>'
+                guide = _guide(sections, link, article_path, key, title, t)
                 continue
             index = "".join(
                 f'<li>{link("topics/" + slug + "/", name)}<small>{len(group):02}</small></li>'

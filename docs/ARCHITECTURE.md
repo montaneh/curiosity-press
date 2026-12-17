@@ -1,5 +1,11 @@
 # 两条内容路径，共用一套出版引擎
 
+## 界面和出版语言 · Interface and publication language
+
+- `?lang=en`、`?lang=zh-CN` 或界面切换按钮控制编辑工具。私人编辑部可通过 `--lang en` 启动，回环 API 按界面请求的语言返回系统提示。切换不改动草稿、审批版本或历史。
+- [出版语言](../curiosity/i18n.py)取自 `paper.language`，旧稿默认 `zh-CN`。备稿委托、修订指令、读者导航、订阅和结构化元数据都跟随它。独立 `automation.json` 和 v1 快照在顶层使用 `language`。用户文章、署名和外文来源保留原文。
+- The [English publication example](../examples/press-en.json) uses `paper.language = "en"`. Editors can change the interface independently. The bilingual demo pairs separate [Chinese](../examples/showcase/) and [English](../examples/showcase/en/) archives by issue date and source record. Ordinary builds use one publication language and never auto-translate user copy.
+
 ## 本机私人编辑部
 
 [newsroom.html](../newsroom.html) 由 [newsroom.py](../curiosity/newsroom.py) 在回环地址提供。每次启动生成独立的访问路径。SQLite 默认位于用户的 `~/.curiosity-press/room`。数据库、私人备份、来源报告与个人笔记不得写入站点。备份含私人信息，未加密。

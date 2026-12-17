@@ -4,6 +4,8 @@
 
 普通离线构建不会联网。需要无人值守出刊时，可以让定时任务运行 `python3 -B -m curiosity.automation`。这个命令读取你指定的公开 RSS / Atom，生成一份期次 JSON。它自己不写 Git、不发布，也不会登录聊天产品。
 
+选择英文时，在 `automation.json` 和 `paper.json` 两个独立文件的顶层分别设置 `"language": "en"`。前者控制模型指令和摘录标签，后者控制读者网站，两者默认值均为 `zh-CN`。摘录不翻译来源正文。[English settings](../skills/curiosity-press/references/automation.md)
+
 ## 先试做一期
 
 把以下说明发给自己的 AI，附上公开来源和兴趣。逐个核对 AI 给出的订阅地址，尤其是网站首页和 XML 订阅链接的区别。

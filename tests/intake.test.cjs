@@ -13,6 +13,16 @@ sample.issue.articles[1].image={
 sample.issue.articles[2].note={title:'看见符号',text:'Nested { }, "quoted": "fields", ]\\[。🌱'};
 sample.paper.support={label:'赞助',url:'https://press.example.org/support'};
 const raw=json(sample);
+const english = require('../examples/press-en.json');
+assert.deepEqual(parse(json(english)), {value:english,warnings:[]});
+const explicitChinese = structuredClone(sample);
+explicitChinese.paper.language = 'zh-CN';
+assert.deepEqual(parse(json(explicitChinese)).value,explicitChinese);
+for(const language of ['fr','en-US','EN','',{},null,42]) {
+  const incorrect = structuredClone(english);
+  incorrect.paper.language = language;
+  assert.throws(()=>parse(json(incorrect)),/paper.language/);
+}
 for (const obj of [sample,sample.paper,sample.issue]) {
   assert.deepEqual(parse(json(obj)),{value:obj,warnings:[]});
 }

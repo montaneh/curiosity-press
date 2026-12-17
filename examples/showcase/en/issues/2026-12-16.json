@@ -1,0 +1,528 @@
+{
+  "date": "2026-12-16",
+  "articles": [
+    {
+      "title": "Forty seconds before the last ferry docks",
+      "date": "2026-12-16",
+      "section": "Sound Archive",
+      "source": "The Sound Map",
+      "sourceUrl": "https://sound.example.net/",
+      "url": "https://sound.example.net/ferry",
+      "summary": "At Qiwan’s West Pier, passengers are already on their feet when the announcement comes. Line up recordings from the waiting room and the floating dock and the first sound comes from the water. A rope rubs against an iron ring. A chair scrapes the floor. Only twelve seconds before the ramp lands do we hear the ferry’s name.",
+      "whyRead": "A floor plan tells us little about how the line forms. Add a timeline and a detail jumps out. The first chair moves a full twenty-four seconds before the announcement.",
+      "note": {
+        "title": "Listening notes · A timeline to read backward",
+        "text": "Take the landing of the ramp as zero.\n−40 s   A mooring rope rasps against an iron ring.\n−36 s   The first chair scrapes the waiting room floor.\n−12 s   The loudspeaker names the ferry.\n    0 s   Both microphones catch the ramp touching down.\n\nThe rope sounded 28 seconds before the announcement, the chair 24 seconds before it. People at the window may have seen the lights first. Regulars may know the timetable by heart. Next time, log when people stand up in two separate rows, one facing the windows and one facing away."
+      },
+      "image": {
+        "url": "https://art.example.org/ferry.svg",
+        "alt": "At sunset a ferry approaches Qiwan’s West Pier, with mooring posts and a lamp in the foreground.",
+        "credit": "Illustration by Island Desk",
+        "license": "MIT",
+        "page": "https://sound.example.net/ferry"
+      }
+    },
+    {
+      "title": "Do gaps help us remember a street?",
+      "date": "2026-12-16",
+      "section": "Cognition",
+      "source": "Qiwan Cognition Bulletin",
+      "sourceUrl": "https://cognition.example.org/",
+      "url": "https://cognition.example.org/gap-map",
+      "summary": "In a preprint awaiting peer review, 24 people viewed photos of two streets. After an uninterrupted sequence, 8 could put all six shops in order the next day. On the street where they paused at corners to guess the next shop, 15 got the order right. That round also took longer.",
+      "whyRead": "Imagine a guide map with flaps. Let the reader decide when to lift one, with time to sketch the street they expect to find around the corner.",
+      "note": {
+        "title": "Reading the numbers · Where does the gap of seven come from?",
+        "text": "Six people got both streets right. Set them aside and 9 got only the guessing round right, 2 got only the uninterrupted round right, and 7 got neither. Two bars of different heights can make us forget that each person tried both tasks.\n\nTo isolate the effect of guessing, add a third condition. Pause in the same places for the same time and simply ask people to look at the signs. Record how many shops each person misplaced, too. Swapping two neighbors is quite different from jumbling an entire street."
+      },
+      "image": {
+        "url": "https://art.example.org/gap-map.svg",
+        "alt": "A gap in a row of storefronts invites readers to guess which shop comes next.",
+        "credit": "Illustration by Island Desk",
+        "license": "MIT",
+        "page": "https://cognition.example.org/gap-map"
+      }
+    },
+    {
+      "title": "Who moved the sea in “A Window’s Voyage”?",
+      "date": "2026-12-16",
+      "section": "Books & Film",
+      "source": "Folded Boat Books",
+      "sourceUrl": "https://books.example.org/",
+      "url": "https://books.example.org/window-voyage",
+      "summary": "Open this accordion book and three windows appear. The sea fills the first. A gable blocks half the second. By the third there’s just a sliver of blue between two buildings. The moving lists on the back reveal that the chipped red enamel mug on the sill went with one family through three moves.",
+      "whyRead": "Hold a finger on the mug and fold the pages back and forth. The frames stay the same width, but suddenly you can measure how far a move takes you from the water.",
+      "note": {
+        "title": "Turning pages · Tell the story of a move in reverse",
+        "text": "Open the book from right to left and the sea grows wider. There’s nobody in any of the rooms. From that one change alone it’s easy to invent a happy story about a family finally moving to the coast.\n\nTurn the book over. The lists give us the order of the moves but leave out the reasons. Maybe the new place was closer to school. Maybe someone changed jobs. We can see the view that disappeared. There’s room in the gaps for a different family member to tell the story."
+      },
+      "image": {
+        "url": "https://art.example.org/window-voyage.svg",
+        "alt": "A red enamel mug sits by the window as buildings gradually block the sea.",
+        "credit": "Illustration by Island Desk",
+        "license": "MIT",
+        "page": "https://books.example.org/window-voyage"
+      }
+    },
+    {
+      "title": "Birds trace the rising tide in dots",
+      "date": "2026-12-16",
+      "section": "Coastal Life",
+      "source": "Qiwan Bird Window",
+      "sourceUrl": "https://birds.example.org/",
+      "url": "https://birds.example.org/sandbar-flock",
+      "summary": "From a high window on the north shore, an old post marks the left end of a crescent sandbar. Three sketches ten minutes apart show water creeping up the post. The densest cluster of white birds shifts from the post to the middle of the crescent, then to a tip still clear of the water on the right.",
+      "whyRead": "Line up the posts. Find the bird closest to the water in each sketch. As your eyes follow the flock to the right, it’s easy to miss a small group leaving the scene.",
+      "note": {
+        "title": "Field notes · Leave a mark for the birds that flew away",
+        "text": "Overlay the sketches and the outline of the sandbar contracts as the flock shifts right. Join the three densest points and the result looks very much like a walking route.\n\nNo individual bird has a number here. If birds on the left fly off while those on the right stand still, the densest point moves all the same. Next time, leave a finger’s width in the margin and mark every arrival and departure with an arrow. Count those before asking how far the birds walked."
+      },
+      "image": {
+        "url": "https://art.example.org/sandbar-flock.svg",
+        "alt": "The tide covers more of the sandbar as the largest group of white birds shifts from left to right.",
+        "credit": "Illustration by Island Desk",
+        "license": "MIT",
+        "page": "https://birds.example.org/sandbar-flock"
+      }
+    },
+    {
+      "title": "Why is it always two at the clock tower?",
+      "date": "2026-12-16",
+      "section": "Urban Design",
+      "source": "Street Corner Atlas",
+      "sourceUrl": "https://studio.example.org/",
+      "url": "https://studio.example.org/two-clocks",
+      "summary": "Seven of ten visitor photos sent to Qiwan’s old post office show the clock tower at two o’clock. Up close, the face toward the pier is still keeping time. The one toward the station stopped at two. The posts of the station sign frame it perfectly.",
+      "whyRead": "Go by the postcards and you might say two in the afternoon is rush hour at the station. Plot the direction of each shot and another explanation comes into focus.",
+      "note": {
+        "title": "Map notes · Draw the line of sight",
+        "text": "Before sorting the ten photographs by time, look for the arched window below the clock, the spire and the chimney behind it. Separate the station side from the pier side. Draw a line of sight for each picture. Where do the lines meet?\n\nThese pictures came from visitors willing to write back and cover only two common angles. To find the busiest time, we’d need a spot overlooking the station entrance and separate counts at different hours."
+      },
+      "image": {
+        "url": "https://art.example.org/two-clocks.svg",
+        "alt": "Seen through the station sign, the clock beside the old post office reads two o’clock.",
+        "credit": "Illustration by Island Desk",
+        "license": "MIT",
+        "page": "https://studio.example.org/two-clocks"
+      }
+    },
+    {
+      "title": "How do three balconies play a piece together?",
+      "date": "2026-12-16",
+      "section": "Live Music",
+      "source": "Inner Bay Rehearsal Letters",
+      "sourceUrl": "https://music.example.org/",
+      "url": "https://music.example.org/balcony-score",
+      "summary": "Three sides of a courtyard in Qiwan, three balconies. A clarinet to the left, a cello straight ahead and a snare drum to the right. At the end of each phrase a player raises a white cloth. The next picks up the last note or its tremor. Stand in the middle and the tune circles from one shoulder to the other.",
+      "whyRead": "Listen to the gaps. It takes time to raise a hand, spot the signal and begin. Each pause writes a slightly different measure of the distance between buildings into the score.",
+      "note": {
+        "title": "Listening to the score · Handing a note to a drum",
+        "text": "The clarinet and cello can agree on a pitch. A drum needs a different handoff. Listen to the speed and force of the tremor at the cello’s bow tip, then to the spacing of the drum strokes.\n\nDraw three lines on paper, one per player, marking just the start, the finish and the lift of the cloth. Chart two runs of the same music. The widest gap may turn up in a different place. Next time, listen from upstairs. Which phrase comes closest to your ear?"
+      },
+      "image": {
+        "url": "https://art.example.org/balcony-score.svg",
+        "alt": "A clarinet, cello and snare drum trade phrases across a courtyard from three balconies.",
+        "credit": "Illustration by Island Desk",
+        "license": "MIT",
+        "page": "https://music.example.org/balcony-score"
+      }
+    },
+    {
+      "title": "Fold a day’s shade into a paper fan",
+      "date": "2026-12-16",
+      "section": "Workshop",
+      "source": "Shoreline Paperworks",
+      "sourceUrl": "https://paper.example.org/",
+      "url": "https://paper.example.org/shade-fan",
+      "summary": "Five rows of benches outside the old warehouse run east to west, A through E. A paper workshop punched the shade at three hours into three leaves of a fan. At ten in the morning A and B were entirely shaded. At noon it was B and C. At two it was C, D and E.",
+      "whyRead": "Want to keep talking for two hours after lunch? Overlap the noon and two o’clock leaves. Only C lets light through. Take the fan and sit a while to find out what happens in between.",
+      "note": {
+        "title": "Try it · How to read the fan",
+        "text": "Lay the fan on white paper and turn out a single leaf for the hour you want. The letters where white shows through mark benches in full shade. To compare two hours, line up the fine marks on the ribs. White paper shows only where the holes coincide.\n\nStack all three and the white disappears. On that day no row was completely shaded at all three checks. Leaves fall and the sun changes position. Write the date on the back before you give the fan away."
+      },
+      "image": {
+        "url": "https://art.example.org/shade-fan.svg",
+        "alt": "Three leaves of a paper fan map shade at different hours of the day.",
+        "credit": "Illustration by Island Desk",
+        "license": "MIT",
+        "page": "https://paper.example.org/shade-fan"
+      }
+    },
+    {
+      "title": "Take a blank postcard on a Saturday shadow walk",
+      "date": "2026-12-16",
+      "section": "Things to Try",
+      "source": "Qiwan Corner Post",
+      "sourceUrl": "https://post.example.org/",
+      "url": "https://post.example.org/shadow-post",
+      "summary": "Set out from the old post office at two on Saturday, walk past the clock tower to the flower garden and mail a Qiwan street scene in forty minutes. Draw only shadows. A blue triangle of roof, an orange clock and dark green iron scrollwork will share a single card.",
+      "whyRead": "To fit three streets on a card, carry some blank space with you. Fill too much on the first stroke and the railing at the last stop will barely have room for one curl.",
+      "note": {
+        "title": "A game to take home · Leave one line for a friend",
+        "text": "At the post office, turn the card sideways and cover the right third with your fingers. Save that space for the last stop. Try making the orange circle small enough to hang just under the triangular eaves.\n\nIf your friend lives in another city, draw only the first two stops. Mail the blank space, too. Ask them to add a shadow from their doorstep on a sunny afternoon and send a photo back. Two people take separate walks and make a street scene only they recognize."
+      },
+      "image": {
+        "url": "https://art.example.org/shadow-post.svg",
+        "alt": "Three colors catch the shadows of a roof, a clock and a curled iron railing on one postcard.",
+        "credit": "Illustration by Island Desk",
+        "license": "MIT",
+        "page": "https://post.example.org/shadow-post"
+      }
+    },
+    {
+      "title": "The last sound at the fish market is ice",
+      "date": "2026-12-16",
+      "section": "Sound Archive",
+      "source": "Qiwan Market Journal",
+      "sourceUrl": "https://market.example.org/",
+      "url": "https://market.example.org/ice-bell",
+      "summary": "Long after the shutter comes down, the recording picks up a bright, irregular clink. A photographer points the camera at empty fish crates under the eaves. As meltwater drains away, chips of ice slide down the inside wall and strike an enamel basin one at a time.",
+      "whyRead": "Cut at the sound of the shutter and you lose the coda. Let the camera wait a little longer and the last chip of ice can close a day’s work.",
+      "image": {
+        "url": "https://art.example.org/ice-bell.svg",
+        "alt": "Chips of ice slide from a fish crate against the wall into a white enamel basin.",
+        "credit": "Illustration by Island Desk",
+        "license": "MIT",
+        "page": "https://market.example.org/ice-bell"
+      }
+    },
+    {
+      "title": "An orange peel brings a pair of hands to mind",
+      "date": "2026-12-16",
+      "section": "Cognition",
+      "source": "Hillside Oral History Room",
+      "sourceUrl": "https://oral.example.org/",
+      "url": "https://oral.example.org/rind-memory",
+      "summary": "Qiwan’s old market oral history team laid two interviews side by side. Looking at a photograph, former vendors described where the stalls stood. Smelling a saucer of orange peel, one mimed wrapping fruit. Another remembered a father weighing it in his left hand. The researchers included their questions.",
+      "whyRead": "Watch where the interviewer cuts in. A question about hands can steer memory toward gestures. Saving the questions with the answers lets a future listener see how the story came about."
+    },
+    {
+      "title": "“After Closing” gives ten minutes to the departing crowd",
+      "date": "2026-12-16",
+      "section": "Books & Film",
+      "source": "Silver Fleck Cinema Club",
+      "sourceUrl": "https://film.example.org/",
+      "url": "https://film.example.org/closing-reel",
+      "summary": "On the last night at Qiwan’s last outdoor cinema, the camera faced the alley behind the screen. After the show came a cyclist, an ice seller and a moviegoer searching for an earring. The last person on screen was a cleaner carrying a string of folding stools.",
+      "whyRead": "Watch the bicycle on its second pass. The first time, its headlight picks out a crack in a paving stone. The next time, the crack is a clue to a lost earring."
+    },
+    {
+      "title": "A yellow leaf turns upstream under the footbridge",
+      "date": "2026-12-16",
+      "section": "Coastal Life",
+      "source": "Shallow Bay Field Notes",
+      "sourceUrl": "https://shore.example.org/",
+      "url": "https://shore.example.org/leaf-ferry",
+      "summary": "A yellow leaf with a round hole drifted half a span toward the sea before doubling back upstream. Following it from the footbridge at the river mouth, an observer spotted a small eddy. Just a few paving stones away, a second leaf floated straight through.",
+      "whyRead": "Pick a leaf you can recognize, then look just beyond it. With two routes side by side, which one would you draw as the current on a map?"
+    },
+    {
+      "title": "The book market leaves an aisle for rain",
+      "date": "2026-12-16",
+      "section": "Urban Design",
+      "source": "Qiwan Market Journal",
+      "sourceUrl": "https://market.example.org/",
+      "url": "https://market.example.org/rain-library",
+      "summary": "Every Wednesday the old shipyard hosts secondhand book stalls. Water used to drip between two close rows of awnings onto the book spines. This month the vendors turned the tables ninety degrees and lined the drip line with empty crates. After the rain, the crates turn over to make a bench.",
+      "whyRead": "The most useful mark on the stall plan may be the blank strip. Give the rain somewhere to fall and readers gain a place to sit in the sun."
+    },
+    {
+      "title": "A heel clicks in the rain on every turn of the tape",
+      "date": "2026-12-16",
+      "section": "Live Music",
+      "source": "Half Reel Studio",
+      "sourceUrl": "https://tape.example.org/",
+      "url": "https://tape.example.org/loop-seam",
+      "summary": "The studio made a loop of rain falling from the eaves. The splice clicked every four seconds or so. A dancer who’d wanted the sound removed decided to land a step on it instead. The second time the rain came around she stood still and let the machine take a step for her.",
+      "whyRead": "The first click sounds like a mistake. By the second you’re waiting for it. Listen for the first detail that tells you a loop is about to begin again."
+    },
+    {
+      "title": "A missing corner sets the menu right side up",
+      "date": "2026-12-16",
+      "section": "Workshop",
+      "source": "Old Gate Workshop Log",
+      "sourceUrl": "https://tools.example.org/",
+      "url": "https://tools.example.org/stamp-corner",
+      "summary": "While photographing handwritten menus at Qiwan’s night market, an archivist let vendors turn the pages every which way. Several came home upside down. The next night a square stamp with one corner missing went on the backing board. Now thumbnails could be sorted into four orientations, except when glossy covers caught the light.",
+      "whyRead": "A glance at a shape replaces zooming in to read tiny letters. The clever choice is where the mark goes. Stamping the board keeps every borrowed menu clean."
+    },
+    {
+      "title": "A card catalog for single buttons",
+      "date": "2026-12-16",
+      "section": "Things to Try",
+      "source": "Little Bay Neighbors’ Co-op",
+      "sourceUrl": "https://club.example.org/",
+      "url": "https://club.example.org/spare-button",
+      "summary": "A coat button lost in a move and little shell buttons cut from worn shirts have found a home in the library’s old card catalog. Neighbors can bring clothes to test a match at the drawer. A swatch nearby shows what changing the thread does to the same button.",
+      "whyRead": "Look first at the card on the drawer pull. A round hole screens for diameter. Only the slit beside it can tell you if a thick button will go through."
+    },
+    {
+      "title": "The tune changes on the fourth floor",
+      "date": "2026-12-16",
+      "section": "Sound Archive",
+      "source": "The Sound Map",
+      "sourceUrl": "https://sound.example.net/",
+      "url": "https://sound.example.net/stairs-tune",
+      "summary": "Play six stairwell recordings from street level to the top of an old apartment house. The accordion on the second floor fades on the third. On the fourth a tango breaks in. A sound mapper knocked on two doors and found radios pointing toward opposite ends of the stairwell.",
+      "whyRead": "Add a cross section to the street plan when you map a neighborhood by ear. A single address at a single pair of coordinates can sound quite different from one floor to the next."
+    },
+    {
+      "title": "How long before you tap that stalled progress bar again?",
+      "date": "2026-12-16",
+      "section": "Cognition",
+      "source": "Qiwan Cognition Bulletin",
+      "sourceUrl": "https://cognition.example.org/",
+      "url": "https://cognition.example.org/frozen-clock",
+      "summary": "In a ticket kiosk pilot, two animations paused for 6 seconds at the end. With only a full progress bar, 7 of 12 people tapped the ticket button again. Among 12 others who also saw “Printing” and the edge of a moving ticket, 2 tapped again.",
+      "whyRead": "A second tap might be a way to check whether the machine is still alive. Save the last frame before the tap. It may tell you more about the wait than a count of button presses alone.",
+      "note": {
+        "title": "Methods · From extra taps to duplicate tickets",
+        "text": "The pilot counted fingers touching the screen again. The tablet could only display a sample ticket. We have no count of extra tickets a real machine would print, and nobody asked the visitors if they were impatient.\n\nNext time, try “Printing” and the moving ticket edge separately. Keep versions with just the bar and with both cues, giving all four the same wait. Ask one last question. What did you think the machine was doing when you tapped again? File those answers with the log."
+      }
+    },
+    {
+      "title": "Twelve unwashed printing plates in “Fading Chart”",
+      "date": "2026-12-16",
+      "section": "Books & Film",
+      "source": "Salt White Gallery",
+      "sourceUrl": "https://prints.example.org/",
+      "url": "https://prints.example.org/inked-tides",
+      "summary": "Printmaker Chi Hui turned twelve old fish market price boards into printing plates, pulling three prints from each without adding ink. By the third impression fish names and prices have almost gone. The zeros a vendor circled hard with a ballpoint still have dark rims.",
+      "whyRead": "One circle in a row of zeros leans far to the left. Find it on the board in the gallery and look for the groove the pen dug as it rounded the bend."
+    },
+    {
+      "title": "Did more birds arrive when the reeds fell?",
+      "date": "2026-12-16",
+      "section": "Coastal Life",
+      "source": "Qiwan Bird Window",
+      "sourceUrl": "https://birds.example.org/",
+      "url": "https://birds.example.org/reed-window",
+      "summary": "Observers at the same window on the inner bay counted four waterbirds on Monday and eleven on Wednesday. The photographs show that reeds blocking the channel had fallen. Mask the newly visible water in Wednesday’s picture and only three birds remain.",
+      "whyRead": "A tracing of the old outline offers a second reading of a seven-bird difference. Next time you count what you can see, sketch what you can’t.",
+      "note": {
+        "title": "Reading the numbers · Give both windows the same view",
+        "text": "Eight of the eleven birds in Wednesday’s photograph were in the area hidden by reeds on Monday. Count only the water visible on both days and the numbers are four on Monday and three on Wednesday. Change a boundary and the direction of the difference reverses.\n\nWe still don’t know whether bird numbers rose or fell across the bay. Birds swim, there are other channels outside the window and the photograph can’t tell us what was behind Monday’s reeds. The best use of the two pictures may be to choose a second lookout for the next shift."
+      }
+    },
+    {
+      "title": "The way home on the back of a cinema ticket",
+      "date": "2026-12-16",
+      "section": "Urban Design",
+      "source": "Street Corner Atlas",
+      "sourceUrl": "https://studio.example.org/",
+      "url": "https://studio.example.org/waiting-turn",
+      "summary": "Harbor Cinema now prints two tiny maps on each ticket stub. Matinee audiences can cut through the fish market. Evening crowds take the arcade by the umbrella repair shop. The difference comes down to a market gate that locks at nine.",
+      "whyRead": "An usher shows you in. After the film you’re often on your own. The back of a ticket can answer a question that comes up only at the end of the trip."
+    },
+    {
+      "title": "The choir saves the familiar line for the audience",
+      "date": "2026-12-16",
+      "section": "Live Music",
+      "source": "Inner Bay Rehearsal Letters",
+      "sourceUrl": "https://music.example.org/",
+      "url": "https://music.example.org/empty-choir",
+      "summary": "At the old auditorium the choir reached the last line of a lullaby and snapped its folders shut. A soft hum rose from the stalls. A different ending came from the balcony. For the encore the conductor asked to hear each version in turn.",
+      "whyRead": "How does a song travel from one family’s bedside to the next? Just a few notes separate the two endings. Ask about those notes and you might trace two routes that have never appeared in a score."
+    },
+    {
+      "title": "A metronome that waits to tell you how fast you went",
+      "date": "2026-12-16",
+      "section": "Workshop",
+      "source": "Pocket Beat Maker Journal",
+      "sourceUrl": "https://tempo.example.org/",
+      "url": "https://tempo.example.org/last-tap",
+      "summary": "A palm-sized wooden box sounds four beats and goes quiet. Tap eight beats on the lid. Only after the last one does a light come on in each of eight columns, its height showing whether you were early or late. The first version counted a glass on the table, too.",
+      "whyRead": "Watch lights throughout a practice run and you can end up chasing the previous beat’s error. Wait until the phrase ends and see if you can hear where you started rushing."
+    },
+    {
+      "title": "How far is a walk if you count the seats?",
+      "date": "2026-12-16",
+      "section": "Things to Try",
+      "source": "Little Bay Neighbors’ Co-op",
+      "sourceUrl": "https://club.example.org/",
+      "url": "https://club.example.org/bench-minute",
+      "summary": "The shortcut from the market to Shallow Bay Books takes twelve minutes. Its only bench is broken. Banyan Lane adds six minutes but offers three places to rest. Neighbors stitched both routes onto canvas the size of a shopping bag, with a short line for a seat with a back.",
+      "whyRead": "When you map a way home for someone in your family, start with the longest stretch between rests. It may be easier to find company for the longer walk.",
+      "note": {
+        "title": "Map margin · One route, several versions",
+        "text": "Add a flap of thin paper showing only the seats still there in the evening. The tea shop stools vanish at closing time. Check the map once when you head out in the afternoon and again when you return after dark.\n\nThe walkers carried empty baskets. Try it again with a few pounds of vegetables. Where do you switch hands? Can you set the bag down first? The next walker may get more out of knowing what you carried than how many minutes it took."
+      }
+    },
+    {
+      "title": "A radio station gives a minute back to the street",
+      "date": "2026-12-16",
+      "section": "Sound Archive",
+      "source": "Noon Tide Radio",
+      "sourceUrl": "https://radio.example.org/",
+      "url": "https://radio.example.org/quiet-minute",
+      "summary": "This week the noon show dropped a stretch of its theme tune. Each day the host airs one unedited minute at noon from a different corner. First up, a tailor’s shop. Scissors snip to the edge of the cloth. For the second half all you hear is a customer gently shaking out the fabric.",
+      "whyRead": "Listen twice. Guess the location the first time, then divide the sounds into actions. You may find your ears have already cut the scene into shots."
+    },
+    {
+      "title": "Put uphill at the top and the map faces west",
+      "date": "2026-12-16",
+      "section": "Cognition",
+      "source": "Hillside Oral History Room",
+      "sourceUrl": "https://oral.example.org/",
+      "url": "https://oral.example.org/uphill-north",
+      "summary": "Asked to draw the route from home to the post office, 8 of 11 Salt Hill Lane residents put the high end of the street at the top of the page. That end faces west. The field notes record where the first marks fell and which way the interviewer handed over the paper.",
+      "whyRead": "Put the compass away and think how you’d give a friend directions home. Is “that shop up there” near the top of your map, too?"
+    },
+    {
+      "title": "Why does one bowl of soup take three pages in “The Salt Jar Index”?",
+      "date": "2026-12-16",
+      "section": "Books & Film",
+      "source": "Folded Boat Books",
+      "sourceUrl": "https://books.example.org/",
+      "url": "https://books.example.org/salt-index",
+      "summary": "Three households on one street tell the story of a soup delivery. One remembers a borrowed pot, another the missing ginger, a third the child who ran into the wrong building. The little book files their accounts under Pot, Ginger and House Number, with directions to the other pages in each footer.",
+      "whyRead": "Start anywhere and guess what the next person remembers. By the time you come full circle, the easiest thing to get wrong may be the order in which you yourself showed up.",
+      "note": {
+        "title": "A reading game · Three ways into one event",
+        "text": "Ask two friends to join you in writing a memory of your last meal together. Write separately before you compare. Each person circles something small enough to hold and makes that object the title of the page.\n\nLay out all three pages. Find a detail connecting two memories. One person remembers flowers on arrival, another the vase left behind. Draw the links first, then read the sentences that stand alone. Just one of you may have witnessed those details."
+      }
+    },
+    {
+      "title": "Which side of the driftwood has more shells facing up?",
+      "date": "2026-12-16",
+      "section": "Coastal Life",
+      "source": "Shallow Bay Field Notes",
+      "sourceUrl": "https://shore.example.org/",
+      "url": "https://shore.example.org/shell-pocket",
+      "summary": "On the seaward side of a log at Crescent Beach, nine of twelve intact empty shells lay with the white interior exposed. On the other side just two of five did. The observer drew each shell in place and saved a separate line for fragments.",
+      "whyRead": "Does a shell broken in half count as one or two? Start at the foot of the page, with the pieces set aside, to make sense of that neat tally."
+    },
+    {
+      "title": "One flight of steps, three ways to sit",
+      "date": "2026-12-16",
+      "section": "Urban Design",
+      "source": "Qiwan Market Journal",
+      "sourceUrl": "https://market.example.org/",
+      "url": "https://market.example.org/seat-marks",
+      "summary": "A model for the redesign of Qiwan Square shows a row of identical benches. A shopkeeper brought three photographs of the old steps. In the morning they hold deliveries. In the afternoon a chessboard opens out. By evening students sit at different heights and take turns sketching each other.",
+      "whyRead": "Before placing figures in the model, try an open sketchbook, a produce basket and a chessboard at the same scale. How long does a seat need to be now?"
+    },
+    {
+      "title": "Writing for an organ with a missing note",
+      "date": "2026-12-16",
+      "section": "Live Music",
+      "source": "Half Reel Studio",
+      "sourceUrl": "https://tape.example.org/",
+      "url": "https://tape.example.org/missing-key",
+      "summary": "One key on the reed organ above a fishing tackle shop plays only air. A composer wrote the same phrase in two registers. On the first pass the faulty key lets out a small breath. An octave higher, the audience finally hears the missing note.",
+      "whyRead": "Fill the gap in your head before the answer comes. That tiny circle in the score asks us to listen for something a recording engineer might ordinarily cut."
+    },
+    {
+      "title": "A sliding window for an old photograph",
+      "date": "2026-12-16",
+      "section": "Workshop",
+      "source": "Shoreline Paperworks",
+      "sourceUrl": "https://paper.example.org/",
+      "url": "https://paper.example.org/darkroom-notch",
+      "summary": "At a Qiwan street photography show, visitors kept hunting for the same window in two pictures of the pier taken years apart. A paper workshop matched the scale of the clock tower and put both prints on a paper track. Pull a tab and the old window gives way to the new. A nearby streetlamp never quite lines up.",
+      "whyRead": "The join is the interesting part. With the tower aligned and the lamp split, how many steps to one side did the second photographer stand? What really moved?"
+    },
+    {
+      "title": "Send the neighbors a menu of leftovers",
+      "date": "2026-12-16",
+      "section": "Things to Try",
+      "source": "Qiwan Corner Post",
+      "sourceUrl": "https://post.example.org/",
+      "url": "https://post.example.org/neighbour-menu",
+      "summary": "The corner post office started a recipe relay. Each card names one ingredient left after dinner. The first card’s half a white radish turned into pancakes next door the next day. By the time the card came home it had three ideas for using the peel on the back.",
+      "whyRead": "The handiest line might be the one about quantity. Change “half” to “a piece I can just get one hand around” and the next cook knows which pan to bring out."
+    },
+    {
+      "title": "How do you record the quiet in a watch shop?",
+      "date": "2026-12-16",
+      "section": "Sound Archive",
+      "source": "Noon Tide Radio",
+      "sourceUrl": "https://radio.example.org/",
+      "url": "https://radio.example.org/bell-jar",
+      "summary": "The watchmaker moved the alarm clocks to the next room in three batches. As the last clock left, a faint ticking emerged in the headphones. The engineer followed it to a string of shells in the window. A draft under the door nudged them against the glass.",
+      "whyRead": "Ask what a place sounds like and people tend to remember the loudest thing. Try a more precise question. What can you hear once you take that sound away?"
+    },
+    {
+      "title": "Read “Beach,” then listen to a box of beans",
+      "date": "2026-12-16",
+      "section": "Cognition",
+      "source": "Qiwan Cognition Bulletin",
+      "sourceUrl": "https://cognition.example.org/",
+      "url": "https://cognition.example.org/listening-label",
+      "summary": "Two classes heard the same recording of dry beans rolling in a cardboard box. Of the 14 students who saw the word “Beach,” 9 wrote down waves. Of the 14 who saw only a file number, 3 did. The class record includes several answers that defied classification.",
+      "whyRead": "At a sound exhibition, hold the title back for ten seconds. Compare comments before and after the reveal. Someone may have heard something the curator missed."
+    },
+    {
+      "title": "In “Waiting for a Light,” the sitter picks the second shot",
+      "date": "2026-12-16",
+      "section": "Books & Film",
+      "source": "Silver Fleck Cinema Club",
+      "sourceUrl": "https://film.example.org/",
+      "url": "https://film.example.org/second-exposure",
+      "summary": "A photographer at a watch shop took one picture and passed the shutter release to the owner. He waited seven minutes. Then the barber across the road switched on the lights and a striped pole spun in the counter glass. Every evening that reflection tells him to hold the door for the tailor next door.",
+      "whyRead": "The watchmaker’s hand rests on the same watch in both pictures. The change that tells you most about his working day appears in the glass beyond his hand."
+    },
+    {
+      "title": "What stays on the steps when the tide goes out?",
+      "date": "2026-12-16",
+      "source": "Intertidal Notes",
+      "sourceUrl": "https://station.example.org/",
+      "url": "https://station.example.org/steps",
+      "section": "Coastal Life",
+      "summary": "On the seventh step of the seawall, moss in the shade reached two joints farther than on the sunny side. An observer traced its edge after the tide went out every day for a week. Thursday’s rain left a wet mark three steps higher. Once it dried, the green boundary reappeared.",
+      "whyRead": "Lay the outlines over one another and the moss doesn’t always follow the high-water line. Next time you pass the same stretch of wall, notice where the shadow falls.",
+      "note": {
+        "title": "Field notes · How do we tell rain from tide?",
+        "text": "Pick two sets of steps at similar heights, one in sun and one in shade. Photograph both at the same point after the tide goes out each day, using the same joint in the stone for reference.\n\nRecord any rain in the preceding day. Even at the same tide level, shade, stone and moisture can affect where moss grows. A week of observation gives us questions to ask."
+      }
+    },
+    {
+      "title": "The planks on the old pier change direction",
+      "date": "2026-12-15",
+      "source": "Street Corner Atlas",
+      "sourceUrl": "https://studio.example.org/",
+      "url": "https://studio.example.org/planks",
+      "section": "Urban Design",
+      "summary": "The boards that once ran along the shore now run across it. After the first rain, a long strip of standing water near the rail gave way to small puddles at the ends of the planks.",
+      "whyRead": "Use the same row of nail holes in the before and after shots to tell a change in the decking from a change in camera angle."
+    },
+    {
+      "title": "At four the singers follow the shadow",
+      "date": "2026-12-16",
+      "section": "Live Music",
+      "source": "Inner Bay Rehearsal Letters",
+      "sourceUrl": "https://music.example.org/",
+      "url": "https://music.example.org/matinee-light",
+      "summary": "For a winter matinee at Inner Bay, musicians taped four narrow strips of paper to the floor. A chord changed only when the window frame’s shadow touched the next strip. Clouds hid the sun in the third passage. The singer repeated the phrase several times. One strip remained untouched when the audience left.",
+      "whyRead": "The same piece can run to different lengths in sunshine and cloud. The rehearsal letter’s rule for a missing shadow matters as much as the first chord.",
+      "note": {
+        "title": "Rehearsal margin · The score still needs an ending",
+        "text": "The paper tells the players when to change chords. The weather has no obligation to follow the program. Under the two rules on the music stand, the third passage could go on as long as the sky stayed dark. The venue’s closing time ended this performance.\n\nFor a shorter version at home, decide who gets to end it. One person watches the shadow. Another just listens and shuts a book when a phrase seems to have gone on long enough. See how far apart the two decisions fall."
+      }
+    },
+    {
+      "title": "Borrow the last basket and a message appears",
+      "date": "2026-12-16",
+      "section": "Workshop",
+      "source": "Old Gate Workshop Log",
+      "sourceUrl": "https://tools.example.org/",
+      "url": "https://tools.example.org/last-crate",
+      "summary": "At the produce market a sign on the bottom of the lending rack reads “Return baskets to the south gate.” You can see it only when the rack is empty. On trial day the south gate had collected seven baskets while the north gate waited. Version two adds a sign that flips.",
+      "whyRead": "One sign can tell you where to go. The next person also needs to know when to come. Follow a basket in both directions to find the missing handoff.",
+      "note": {
+        "title": "Looking back · Who needs to see the message?",
+        "text": "The borrower of the last basket already has their back to the rack. The next person to read the sign has empty hands. The timing is clever, but the reader may have nothing to return. The flip sign solves a different problem by telling staff when to collect a load.\n\nTry printing the return point inside the handle. Save the base of the rack for a message to people waiting to borrow. On the next run, count how many people still ask for directions after reading the sign."
+      }
+    },
+    {
+      "title": "A borrowing request in two verbs",
+      "date": "2026-12-16",
+      "section": "Things to Try",
+      "source": "Little Bay Neighbors’ Co-op",
+      "sourceUrl": "https://club.example.org/",
+      "url": "https://club.example.org/two-word-kite",
+      "summary": "“Drill wanted” hung in the lobby for five days. A resident changed it to “Hang pictures. Level them.” A spirit level and a set of unused hanging rails turned up the same day. The lending board now has a pad with two lines for what people want to do.",
+      "whyRead": "That tool at home whose name you can never remember might be just what a neighbor needs. Next time you read a request, notice which comes to mind first, the tool or someone good with their hands."
+    }
+  ]
+}

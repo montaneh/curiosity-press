@@ -1,0 +1,26 @@
+/* Additional room for English titles and navigation, including narrow screens. */
+.logo{font-size:clamp(34px,5.45vw,71px);letter-spacing:-.035em;text-wrap:balance}
+.mast p,.caption h1,.reason b,.cover h2{letter-spacing:.01em}
+nav{gap:0 clamp(10px,1.35vw,20px)}
+nav a{padding:9px 2px}
+.caption h1{line-height:1.4}
+.issue-guide summary{gap:5px}
+.issue-guide summary small,.guide-heading h2{flex-shrink:0}
+.guide-heading{gap:15px}
+.guide-heading span{text-align:right}
+.lead p,.single p{line-height:1.65}
+@media(max-width:600px){
+  .logo{font-size:clamp(27px,8.1vw,40px)}
+  .mast svg{top:26px}
+  .caption:has(+.issue-stats){float:none;justify-content:space-between;margin:14px 0 4px}
+  .issue-stats{justify-content:start!important;padding:0 0 12px!important}
+  nav a{font-size:13px}
+  .issue-guide summary{display:grid;grid-template-columns:1fr auto;gap:2px 4px;line-height:1.35}
+  .issue-guide summary small{margin:0;grid-column:1}
+  .issue-guide summary:after{grid-column:2;grid-row:1/3;margin:0}
+  .result{gap:8px}
+  .result strong{font-size:17px}
+  .edition{display:grid;grid-template-columns:1fr auto}
+  .edition span:first-of-type{grid-row:2;grid-column:1/-1}
+}
+@media(max-width:359px){.issue-guide{grid-template-columns:1fr}}

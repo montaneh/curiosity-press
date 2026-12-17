@@ -48,12 +48,15 @@ dialog{width:min(90vw,500px);border:0;border-radius:14px;box-shadow:0 5px 50px #
 @media(max-width:550px){.tools .optional{display:none}header button.primary{padding:9px 11px}.tools button.primary svg{display:none}h1{font-size:21px}.tools button{padding-inline:6px}.toolbar{justify-content:space-between}.title{gap:5px}}
 @media(max-width:360px){header{padding-inline:8px}header button.primary{padding-inline:6px}h1{font-size:18px}.wheel{width:22px;height:22px}.toolbar .hint{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html[lang=en] #name{font-size:clamp(28px,6cqw,54px);letter-spacing:-.025em}
+@media(max-width:680px){header{flex-wrap:wrap;justify-content:center;height:auto;min-height:fit-content}.tools{margin-left:auto}.wheel{display:none}}
 </style>
 </head>
 <body>
 <header>
  <div class="title"><svg class="wheel" id="wheel" viewBox="-20 -20 40 40" aria-hidden="true"></svg><h1>Curiosity <i>Press</i></h1><small>日报编辑台</small></div>
  <div class="tools">
+  <button id="language" type="button">English</button>
   <button id="help" aria-label="使用说明" title="使用说明"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83Q12 12.2 12 14M12 17v.2"/></svg><span class="optional">使用说明</span></button>
   <button id="import" aria-label="导入配置" title="导入配置"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5"/></svg><span class="optional">导入配置</span></button><input id="file" type="file" accept=".json,application/json" hidden>
   <button class="primary" id="save"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>下载配置</button>
@@ -136,7 +139,150 @@ const initial = {
   ],
   curation:{minScore:60,lookbackDays:3,maxItems:4,perSource:2,requireApproval:true,requireWhyRead:true,exclude:["推广"],order:"score"}
 };
-let config=JSON.parse(JSON.stringify(initial)), timer;
+const enExample={
+  "version": 1,
+  "brand": {
+    "name": "The Tidal Observer",
+    "byline": "Island Desk",
+    "description": "Field notes from a city by the sea."
+  },
+  "publish": {
+    "baseUrl": "https://press.example.org/coast/"
+  },
+  "theme": {
+    "style": "paper",
+    "accent": "#006b60"
+  },
+  "issues": [
+    "2026-12-15",
+    "2026-12-16"
+  ],
+  "interests": [
+    {
+      "id": "shore",
+      "name": "Coastal life",
+      "keywords": [
+        "pool",
+        "coast",
+        "seagrass"
+      ],
+      "limit": 2
+    },
+    {
+      "id": "city",
+      "name": "Urban design",
+      "keywords": [
+        "walk",
+        "street",
+        "pier"
+      ],
+      "limit": 2
+    }
+  ],
+  "sources": [
+    {
+      "id": "station",
+      "name": "Intertidal Notes",
+      "url": "https://station.example.org/",
+      "format": "json",
+      "file": "station-en.json",
+      "enabled": true
+    },
+    {
+      "id": "studio",
+      "name": "Corner Cartography",
+      "url": "https://studio.example.org/",
+      "format": "json",
+      "file": "studio-en.json",
+      "enabled": true
+    }
+  ],
+  "curation": {
+    "minScore": 60,
+    "lookbackDays": 3,
+    "maxItems": 4,
+    "perSource": 2,
+    "requireApproval": true,
+    "requireWhyRead": true,
+    "exclude": [
+      "sponsored"
+    ],
+    "order": "score"
+  },
+  "language": "en"
+};
+let lang='zh-CN';
+try{
+  const choice=new URL(location.href).searchParams.get('lang')||localStorage.getItem('curiosity.language');
+  if(choice==='en')lang='en';
+}catch{}
+function tr(zh,en){return lang==='en'?en:zh}
+const sample=()=>tr(initial,enExample);
+// Capture static labels once, before rendering any editable text.
+const labels={
+  "好奇心日报 · 本地编辑台": "Curiosity Press · Local studio",
+  "日报编辑台": "Local studio",
+  "使用说明": "Help",
+  "导入配置": "Import settings",
+  "下载配置": "Download",
+  "编辑设置": "Settings",
+  "预览样稿": "Preview",
+  "品牌与署名": "Name and byline",
+  "主题与配色": "Theme and color",
+  "选择主题": "Choose a theme",
+  "旧报纸": "Paper",
+  "薄荷绿": "Mint",
+  "夜读": "Night",
+  "强调色": "Accent color",
+  "选取强调色": "Choose accent color",
+  "强调色十六进制值": "Hex color",
+  "兴趣栏目": "Sections",
+  "内容来源": "Sources",
+  "策展规则": "Selection rules",
+  "期次与发布地址": "Editions and URL",
+  "还原示例设置": "Reset to example",
+  "仅在本页编辑，关闭后不保留改动。请下载配置，再用项目中的构建命令生成日报。": "Changes stay in this tab. Download your settings before closing it, then build your paper using the project commands.",
+  "版式预览": "Layout preview",
+  "虚构样稿 · 不抓取内容，不发布": "Sample only · No fetching or publishing",
+  "桌面版预览": "Desktop preview",
+  "手机版预览": "Mobile preview",
+  "线条组成的海岸、海浪与落日": "Line drawing of a coast, waves and a sunset",
+  "退潮之后，石缝里还剩下多少水？": "How much water stays in a rock pool at low tide?",
+  "沿同一段岩岸画下三条水线。浅滩已经露出，背阴的潮池里却还有一小片完整的天空。": "We traced three waterlines along the same shore. The sand is bare, but a shaded pool still holds a patch of sky.",
+  "为什么读": "Why read this",
+  "下次走到海边，带着这张草图，试试在同一块礁石上找到不同的退潮时间。": "Take the sketch to the coast. Can you find the marks of different tides on the same rock?",
+  "从码头回家的路，绕远一点也值得": "The longer walk home from the pier",
+  "在手绘街区图上，树荫、长凳和可以停下看船的转角，连起了另一条步行路线。": "A hand-drawn map joins shaded seats and corners where walkers can stop and watch the boats.",
+  "示例稿": "Fictional sample",
+  "把配置变成一份日报": "Build your paper",
+  "先修改报头、栏目和主题。预览中的文章和线稿仅用于展示，实际内容和排版以构建结果为准。": "Edit the name, sections and theme. The preview uses fictional stories and line art to illustrate the layout.",
+  "下载": "Download ",
+  "，放进项目的": " and put it in the ",
+  "目录。把自己的 JSON、RSS 或 Atom 文件放在配置指定的相对路径下。打开项目根目录，执行": " directory. Place your JSON, RSS or Atom files at the relative paths in your settings. From the project root run",
+  "在新输出目录检查网页。发布地址用于生成链接。此编辑台不上传文件，不会访问你填写的网址。": "Open the new output directory to inspect the website. The base URL is used to build links. This studio never uploads files or visits the addresses you enter.",
+  "知道了": "Got it"
+};
+const localized=[];
+if(document.createTreeWalker){
+  const walk=document.createTreeWalker(document,NodeFilter.SHOW_TEXT);
+  while(walk.nextNode()){
+    const node=walk.currentNode,zh=node.data.trim();
+    if(Object.hasOwn(labels,zh))localized.push(()=>{node.data=tr(zh,labels[zh])});
+  }
+  document.querySelectorAll('[title],[aria-label]').forEach(node=>{
+    for(const attr of ['title','aria-label']){
+      const zh=node.getAttribute(attr);
+      if(Object.hasOwn(labels,zh))localized.push(()=>node.setAttribute(attr,tr(zh,labels[zh])));
+    }
+  });
+}
+function localize(){
+  if(document.documentElement)document.documentElement.lang=lang;
+  localized.forEach(update=>update());
+  $('language').textContent=tr('English','中文');
+}
+let config=JSON.parse(JSON.stringify(sample())), usingExample=true, timer;
+function edited(){usingExample=false;preview()}
 const $=id=>document.getElementById(id);
 function text(id,t){$(id).textContent=t}
 function el(tag,content,cls){
@@ -203,18 +349,18 @@ const colorRx=/^#[a-fA-F0-9]{6}$/;
 const split=s=>s.split(/[,，\n]/).map(w=>w.trim()).filter(Boolean);
 function preview(){
   const {brand,theme,interests,issues,sources,curation:r,publish}=config;
-  text('name',brand.name||"你的日报");
+  text('name',brand.name||tr("你的日报","Your newspaper"));
   text('byline',brand.byline);
-  text('date',(issues[issues.length-1]||"未设日期").replaceAll('-',' / '));
+  text('date',(issues[issues.length-1]||tr("未设日期","No date")).replaceAll('-',' / '));
   text('serial',"Nº "+String(issues.length).padStart(3,'0'));
   text('description',brand.description);
   text('base',publish.baseUrl);
   const enabled=sources.filter(s=>s.enabled);
-  $('nav').replaceChildren(...interests.map(i=>el('span',i.name||'新栏目')));
+  $('nav').replaceChildren(...interests.map(i=>el('span',i.name||tr('新栏目',"New section"))));
   [1,2].forEach(j=>{
     const i=interests[j-1]||interests[0],s=enabled[j-1]||enabled[0];
-    text('section'+j,'0'+j+'  /  '+(i.name||'新栏目'));
-    text('source'+j,s?s.name||'未命名来源':'暂无启用来源');
+    text('section'+j,'0'+j+'  /  '+(i.name||tr('新栏目',"New section")));
+    text('source'+j,s?s.name||tr('未命名来源',"Unnamed source"):tr('暂无启用来源',"No sources enabled"));
   });
   $('why').hidden=!r.requireWhyRead;
   $('second').hidden=r.maxItems===1||!enabled.length||(enabled.length===1&&r.perSource===1)||(interests.length===1&&interests[0].limit===1);
@@ -231,10 +377,10 @@ function preview(){
   const night=theme.style==='night';
   const blend = night && lightness < .57 ? .56 : !night && lightness > .56 ? .55 : 0;
   sheet.style.setProperty('--spot','rgb('+rgb.map(v=>Math.round(v*(1-blend)+(night?255:0)*blend)).join(',')+')');
-  text('interestCount',interests.length+' 个栏目');
-  text('sourceCount','已启用 '+enabled.length+' / '+sources.length);
-  text('limitLabel','每期最多 '+(r.maxItems||'—')+' 篇');
-  text('issueCount',issues.length+' 期');
+  text('interestCount',interests.length+tr(' 个栏目'," sections"));
+  text('sourceCount',tr('已启用 ',"Enabled ")+enabled.length+' / '+sources.length);
+  text('limitLabel',tr('每期最多 ',"Up to ")+(r.maxItems||'—')+tr(' 篇'," stories"));
+  text('issueCount',issues.length+tr(' 期'," editions"));
 }
 function field(obj,key,title,type='text',options={}){
   const label=el('label',title), node=el(type==='select'||type==='textarea'?type:'input');
@@ -249,62 +395,63 @@ function field(obj,key,title,type='text',options={}){
   if(type==='checkbox'){
     label.className='check';node.checked=obj[key];label.prepend(node);
   }else{
-    node.value=Array.isArray(obj[key])?obj[key].join('，'):obj[key];
+    node.value=Array.isArray(obj[key])?obj[key].join(tr('，',', ')):obj[key]??(key==='language'?'zh-CN':'');
     label.append(node);
   }
   node.addEventListener('input',()=>{
     obj[key]=type==='checkbox'?node.checked:type==='number'?node.valueAsNumber:type==='words'||options.list?split(node.value):node.value;
-    preview();
+    edited();
   });
   return label;
 }
 function row(a,b){const n=el('div','','row');n.append(a,b);return n}
 function action(label,cls,fn){const b=el('button',label,cls);b.type='button';b.onclick=fn;return b}
 function records(key){
-  const container=$(key), list=config[key],topic=key==='interests',name=topic?'栏目':'来源';
-  container.replaceChildren(el('p',topic?'每个栏目可设多个关键词，用逗号分隔。标识只用小写字母、数字和连字符，以字母开头。':'填写公开出处及本地数据文件。相对路径以配置文件所在目录为准，网页地址仅作署名。','hint'));
+  const container=$(key), list=config[key],topic=key==='interests',name=topic?tr('栏目',"Section"):tr('来源',"Source");
+  container.replaceChildren(el('p',topic?tr('每个栏目可设多个关键词，用逗号分隔。标识只用小写字母、数字和连字符，以字母开头。',"Use comma-separated keywords. IDs must start with a lowercase letter and use only lowercase letters, digits and hyphens."):tr('填写公开出处及本地数据文件。相对路径以配置文件所在目录为准，网页地址仅作署名。',"Provide a public source URL for credit and a file path relative to your settings file."),'hint'));
   list.forEach((item,i)=>{
     const box=el('div','','group');
-    const del=action('删除','remove',()=>{list.splice(i,1);records(key);preview()});
-    del.disabled=list.length===1;del.setAttribute('aria-label','删除'+name+' '+(i+1));
-    box.append(row(el('b',name+' '+(i+1)),del),row(field(item,'name',name+'名称'),field(item,'id','唯一标识')));
+    const del=action(tr('删除',"Remove "),'remove',()=>{list.splice(i,1);records(key);edited()});
+    del.disabled=list.length===1;del.setAttribute('aria-label',tr('删除',"Remove ")+name+' '+(i+1));
+    box.append(row(el('b',name+' '+(i+1)),del),row(field(item,'name',name+tr('名称'," name")),field(item,'id',tr('唯一标识',"Unique ID"))));
     if(topic){
-      box.append(field(item,'keywords','关键词','textarea',{list:true}),field(item,'limit','每期上限','number'));
+      box.append(field(item,'keywords',tr('关键词',"Keywords"),'textarea',{list:true}),field(item,'limit',tr('每期上限',"Limit per issue"),'number'));
     }else{
-      box.append(field(item,'url','公开网址','url'),field(item,'file','本地文件'),row(field(item,'format','文件格式','select',{json:'JSON',rss:'RSS',atom:'Atom'}),field(item,'enabled','启用','checkbox')));
+      box.append(field(item,'url',tr('公开网址',"Public URL"),'url'),field(item,'file',tr('本地文件',"Local file")),row(field(item,'format',tr('文件格式',"Format"),'select',{json:'JSON',rss:'RSS',atom:'Atom'}),field(item,'enabled',tr('启用',"Enabled"),'checkbox')));
     }
     container.append(box);
   });
-  const add=action('＋ 添加'+name,'add',()=>{
+  const add=action(tr('＋ 添加',"＋ Add ")+name,'add',()=>{
     let n=list.length+1;
     while(list.some(e=>e.id===key+'-'+n))n++;
     const id=key+'-'+n;
     list.push(topic?{id,name:'',keywords:[],limit:2}:{id,name:'',url:'',format:'json',file:id+'.json',enabled:true});
-    records(key);preview();container.querySelector('.group:last-of-type input').focus();
+    records(key);edited();container.querySelector('.group:last-of-type input').focus();
   });
   add.disabled=list.length>=32;
   container.append(add);
 }
 function render(){
   const {brand,theme,curation:r,publish}=config;
-  $('brand').replaceChildren(field(brand,'name','日报名称','text',{maxLength:120}),field(brand,'byline','署名','text',{maxLength:120}),field(brand,'description','一句话介绍','textarea',{maxLength:512}));
+  $('brand').replaceChildren(field(brand,'name',tr('日报名称',"Newspaper name"),'text',{maxLength:120}),field(brand,'byline',tr('署名',"Byline"),'text',{maxLength:120}),field(brand,'description',tr('一句话介绍',"Short description"),'textarea',{maxLength:512}),
+    field(config,'language',tr('报纸语言','Newspaper language'),'select',{'zh-CN':'简体中文',en:'English'}));
   $('accent').value=$('picker').value=theme.accent;
   records('interests');records('sources');
   $('curation').replaceChildren(
-    row(field(r,'minScore','最低评分 · 0–100','number',{min:0}),field(r,'lookbackDays','回看天数 · 1–365','number',{max:365})),
-    row(field(r,'maxItems','每期总篇数上限','number'),field(r,'perSource','单一来源上限','number')),
-    field(r,'order','优先顺序','select',{score:'高分优先',latest:'最新优先'}),
-    field(r,'exclude','排除词 · 逗号分隔','words'),
-    field(r,'requireApproval','只选人工通过的稿件','checkbox'),
-    field(r,'requireWhyRead','要求独立的推荐理由','checkbox'),
-    el('p','RSS 和 Atom 原始条目默认评分为 50，未获人工通过且没有推荐理由。在 JSON 中补充审阅信息后再筛选，或根据需要调整规则。','hint'));
-  $('publish').replaceChildren(field(config,'issues','日期 · 从早到晚，逗号分隔','textarea',{list:true}),field(publish,'baseUrl','发布根地址','url'),el('p','格式为 YYYY-MM-DD。网址可带子目录，仅用于生成链接。不要写入令牌、账户或密码。','hint'));
+    row(field(r,'minScore',tr('最低评分 · 0–100',"Minimum score · 0–100"),'number',{min:0}),field(r,'lookbackDays',tr('回看天数 · 1–365',"Lookback days · 1–365"),'number',{max:365})),
+    row(field(r,'maxItems',tr('每期总篇数上限',"Stories per edition"),'number'),field(r,'perSource',tr('单一来源上限',"Limit per source"),'number')),
+    field(r,'order',tr('优先顺序',"Sort by"),'select',{score:tr('高分优先',"Highest score"),latest:tr('最新优先',"Newest first")}),
+    field(r,'exclude',tr('排除词 · 逗号分隔',"Exclude terms, separated by commas"),'words'),
+    field(r,'requireApproval',tr('只选人工通过的稿件',"Require human approval"),'checkbox'),
+    field(r,'requireWhyRead',tr('要求独立的推荐理由',"Require a separate reason to read"),'checkbox'),
+    el('p',tr('RSS 和 Atom 原始条目默认评分为 50，未获人工通过且没有推荐理由。在 JSON 中补充审阅信息后再筛选，或根据需要调整规则。',"RSS and Atom entries start with a score of 50, no approval and no recommendation. Add review information in JSON or adjust these rules."),'hint'));
+  $('publish').replaceChildren(field(config,'issues',tr('日期 · 从早到晚，逗号分隔',"Dates in ascending order, separated by commas"),'textarea',{list:true}),field(publish,'baseUrl',tr('发布根地址',"Website base URL"),'url'),el('p',tr('格式为 YYYY-MM-DD。网址可带子目录，仅用于生成链接。不要写入令牌、账户或密码。',"Use YYYY-MM-DD. The URL may include a subdirectory. Keep passwords, tokens and account details out of it."),'hint'));
   preview();
 }
 function validate(c){
   function check(ok,msg){if(!ok)throw Error(msg)}
   function fields(obj,sample,name){
-    check(obj&&typeof obj==='object'&&!Array.isArray(obj)&&JSON.stringify(Object.keys(obj).sort())===JSON.stringify(Object.keys(sample).sort()),name+'字段不完整或含未知字段');
+    check(obj&&typeof obj==='object'&&!Array.isArray(obj)&&JSON.stringify(Object.keys(obj).sort())===JSON.stringify(Object.keys(sample).sort()),name+tr('字段不完整或含未知字段'," has missing or unknown fields."));
   }
   function str(v,n=120){return typeof v==='string'&&v.trim()&&[...v].length<=n&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ud800-\udfff\ufffe\uffff]/u.test(v)}
   const num=(v,lo=1,hi=100)=>Number.isInteger(v)&&v>=lo&&v<=hi;
@@ -319,42 +466,44 @@ function validate(c){
     if([...u.searchParams.keys()].some(k=>/^(access_token|token|key|api_key|apikey|password|signature|x-amz-signature|auth|secret|auth_token)$/i.test(k)))return false;
     return !base||/^https?:\/\/[^/?#]+(?:\/[A-Za-z0-9_-]+)*\/?$/i.test(value);
   }
-  fields(c,initial,'配置');check(c.version===1,'仅支持第 1 版配置');
+  const hasLang=c&&Object.hasOwn(c,'language');
+  if(hasLang)check(['zh-CN','en'].includes(c.language),tr('报纸语言无效','Unsupported newspaper language.'));
+  fields(c,hasLang?{...initial,language:'zh-CN'}:initial,tr('配置',"Configuration"));check(c.version===1,tr('仅支持第 1 版配置',"Only version 1 settings are supported."));
   const {brand,theme,interests,sources,curation:r,publish,issues}=c;
-  fields(brand,initial.brand,'品牌');check(str(brand.name)&&str(brand.byline)&&str(brand.description,512),'请填写日报名称、署名和介绍，名称与署名最多 120 字，介绍最多 512 字');
-  fields(theme,initial.theme,'主题');check(['paper','mint','night'].includes(theme.style)&&typeof theme.accent==='string'&&colorRx.test(theme.accent),'请选择主题，并输入 # 加六位十六进制颜色');
-  for(const [list,sample,name] of [[interests,initial.interests[0],'栏目'],[sources,initial.sources[0],'来源']]){
-    check(Array.isArray(list)&&num(list.length,1,32),name+'数量应为 1 至 32 个');
+  fields(brand,initial.brand,tr('品牌',"Brand"));check(str(brand.name)&&str(brand.byline)&&str(brand.description,512),tr('请填写日报名称、署名和介绍，名称与署名最多 120 字，介绍最多 512 字',"Enter a name and byline of up to 120 characters each and a description of up to 512 characters."));
+  fields(theme,initial.theme,tr('主题',"Theme"));check(['paper','mint','night'].includes(theme.style)&&typeof theme.accent==='string'&&colorRx.test(theme.accent),tr('请选择主题，并输入 # 加六位十六进制颜色',"Select a theme and enter a hex color in #RRGGBB format."));
+  for(const [list,sample,name] of [[interests,initial.interests[0],tr('栏目',"Section")],[sources,initial.sources[0],tr('来源',"Source")]]){
+    check(Array.isArray(list)&&num(list.length,1,32),name+tr('数量应为 1 至 32 个'," count must be between 1 and 32."));
     const ids=new Set();
     list.forEach((x,i)=>{
       const label=name+' '+(i+1);
       fields(x,sample,label);
-      check(str(x.name),label+' 名称应为 1 至 120 个字符');
-      check(typeof x.id==='string'&&/^[a-z][a-z0-9-]{0,39}$/.test(x.id)&&!ids.has(x.id),label+' 标识应唯一且不超过 40 位，以小写字母开头，只含小写字母、数字和连字符');
+      check(str(x.name),label+tr(' 名称应为 1 至 120 个字符'," needs a name of 1–120 characters."));
+      check(typeof x.id==='string'&&/^[a-z][a-z0-9-]{0,39}$/.test(x.id)&&!ids.has(x.id),label+tr(' 标识应唯一且不超过 40 位，以小写字母开头，只含小写字母、数字和连字符'," needs a unique ID of up to 40 characters starting with a lowercase letter. Use lowercase letters, digits and hyphens."));
       ids.add(x.id);
-      if(name==='栏目'){
-        check(words(x.keywords)&&num(x.limit),label+' 的关键词应非空且不重复，每期上限为 1 至 100');
+      if(name===tr('栏目',"Section")){
+        check(words(x.keywords)&&num(x.limit),label+tr(' 的关键词应非空且不重复，每期上限为 1 至 100'," requires distinct keywords and a limit from 1 to 100."));
       }else{
-        check(address(x.url),label+' 需要不含登录信息的 HTTP 或 HTTPS 网址');
-        check(str(x.file,512)&&!/[\\:]/.test(x.file)&&x.file.split('/').every(s=>s&&s!=='.'&&s!=='..'),label+' 的文件应为安全的相对路径');
-        check(['json','rss','atom'].includes(x.format)&&typeof x.enabled==='boolean',label+' 格式或启用标记无效');
+        check(address(x.url),label+tr(' 需要不含登录信息的 HTTP 或 HTTPS 网址'," needs an HTTP(S) URL without credentials."));
+        check(str(x.file,512)&&!/[\\:]/.test(x.file)&&x.file.split('/').every(s=>s&&s!=='.'&&s!=='..'),label+tr(' 的文件应为安全的相对路径'," requires a safe relative path."));
+        check(['json','rss','atom'].includes(x.format)&&typeof x.enabled==='boolean',label+tr(' 格式或启用标记无效'," has an invalid format or enabled setting."));
       }
     });
   }
-  check(sources.some(s=>s.enabled),'请至少启用一个来源');
-  fields(r,initial.curation,'策展');
-  check(num(r.minScore,0)&&num(r.lookbackDays,1,365)&&num(r.maxItems)&&num(r.perSource),'请检查策展规则，评分 0–100，天数 1–365，篇数 1–100，均为整数');
-  check(typeof r.requireApproval==='boolean'&&typeof r.requireWhyRead==='boolean'&&['score','latest'].includes(r.order)&&words(r.exclude,0),'请检查策展规则，排除词不能重复');
-  fields(publish,initial.publish,'发布地址');check(address(publish.baseUrl,true),'请输入 HTTP(S) 根地址，子路径只用字母、数字、下划线和连字符，不含查询或片段');
+  check(sources.some(s=>s.enabled),tr('请至少启用一个来源',"Enable at least one source."));
+  fields(r,initial.curation,tr('策展',"Selection rules"));
+  check(num(r.minScore,0)&&num(r.lookbackDays,1,365)&&num(r.maxItems)&&num(r.perSource),tr('请检查策展规则，评分 0–100，天数 1–365，篇数 1–100，均为整数',"Enter whole numbers for score (0–100), days (1–365) and story counts (1–100)."));
+  check(typeof r.requireApproval==='boolean'&&typeof r.requireWhyRead==='boolean'&&['score','latest'].includes(r.order)&&words(r.exclude,0),tr('请检查策展规则，排除词不能重复',"Check selection rules and remove duplicate exclusions."));
+  fields(publish,initial.publish,tr('发布地址',"Website"));check(address(publish.baseUrl,true),tr('请输入 HTTP(S) 根地址，子路径只用字母、数字、下划线和连字符，不含查询或片段',"Use an HTTP(S) base URL with only letters, digits, underscores and hyphens in path segments. Omit queries and fragments."));
   check(Array.isArray(issues)&&num(issues.length,1,366)&&issues.every((d,i)=>{
     if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d)||d.startsWith('0000')||(i&&d<=issues[i-1]))return false;
     const day=new Date(d+'T00:00:00Z');
     return Number.isFinite(day.valueOf())&&day.toISOString().slice(0,10)===d;
-  }),'请按升序填写 1 至 366 个不重复的日期，格式为 YYYY-MM-DD');
+  }),tr('请按升序填写 1 至 366 个不重复的日期，格式为 YYYY-MM-DD',"Enter 1–366 unique dates in ascending order as YYYY-MM-DD."));
 }
-for(const b of document.querySelectorAll('.theme'))b.onclick=()=>{config.theme.style=b.dataset.style;preview()};
-$('picker').oninput=e=>{$('accent').value=config.theme.accent=e.target.value;preview()};
-$('accent').oninput=e=>{const val=config.theme.accent=e.target.value;if(colorRx.test(val))$('picker').value=val;preview()};
+for(const b of document.querySelectorAll('.theme'))b.onclick=()=>{config.theme.style=b.dataset.style;edited()};
+$('picker').oninput=e=>{$('accent').value=config.theme.accent=e.target.value;edited()};
+$('accent').oninput=e=>{const val=config.theme.accent=e.target.value;if(colorRx.test(val))$('picker').value=val;edited()};
 $('help').onclick=()=>$('guide').showModal();
 $('dismiss').onclick=()=>$('guide').close();
 $('edit').onclick=()=>mobile(false);
@@ -363,17 +512,18 @@ $('wide').onclick=()=>width(false);
 $('narrow').onclick=()=>width(true);
 $('form').onsubmit=e=>e.preventDefault();
 $('reset').onclick=()=>{
-  if(confirm('还原为示例设置？当前未下载的改动会丢失。')){
-    config=JSON.parse(JSON.stringify(initial));render();document.querySelector('aside').scrollTop=0;note('已还原示例设置');
+  if(confirm(tr('还原为示例设置？当前未下载的改动会丢失。',"Restore sample settings? Unsaved changes will be lost."))){
+    usingExample=true;
+    config=JSON.parse(JSON.stringify(sample()));render();document.querySelector('aside').scrollTop=0;note(tr('已还原示例设置',"Restored sample settings."));
   }
 };
 $('save').onclick=()=>{
   try{
     validate(config);
     const blob=new Blob([JSON.stringify(config,null,2)+'\n'],{type:'application/json'});
-    if(blob.size>262144)throw Error('配置超过 256 KiB，请减少条目');
+    if(blob.size>262144)throw Error(tr('配置超过 256 KiB，请减少条目',"Settings exceed 256 KiB. Remove some items."));
     const a=el('a');a.href=URL.createObjectURL(blob);a.download='my-daily.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-    note('请将配置与本地来源文件放在一起，按使用说明构建日报。');
+    note(tr('请将配置与本地来源文件放在一起，按使用说明构建日报。',"Keep the settings beside your local source files. See Help for build instructions."));
   }catch(e){note(e.message,true)}
 };
 $('import').onclick=()=>$('file').click();
@@ -381,13 +531,22 @@ $('file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   e.target.value='';
   try{
-    if(file.size>262144)throw Error('配置超过 256 KiB');
+    if(file.size>262144)throw Error(tr('配置超过 256 KiB',"Settings exceed 256 KiB."));
     const imported=JSON.parse(await file.text());validate(imported);
-    if(JSON.stringify(initial)!==JSON.stringify(config)&&!confirm('导入后将替换当前设置，是否继续？'))return;
-    config=imported;render();note('已导入本地配置。');
-  }catch(err){note(err instanceof SyntaxError?'无法解析 JSON，请检查文件格式':err.message,true)}
+    if(!usingExample&&!confirm(tr('导入后将替换当前设置，是否继续？',"Replace the current settings with the imported file?")))return;
+    usingExample=false;
+    config=imported;render();note(tr('已导入本地配置。',"Local settings imported."));
+  }catch(err){note(err instanceof SyntaxError?tr('无法解析 JSON，请检查文件格式',"Invalid JSON. Check the file format."):err.message,true)}
 };
-draw();render();
+$('language').onclick=()=>{
+  lang=tr('en','zh-CN');
+  if(usingExample)config=JSON.parse(JSON.stringify(sample()));
+  try{localStorage.setItem('curiosity.language',lang)}catch{}
+  try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}
+  $('notice').hidden=true;
+  localize();render();
+};
+localize();draw();render();
 </script>
 </body>
 </html>

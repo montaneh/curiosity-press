@@ -13,6 +13,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from . import briefing, press, quality
 from .assignment import delegation
+from .messages import english
+from .i18n import language
 from .config import _shape
 from .render import article_path
 from .site import fingerprint
@@ -77,8 +79,8 @@ def source_report(profile, statuses):
                 noUpdate=None, feeds=[dict(index=i, status=s) for i, s in enumerate(statuses, 1)])
 
 
-def example(now):
-    packet = press.read(ROOT / "examples" / "press.json")
+def example(now, lang="zh-CN"):
+    packet = press.read(ROOT / "examples" / ("press-en.json" if lang == "en" else "press.json"))
     issue = packet["issue"]
     for a in issue["articles"]:
         a["date"] = now.date().isoformat()
@@ -93,6 +95,10 @@ def example(now):
     profile = dict(interests="海边的城市与人的日常生活", rules="保留可以亲自观察的细节，区分观察与推测。",
                    mode="agent", paper=packet["paper"], schedule="daily", time="08:30",
                    sources=sources, maxItems=10)
+    if lang == "en":
+        for obj, fields in ((first, ("title", "summary", "whyRead")), (profile, ("interests", "rules"))):
+            for key in fields:
+                obj[key] = english(obj[key])
     return profile, dict(date=first["date"], articles=[first]), issue
 
 
@@ -313,7 +319,7 @@ class Room:
                 "入选文章须对应已查的来源名称和栏目，请核对来源报告。")
         briefing.check_material(issue)
         packet = dict(paper=p["paper"], issue=issue)
-        report_q = quality.audit(packet, s["history"])
+        report_q = quality.audit(packet, s["history"], lang="zh-CN")
         errors = [f["hint"] for f in report_q["findings"] if f["level"] == "error"]
         require(not errors, " ".join(dict.fromkeys(errors)))
         history = s["history"] if renewal else s["history"] + [issue]
@@ -486,7 +492,7 @@ class Room:
         draft, last = s["draft"], s["release"]
         if action == "demo":
             require(not self.target and not s["profile"], "只有未配置的本机编辑部可以试用。")
-            profile, earlier, issue = example(now)
+            profile, earlier, issue = example(now, language(body))
             self.configure(s, profile)
             s["demo"] = True
             self.local_site(db, s, profile["paper"], [earlier])

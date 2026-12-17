@@ -12,6 +12,15 @@ const css = read('browser/portable.css');
 const scope = vm.createContext({window:{}, Blob, TextEncoder, URL});
 vm.runInContext(source, scope);
 const {html, zip} = scope.window.PressPortable;
+const english = JSON.parse(read('examples/press-en.json'));
+const englishPage = html(english,css);
+assert.match(englishPage,/<html lang="en">/);
+assert.match(englishPage,/Search this issue/);
+assert.match(englishPage,/Why read this/);
+assert.doesNotMatch(englishPage,/[\u4e00-\u9fff]/u);
+const mixed=structuredClone(english);
+mixed.issue.articles[0].title='下载网站 ZIP ↓';
+assert.ok(html(mixed,css).includes('下载网站 ZIP ↓'));
 const sample = JSON.parse(read('examples/press.json'));
 const packet = structuredClone(sample);
 const hostile = '<img src=x onerror="x"> & </script><script>throw 1</script>';
@@ -52,6 +61,14 @@ assert.doesNotMatch(basic,/id="list"/);
 assert.doesNotMatch(basic,/class="support"/);
 assert.doesNotMatch(basic,/data-load="/);
 (async()=>{
+  const englishZip=Buffer.from(await zip(english,css).arrayBuffer());
+  const language=execFileSync('python3',['-B','-c',`
+from io import BytesIO
+import sys,zipfile,xml.etree.ElementTree as ET
+with zipfile.ZipFile(BytesIO(sys.stdin.buffer.read())) as package:
+    print(ET.fromstring(package.read("rss.xml")).findtext("channel/language"))
+`],{input:englishZip,encoding:'utf8'});
+  assert.equal(language.trim(),'en');
   const blob=zip(packet,css);
   assert.equal(blob.type,'application/zip');
   const bytes=Buffer.from(await blob.arrayBuffer());

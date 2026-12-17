@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-14",
+  "articles": [
+    {
+      "title": "An hour before the first bus, who rolls out the bench?",
+      "date": "2026-12-14",
+      "section": "Urban Design",
+      "source": "Street Corner Atlas",
+      "sourceUrl": "https://studio.example.org/",
+      "url": "https://studio.example.org/bench-before-dawn",
+      "summary": "At five in the morning the shops on Qiwan’s North Street are still closed. A bench on wheels is already waiting at the bus stop. A cartographer followed it for three mornings and one afternoon to map how night workers, breakfast customers and schoolchildren share a seat.",
+      "whyRead": "The plan of the bus stop shows nowhere to sit. A survey done at nine each morning would miss the people who quietly make up for that omission.",
+      "note": {
+        "title": "Field notes · Add time to the map",
+        "text": "Sketch the bus stop, porridge shop and stationery shop on one sheet. Cut out a tiny paper bench. As you read the record, move the bench and mark the time at each stop.\n\nWe have three mornings of observations and just one after school. On a neighborhood map, I’d draw the afternoon trip with a dotted line. Leave space for one more question. Where do early passengers wait on the porridge shop’s day off?"
+      }
+    },
+    {
+      "title": "A line of white dots appears at dawn",
+      "date": "2026-12-14",
+      "section": "Coastal Life",
+      "source": "Intertidal Notes",
+      "sourceUrl": "https://station.example.org/",
+      "url": "https://station.example.org/sandbar-before-dawn",
+      "summary": "In a sequence of telephoto shots, more than a dozen white waterbirds gradually come into view on the east sandbar. Infrared images from across the water show birds already preening at the mouth of a channel before the first white dot is visible.",
+      "whyRead": "A long time can pass between a bird’s arrival and its first sighting. Look for the handy landmark in the observer’s notebook."
+    },
+    {
+      "title": "The last order of the night in three sounds",
+      "date": "2026-12-14",
+      "section": "Sound Archive",
+      "source": "The Sound Map",
+      "sourceUrl": "https://sound.example.net/",
+      "url": "https://sound.example.net/night-canteen-last-order",
+      "summary": "As Qiwan’s morning market opens, the night canteen next door closes. In the final ninety seconds a recorder catches the serving bell, a ladle knocking against a pot and the chain of the rolling shutter. The last customer orders soup by raising one finger.",
+      "whyRead": "One caption is crossed out on the recording sheet. Follow the scene in the field notes and a single gesture changes the meaning of the bell."
+    },
+    {
+      "title": "Does birdsong make the morning look earlier?",
+      "date": "2026-12-14",
+      "section": "Cognition",
+      "source": "Qiwan Cognition Bulletin",
+      "sourceUrl": "https://cognition.example.org/",
+      "url": "https://cognition.example.org/early-hour-clock",
+      "summary": "In an unreviewed class experiment, 24 people watched the same street scene with no clock in sight. The median guess for the time was 5:30 a.m. among those who heard birds and 7 a.m. among those who heard traffic. The recordings also differed in volume.",
+      "whyRead": "Did people judge the light, or remember when they usually hear that sound at home? One student’s explanation suggests a new experiment.",
+      "note": {
+        "title": "Reading the experiment · Swap the speakers first",
+        "text": "Each room heard just one version. If the speakers in room B made everything sound closer and busier, it would be hard to give the traffic alone credit for the difference. The medians also tell us little about how closely people in each room agreed.\n\nNext time, screen both versions in each room for different groups, match the volume and have each person watch just once. Ask when deliveries begin near home and see whether that answer varies with the time they guessed."
+      }
+    },
+    {
+      "title": "A receipt for the first light of day",
+      "date": "2026-12-14",
+      "section": "Workshop",
+      "source": "Little Bay Maker Journal",
+      "sourceUrl": "https://workshop.example.org/",
+      "url": "https://workshop.example.org/first-light-receipt",
+      "summary": "A watch repair shop wired an old receipt printer to a light sensor. At the first sign of daylight it prints the time. A slip from three in the morning turned up in the first week’s roll. After checking a guard’s log, the maker added a waiting period.",
+      "whyRead": "An absurd-looking timestamp matches a delivery at the cold store next door. Save the first roll before you tinker with the machine."
+    },
+    {
+      "title": "A rehearsal you can only hear in the last four bars",
+      "date": "2026-12-14",
+      "section": "Live Music",
+      "source": "Orange Warehouse Rehearsal Letters",
+      "sourceUrl": "https://stage.example.org/",
+      "url": "https://stage.example.org/first-rehearsal-silence",
+      "summary": "With the neighbors upstairs still asleep, the Orange Warehouse Quartet tried reading the score in silence and playing just the final four bars. Two parts came in a full beat apart. On the second run everyone agreed to lift their bows together at a rest.",
+      "whyRead": "What keeps an ensemble together through a dozen silent bars? At your next chamber concert, spend a moment watching a musician who isn’t playing."
+    },
+    {
+      "title": "Who gets the last frame when “Still Closed” runs backward?",
+      "date": "2026-12-14",
+      "section": "Books & Film",
+      "source": "The Darkroom Shelf",
+      "sourceUrl": "https://photo.example.org/",
+      "url": "https://photo.example.org/before-opening-film",
+      "summary": "The short film “Still Closed” starts as the shop door opens and rolls back. Water leaps into the florist’s bucket. String knots itself around the newspapers. By four in the morning all that’s left is a window cleaner and a setting moon reflected in the glass.",
+      "whyRead": "We often start the day when the doors open. Shifting the beginning back a few hours puts a face to the work we usually notice only in the shine of a shopfront."
+    },
+    {
+      "title": "Share breakfast with someone clocking out",
+      "date": "2026-12-14",
+      "section": "Things to Try",
+      "source": "Qiwan Neighbors",
+      "sourceUrl": "https://neighbours.example.org/",
+      "url": "https://neighbours.example.org/night-shift-breakfast",
+      "summary": "A bakery on North Street saved its table for two by the window for neighbors on opposite schedules. One brought plans for the day, the other a story about the shift just ending. On day one they filled a napkin with the names of places still serving food at dawn.",
+      "whyRead": "“Where can we eat at this hour?” is an easier opener than “What do you do?” The answer makes a useful gift for the next pair of strangers.",
+      "note": {
+        "title": "A neighborhood project · Start a second page",
+        "text": "Next time you go out, take a piece of paper folded in half. On the left, write down the hours you’ve actually seen places open. Leave the right half for someone coming the other way. If you see a shopkeeper, ask which day they close.\n\nDate your observations and walk the route again in a month. The first thing to expire on a map might be the promise of a hot meal right now. Keep personal details off any list you leave on a public table."
+      }
+    }
+  ]
+}

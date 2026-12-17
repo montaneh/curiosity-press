@@ -78,7 +78,8 @@ async function downloadEdition(page,home,section,id){
   return JSON.parse(fs.readFileSync(file,'utf8'));
 }
 async function localState(page){
-  const response=await page.request.get(page.url()+'api/state',{headers:{'X-Press-Desk':'1'}});
+  const response=await page.request.get(new URL('api/state',page.url()).href,{
+    headers:{'X-Press-Desk':'1','Accept-Language':await page.getAttribute('html','lang')}});
   return response.json();
 }
 // Check the public-target UI with synthetic responses only. Never bind, push or follow links.
@@ -366,13 +367,158 @@ async function handoff(page,home){
   await capture(page,'publish');
   await boundView(page,pending);
 }
+// Exercise both languages without allowing the service to read a real newsroom or fork.
+async function english(page,home,url){
+  const show=async(selector)=>page.locator(selector).waitFor();
+  const noChinese=async()=>{
+    const visible=(await page.locator('body').innerText()).replaceAll('简体中文','');
+    assert.doesNotMatch(visible,/[\u3400-\u9fff]|undefined/);
+    await width(page);
+  };
+  await page.goto(url+'?lang=en');
+  await show('#welcome');
+  assert.equal(await page.getAttribute('html','lang'),'en');
+  await noChinese();
+  await capture(page,'en-welcome');
+  const brief='I study public spaces. Focus on low tides and field observations.';
+  await page.fill('#brief',brief);
+  assert.match(await page.inputValue('#prompt'),/paper.language to en/);
+  assert.doesNotMatch(await page.inputValue('#prompt'),/[\u3400-\u9fff]/);
+  await page.selectOption('#promptLanguage','zh-CN');
+  await page.click('#uiLanguage');
+  assert.equal(await page.getAttribute('html','lang'),'zh-CN');
+  assert.equal(await page.inputValue('#brief'),brief);
+  await page.click('#uiLanguage');
+  assert.equal(await page.inputValue('#promptLanguage'),'zh-CN');
+  await page.selectOption('#promptLanguage','en');
+  await page.click('#demo');
+  await show('#queue');
+  await noChinese();
+  await capture(page,'en-review');
+  const story=page.locator('#articles article').first();
+  await story.getByRole('button',{name:'Edit',exact:true}).click();
+  const text='保存修订 <private> & English';
+  await story.getByLabel('Headline').fill(text);
+  await page.click('#uiLanguage');
+  assert.equal(await story.getByLabel('标题').inputValue(),text);
+  assert.ok(await page.isDisabled('#approve'));
+  await page.click('#uiLanguage');
+  assert.equal(await story.getByLabel('Headline').inputValue(),text);
+  assert.ok(await page.isHidden('#proofLink'));
+  await story.getByLabel('Headline').fill('An evening walk at low tide');
+  await page.click('#save');
+  await show('#approve:enabled');
+  await page.click('#approve');
+  await show('#sheet[open]');
+  assert.equal(await page.textContent('#yes'),'Archive locally');
+  await noChinese();
+  await page.click('#yes');
+  await show('#result h2');
+  await page.getByRole('button',{name:'Verify local site'}).click();
+  await page.locator('#progress',{hasText:'Verified'}).waitFor();
+  await page.click('[data-page=history]');
+  await page.click('#reading > summary');
+  const note=page.locator('#readingResults details').first();
+  await note.locator('summary').click();
+  await note.getByRole('textbox').fill('Private note stays here');
+  await page.click('#uiLanguage');
+  assert.equal(await note.getByRole('textbox').inputValue(),'Private note stays here');
+  await page.click('#uiLanguage');
+  await note.getByText('Save note').click();
+  await page.locator('#message',{hasText:'Saved locally'}).waitFor();
+  await noChinese();
+  const site=await save(page,'a[download][href$="site.zip"]',home);
+  execFileSync('python3',['-B','-c',[
+    'import sys, zipfile',
+    'with zipfile.ZipFile(sys.argv[1]) as z:',
+    '    assert \'lang="en"\' in z.read("index.html").decode()',
+    '    assert not any(b"Private note stays here" in z.read(n) for n in z.namelist())'
+  ].join('\n'),site],run);
+  await page.click('#resetDemo');
+  await page.click('#yes');
+  await show('#welcome');
+  await page.goto(url);
+  await show('#welcome');
+  assert.equal(await page.getAttribute('html','lang'),'en');
+  await page.click('#goImport');
+  await page.fill('#package','bad');
+  await page.click('#examine');
+  assert.match(await page.textContent('#setupError'),/JSON/);
+  const en=JSON.parse(fs.readFileSync(path.join(root,'examples','press-en.json'),'utf8'));
+  const profile={
+    paper:en.paper,interests:'New ideas for public spaces',rules:'Check sources and merge duplicates',
+    sources:en.issue.articles.map(a=>({name:a.source,url:a.sourceUrl,section:a.section,format:'manual'})),
+    mode:'agent',schedule:'daily',time:'00:00',maxItems:10
+  };
+  delete profile.paper.language;
+  await page.fill('#package',JSON.stringify(profile));
+  await page.click('#examine');
+  await show('#approval');
+  assert.equal(await page.inputValue('#paperLanguage'),'zh-CN');
+  await page.selectOption('#paperLanguage','en');
+  assert.equal(JSON.parse(await page.inputValue('#package')).paper.language,'en');
+  await page.check('#webMode');
+  await page.fill('#owner','synthetic-editor');
+  await page.click('#uiLanguage');
+  await page.click('#uiLanguage');
+  assert.equal(await page.inputValue('#owner'),'synthetic-editor');
+  assert.equal(await page.inputValue('#paperLanguage'),'en');
+  await noChinese();
+  await capture(page,'en-site');
+  await page.click('#store');
+  await show('#sheet[open]');
+  assert.equal(await page.textContent('#yes'),'Connect and allow access');
+  await page.click('#no');
+  await page.check('#localMode');
+  await page.click('#store');
+  await show('#agent');
+  await noChinese();
+  await page.click('[data-page=settings]');
+  await noChinese();
+  await capture(page,'en-settings');
+  await page.click('#newBrief');
+  await page.fill('#brief','Update the schedule');
+  assert.match(await page.inputValue('#prompt'),/current settings/);
+  assert.match(await page.inputValue('#prompt'),/paper.language to en/);
+  await page.click('[data-page=today]');
+  await page.click('#agent > summary');
+  assert.doesNotMatch(await page.inputValue('#delegation'),/[\u3400-\u9fff]/);
+  assert.doesNotMatch(await page.inputValue('#dailyPrompt'),/[\u3400-\u9fff]/);
+  const state=await localState(page);
+  const reply={issue:{date:state.today,articles:en.issue.articles.map(a=>({...a,date:state.today}))},
+    coverage:profile.sources.map(()=>'checked')};
+  await page.fill('#submission',JSON.stringify(reply));
+  await page.click('#submit');
+  await show('#queue');
+  await noChinese();
+  await preview(page,reply.issue.articles[0].title);
+  await page.click('#revision summary');
+  await page.fill('#feedback','Please check where the source mentions the location.');
+  await page.click('#request');
+  await show('#waiting');
+  await noChinese();
+  await page.click('#cancelRequest');
+  await show('#approve:enabled');
+  // Only browser-side synthetic responses enter the public confirmation state.
+  const pending={...(await localState(page)),target:'synthetic-editor/curiosity-press'};
+  await page.route('**/api/state',route=>route.fulfill({json:pending}));
+  await page.reload();
+  await show('#queue');
+  await page.click('#approve');
+  await show('#sheet[open]');
+  assert.equal(await page.textContent('#yes'),'Publish publicly');
+  assert.match(await page.textContent('#detail'),/synthetic-editor\/curiosity-press/);
+  await noChinese();
+  await capture(page,'en-confirm');
+  await page.click('#no');
+}
 (async()=>{
   const browser=await chromium.launch({...(process.env.PRESS_CHROME?{channel:'chrome'}:{}),env,
     args:['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
   try{
     console.log('Browser',browser.version());
-    for(const w of [1280,390,320]){
-      const home=path.join(scratch,'test-'+w);
+    for(const mode of ['en','zh-CN'])for(const w of [1280,390,320]){
+      const home=path.join(scratch,'test-'+mode+'-'+w);
       await withService(home,async url=>{
         const context=await browser.newContext({viewport:{width:w,height:w>480?900:844},acceptDownloads:true,serviceWorkers:'block'});
         const errors=[];
@@ -383,14 +529,18 @@ async function handoff(page,home){
         });
         const page=await context.newPage();
         page.setDefaultTimeout(6000);context.setDefaultTimeout(6000);
-        await page.goto(url);
-        await page.locator('#welcome').waitFor();
-        await demo(page,home);
-        await handoff(page,home);
+        if(mode==='en'){
+          await english(page,home,url);
+        }else{
+          await page.goto(url);
+          await page.locator('#welcome').waitFor();
+          await demo(page,home);
+          await handoff(page,home);
+        }
         await context.close();
         assert.deepEqual(errors,[]);
       });
-      console.log('PASS',w+'px · review, preview, verification, private notes, archive search, downloads, reset and Agent round trip');
+      console.log('PASS',mode,w+'px · review, preview, verification, private notes, archive search, downloads, reset and Agent round trip');
     }
   }finally{await browser.close()}
 })().catch(e=>{

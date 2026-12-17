@@ -10,6 +10,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .config import public_url
+from .messages import english
+from .i18n import LANGUAGES
 from .curate import text_key, url_key
 from .press import from_packet, read
 from .sources import _day
@@ -211,14 +213,14 @@ def _review(packet, history, add, stats):
         if why in reasons:
             add("repeated_reason", index)
         reasons.add(why)
-        if row["summary"].startswith("订阅摘录 · "):
+        if row["summary"].startswith(("订阅摘录 · ", "Feed excerpt · ")):
             add("excerpt_only", index)
     stats["sourceHosts"] = len(domains)
     if len(articles) >= 4 and max(domains.values(), default=0) >= 0.75 * len(articles):
         add("source_concentration")
 
 
-def audit(packet, history=None, *, checklist=False):
+def audit(packet, history=None, *, checklist=False, lang=None):
     findings, stats = [], {}
 
     def add(code, index=None, field=None, *, error=False):
@@ -242,6 +244,13 @@ def audit(packet, history=None, *, checklist=False):
                   limits="仅作离线检查。未访问原文，未核实事实、作者、链接可用性、授权或来源覆盖完整性。")
     if checklist:
         result["checklist"] = _CHECKLIST
+    paper = packet.get("paper") if isinstance(packet, dict) else None
+    if lang == "en" or (lang is None and isinstance(paper, dict) and paper.get("language") == "en"):
+        for finding in findings:
+            finding["hint"] = english(finding["hint"])
+        result["limits"] = english(result["limits"])
+        if checklist:
+            result["checklist"] = [english(item) for item in result["checklist"]]
     return result
 
 
@@ -249,6 +258,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--history", type=Path)
+    parser.add_argument("--lang", choices=LANGUAGES)
     parser.add_argument("--strict", action="store_true")
     parser.add_argument("--checklist", action="store_true")
     args = parser.parse_args(argv)
@@ -256,7 +266,7 @@ def main(argv=None):
         packet = read(args.input)
     except (OSError, ValueError, RecursionError):
         packet = None
-    report = audit(packet, args.history, checklist=args.checklist)
+    report = audit(packet, args.history, checklist=args.checklist, lang=args.lang)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return int(bool(report["errors"] or args.strict and report["warnings"]))
 

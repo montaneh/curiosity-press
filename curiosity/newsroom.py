@@ -13,6 +13,8 @@ import webbrowser
 from zipfile import BadZipFile, ZipFile
 
 from . import press
+from .messages import english, localize_state
+from .i18n import LANGUAGES
 from .assignment import assignment
 from .room import Problem, Room, ROOT, pack, require
 
@@ -57,6 +59,8 @@ class ReaderDesk(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def send_json(self, value, code=200):
+        if self.headers.get("Accept-Language", "").lower().startswith("en"):
+            value = localize_state(value)
         self.respond(pack(value).encode(), code=code)
 
     def permitted(self):
@@ -72,6 +76,8 @@ class ReaderDesk(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.permitted():
             return self.send_json({"error": "请使用本机编辑部启动时提供的地址。"}, 403)
+        if self.path in ("/?lang=en", "/?lang=zh-CN"):
+            self.path = "/"
         room = self.server.room
         try:
             if self.path == "/":
@@ -125,7 +131,8 @@ def server(room, port=0):
     return http
 
 
-def serve(room, port, launch):
+def serve(room, port, launch, lang=None):
+    translate = english if lang == "en" else str
     room.load()
     stop = threading.Event()
 
@@ -134,12 +141,14 @@ def serve(room, port, launch):
             try:
                 room.tick()
             except ERRORS as exc:
-                print("本机备稿检查暂停。"+message(exc), file=sys.stderr, flush=True)
+                print(translate("本机备稿检查暂停。"), translate(message(exc)), file=sys.stderr, flush=True)
             stop.wait(30)
 
     with server(room, port) as http:
         url = "http://"+http.host+http.start
-        print("私人编辑部 · 仅本机访问，请勿分享启动链接。按 Ctrl+C 关闭。", url, sep="\n", flush=True)
+        if lang:
+            url += "?lang=" + lang
+        print(translate("私人编辑部 · 仅本机访问，请勿分享启动链接。按 Ctrl+C 关闭。"), url, sep="\n", flush=True)
         threading.Thread(target=scheduler, daemon=True).start()
         if launch:
             webbrowser.open(url)
@@ -156,6 +165,7 @@ def main(argv=None):
     parser.add_argument("--home", type=Path, default=Path.home() / ".curiosity-press" / "room")
     parser.add_argument("--github", default="", metavar="OWNER/curiosity-press")
     parser.add_argument("--open", action="store_true")
+    parser.add_argument("--lang", choices=LANGUAGES, help="Language of the local interface and status messages")
     parser.add_argument("--port", type=int, default=0)
     commands = parser.add_subparsers(dest="action")
     for action in ("serve", "brief", "status"):
@@ -169,7 +179,7 @@ def main(argv=None):
     try:
         room = Room(args.home, args.github)
         if args.action in (None, "serve"):
-            serve(room, args.port, args.open)
+            serve(room, args.port, args.open, args.lang)
             return 0
         if args.action == "restore":
             require(not args.file.is_symlink() and args.file.stat().st_size <= 128*1024*1024,
@@ -189,10 +199,12 @@ def main(argv=None):
         output = assignment(room)
         if args.action != "brief":
             output.pop("prompt", None)
+        if args.lang == "en":
+            output = localize_state(output)
         print(pack(output))
         return 0
     except ERRORS as exc:
-        print(message(exc), file=sys.stderr)
+        print(english(message(exc)) if args.lang == "en" else message(exc), file=sys.stderr)
         return 1
 
 

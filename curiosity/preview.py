@@ -36,7 +36,8 @@ class Editor(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self._local():
             return self.send_error(403)
-        if self.path in {"/", "/desk.html"}:
+        if self.path in {root + suffix for root in ("/", "/desk.html")
+                        for suffix in ("", "?lang=en", "?lang=zh-CN")}:
             return self._send(DESK.read_bytes(), "text/html; charset=utf-8")
         prefix, files = getattr(self.server, "preview", ("", {}))
         key = self.path.removeprefix(prefix)

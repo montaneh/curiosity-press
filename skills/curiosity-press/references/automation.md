@@ -1,5 +1,9 @@
 # Optional feed automation
 
+For English drafting add `"language": "en"` at the top level of `automation.json` and use `"language": "en"` inside the separate publication settings in `paper.json`. Both default to `zh-CN`. Excerpt mode preserves the source text. These settings never enable a schedule.
+
+> Turn [my interests, sources and schedule] into a public-safe Curiosity Press feed configuration. Check the links and publication dates in the public RSS or Atom feeds linked by each publisher. Include only accessible, authorized feeds you actually verified. List gaps separately. Assign each feed a section and use keywords in the source language only when needed. Leave personal details and credentials out of the configuration.
+
 Use this prompt when a user asks to convert a source list or personal brief into `automation.json`. A manual issue needs only `press.json`.
 
 > 请把「[我的兴趣、来源及出刊要求]」整理为 Curiosity Press 的自动出刊配置。先逐项区分网站、订阅地址和未提供网址的名称。找到站方明确链接的公开 RSS 2.0 或 Atom XML，实际读取并检查格式、条目日期、原文链接及摘要。只收录经过核实、允许使用且不需登录的订阅。无法联网时请列出待核实项，不把猜测的网址写入配置。

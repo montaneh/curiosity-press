@@ -2,6 +2,7 @@
 from html import escape
 from urllib.parse import urlsplit
 
+from .i18n import Copy
 from .config import _shape, _text, public_url
 
 
@@ -22,7 +23,8 @@ def validate_features(row):
     return row
 
 
-def features(row, single):
+def features(row, single, t=None):
+    t = t or Copy("zh-CN")
     validate_features(row)
     html = ""
     if "image" in row:
@@ -30,7 +32,7 @@ def features(row, single):
         html += (f'<figure class="plate"><img src="{pic["url"]}" alt="{pic["alt"]}" '
                  'loading="lazy" decoding="async" referrerpolicy="no-referrer">'
                  f'<figcaption>{pic["credit"]} · {pic["license"]} · '
-                 f'<a href="{pic["page"]}" rel="noreferrer noopener">图片出处 ↗</a>'
+                 f'<a href="{pic["page"]}" rel="noreferrer noopener">{t("图片出处", "Image credit")} ↗</a>'
                  '</figcaption></figure>')
     if "note" in row:
         note = row["note"]

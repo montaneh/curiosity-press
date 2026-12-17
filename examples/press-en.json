@@ -1,0 +1,53 @@
+{
+  "paper": {
+    "name": "The Tidal Observer",
+    "language": "en",
+    "byline": "Island Desk",
+    "description": "Field notes from a city by the sea.",
+    "baseUrl": "https://press.example.org/coast/",
+    "style": "paper",
+    "accent": "#08675d",
+    "theme": "folio",
+    "modules": ["spotlight", "reading-list"],
+    "support": null
+  },
+  "issue": {
+    "date": "2026-12-16",
+    "articles": [
+      {
+        "title": "What the tide left on the steps",
+        "date": "2026-12-16",
+        "source": "Intertidal Notes",
+        "sourceUrl": "https://station.example.org/",
+        "url": "https://station.example.org/steps",
+        "section": "Coastal life",
+        "summary": "On the seventh step of the sea wall, moss grew two joints farther on the shady side. For a week, observers traced the green edge at low tide. After a day of rain, the wet marks climbed three steps higher.",
+        "whyRead": "Line up the sketches by the cracks in the stone. The green edge and the waterline tell different stories about the same wall.",
+        "note": {
+          "title": "Field notes · Rain or tide?",
+          "text": "Photograph two steps at a similar height, one shaded and one sunny. Use the same crack as a reference point and take the pictures at the same interval after low tide.\n\nLog the previous day’s rain too. Even at the same tide height, shade and the stone itself can change where moss grows. A week of observations gives us a question to test."
+        }
+      },
+      {
+        "title": "The pier changed direction",
+        "date": "2026-12-15",
+        "source": "Corner Cartography",
+        "sourceUrl": "https://studio.example.org/",
+        "url": "https://studio.example.org/planks",
+        "section": "City design",
+        "summary": "The new boards run across the pier. After the first rain, small pools formed at their ends where a continuous line of water once followed the rail.",
+        "whyRead": "The old nail holes in both pictures make it possible to check whether the camera angle also changed."
+      },
+      {
+        "title": "Forty seconds before the last ferry docks",
+        "date": "2026-12-16",
+        "source": "Sound Map",
+        "sourceUrl": "https://sound.example.net/",
+        "url": "https://sound.example.net/ferry",
+        "section": "Sound archive",
+        "summary": "A rope rubs against a ring on the pontoon. Chairs scrape the waiting room floor. Only then does the loudspeaker announce the ferry.",
+        "whyRead": "Put the two sound tracks side by side and you can hear a queue forming long before you can see it on a plan of the terminal."
+      }
+    ]
+  }
+}

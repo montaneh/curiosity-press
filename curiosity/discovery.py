@@ -34,6 +34,9 @@ def discovery_files(cfg, pages, entries):
     _node(ET.SubElement(atom, "author"), "name", brand["byline"])
     ET.SubElement(atom, "link", rel="self", href=base + "atom.xml")
     ET.SubElement(atom, "link", rel="alternate", href=base)
+    if cfg.get("language") == "en":
+        _node(channel, "language", "en")
+        atom.set("{http://www.w3.org/XML/1998/namespace}lang", "en")
     for path, row in entries:
         url = base + path
         item = ET.SubElement(channel, "item")

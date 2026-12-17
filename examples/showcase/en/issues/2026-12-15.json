@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-15",
+  "articles": [
+    {
+      "title": "Two meters west, the wind turns a different page",
+      "date": "2026-12-15",
+      "section": "Urban Design",
+      "source": "Street Corner Atlas",
+      "sourceUrl": "https://studio.example.org/",
+      "url": "https://studio.example.org/windy-newsstand",
+      "summary": "A newsstand in Qiwan’s arcade moved from the east side of a column to the west. The first stack of papers to catch the wind changed sides, too. The vendor hung strips of old newsprint from all four corners of the rack and mapped the half meter of air above the counter.",
+      "whyRead": "A pedestrian worries about windblown hair. A vendor wants to know which stack needs a paperweight. Who gets to choose the height at which we measure the wind?",
+      "note": {
+        "title": "Map notes · How many layers of wind?",
+        "text": "Imagine printing the vendor’s wind map on a transparent sheet. Make a second one at the height of a pedestrian’s umbrella. Line up the corners. Which way do the arrows point at the same spot?\n\nA day passed between observations. The wind itself may have changed direction. To isolate the column’s role, hang four identical streamers on each side at the same time. Do they all go limp together when the breeze dies?"
+      }
+    },
+    {
+      "title": "Where did the north wind leave the seeds?",
+      "date": "2026-12-15",
+      "section": "Coastal Life",
+      "source": "Intertidal Notes",
+      "sourceUrl": "https://station.example.org/",
+      "url": "https://station.example.org/wrack-line-seeds",
+      "summary": "Two bands of dry grass lie three meters apart on White Shell Beach. After a night of northerly winds, the inland strip held fifteen more winged seeds. The beach patrol kept both counts and sketched a tire track that’s easy to miss in the sand.",
+      "whyRead": "Before you turn the page, look for the shallow groove. It can trap seeds, too. How would you separate its effect from that of the grass?"
+    },
+    {
+      "title": "A window gets fixed and an alley loses a note",
+      "date": "2026-12-15",
+      "section": "Sound Archive",
+      "source": "The Sound Map",
+      "sourceUrl": "https://sound.example.net/",
+      "url": "https://sound.example.net/missing-whistle",
+      "summary": "When a resident of Qiwan’s South Alley sealed a gap in a window frame, a high note vanished from the wind. A recording made during the repair catches the whistle returning twice as the repairer lifts a corner of the tape.",
+      "whyRead": "Save the last line of the log for the end. The whistle used to tell the family when to bring in the washing. One small repair changed their weather forecast."
+    },
+    {
+      "title": "How do you see the wind in a still photo?",
+      "date": "2026-12-15",
+      "section": "Cognition",
+      "source": "Qiwan Cognition Bulletin",
+      "sourceUrl": "https://cognition.example.org/",
+      "url": "https://cognition.example.org/flags-facing-west",
+      "summary": "A preprint describes how 32 people judged which way the wind was blowing in a photo of a square. When a flag and the treetops pointed in opposite directions, 21 answers followed the flag. The cues differed in size, making it hard to attribute the result to the type of object.",
+      "whyRead": "Cover the center of the picture before you answer. Could your most trusted clue be the one the photographer made biggest and easiest to see?",
+      "note": {
+        "title": "Research notes · Try flipping the photograph",
+        "text": "The question asks where the wind comes from. A vote for the left fits the flag, but nobody asked whether the person actually looked at it. Someone who usually picks the option on the left would count, too.\n\nShow another group a mirror image. If people follow the flag, their answers should switch sides. Once we’ve accounted for a preference for one side, we can vary the flag’s size and position. A single photograph tells us little about judgments elsewhere."
+      }
+    },
+    {
+      "title": "A pencil in the wind draws a Qiwan afternoon",
+      "date": "2026-12-15",
+      "section": "Workshop",
+      "source": "Little Bay Maker Journal",
+      "sourceUrl": "https://workshop.example.org/",
+      "url": "https://workshop.example.org/pencil-wind-plotter",
+      "summary": "A group of makers hung a pencil over a roll of paper, fitted it with a light sail and used an old clock movement to pull the paper along. Deep grooves appeared at regular intervals. They persisted with the window shut, so the team followed the paper back to the source.",
+      "whyRead": "A line that looks remarkably like a series of gusts also holds the rhythm of the machine. See what it draws on an idle run before deciding which marks matter."
+    },
+    {
+      "title": "How long can a clarinet hold a note for a kite?",
+      "date": "2026-12-15",
+      "section": "Live Music",
+      "source": "Orange Warehouse Rehearsal Letters",
+      "sourceUrl": "https://stage.example.org/",
+      "url": "https://stage.example.org/kites-score",
+      "summary": "The Orange Warehouse players used three kites over the square as a moving score. Each time the red one cleared the roofline, the clarinet began a long note. On the third pass the wind held. The player took a breath and the percussionist filled the gap with brushes.",
+      "whyRead": "The score says only when the sound begins and ends. That unwritten breath lets us hear how two musicians look after each other on the fly."
+    },
+    {
+      "title": "A portrait of the wind in “The Other Side of the Laundry”",
+      "date": "2026-12-15",
+      "section": "Books & Film",
+      "source": "The Darkroom Shelf",
+      "sourceUrl": "https://photo.example.org/",
+      "url": "https://photo.example.org/album-of-laundry",
+      "summary": "One clothesline fills twenty-four spreads of this photo book. On each left page a sheet billows in the wind. On the right is a close-up of a sliver of cloth. By the final page you realize you’ve been following a hand-sewn patch all along.",
+      "whyRead": "Leaf backward the second time. Once you spot the patch, those white sails and mountain peaks become different poses of the very same sheet."
+    },
+    {
+      "title": "Can you get a cup of tea across town in less wind?",
+      "date": "2026-12-15",
+      "section": "Things to Try",
+      "source": "Qiwan Neighbors",
+      "sourceUrl": "https://neighbours.example.org/",
+      "url": "https://neighbours.example.org/sheltered-tea-route",
+      "summary": "Two Qiwan neighbors tried routes to the community tea table. The square takes six minutes. The arcade adds three, with four places to put down a cup and fix a scarf. The new walking card lists stopping places below the travel time.",
+      "whyRead": "Give a navigation app a way to show places to pause and someone carrying flowers, a child or a hot drink might pick a very different shortcut.",
+      "note": {
+        "title": "A weekend walk · Make your own map key",
+        "text": "Arrange to meet a friend at the same destination and each choose one thing to look for. You might count flat places to set something down. Your friend might mark stretches where you can walk side by side and talk without stepping aside for traffic. Walk once each, then swap sketches.\n\nIf the two maps barely overlap, swap tasks for the next walk. The trip still takes the same few minutes. Between you, you may have made a neighborhood guide more useful than a single fastest route."
+      }
+    }
+  ]
+}

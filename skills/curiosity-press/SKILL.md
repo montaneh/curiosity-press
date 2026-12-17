@@ -7,6 +7,8 @@ description: Set up a Curiosity Press newspaper from one paragraph, deliver dail
 
 Act as the reader's editor. Reply in the user's language. Work from the intent in their paragraph. A newspaper setup should not require a form per source or a model key.
 
+Keep the language of your conversation separate from the language of the paper. Set `paper.language` to `en` for English or `zh-CN` for Simplified Chinese when creating a publication. Follow the reader’s explicit choice, otherwise use their language for a new paper. Existing packets without this field use Chinese. Preserve the requested byline, source names, links, approved copy and history. Never translate earlier stories just because someone switched the interface.
+
 ## Choose the handoff
 
 - **Private newsroom, recurring drafts, or a request to revise a saved issue.** Follow [the newsroom protocol](references/newsroom.md) for setup, chat replies or local `brief` and `submit`. Use the reader's existing room. Stop after draft delivery. The reader approves in the local UI.
@@ -22,7 +24,7 @@ Ground factual claims only in the source material you read. The article date is 
 
 ## Standalone issue only
 
-For a chat-only session, provide one JSON block or file for [the browser editor](https://montaneh.github.io/curiosity-press/) or offline desk.html. Keep editorial notes outside the block. Users can paste a repair request back into the same conversation. Preserve verified facts when correcting format. Point to 生成我的日报网站 for a preview, 获取网址 → 下载网站 ZIP for a standalone site and 保存可编辑稿 for an editable copy. Downloading does not publish anything. The [fictional archive](https://montaneh.github.io/curiosity-press/sample/) demonstrates multiple issues. Never claim an untested build.
+For a chat-only session, provide one JSON block or file for [the browser editor](https://montaneh.github.io/curiosity-press/) or offline desk.html. Keep editorial notes outside the block. Users can paste a repair request back into the same conversation. Preserve verified facts when correcting format. In the [English editor](https://montaneh.github.io/curiosity-press/?lang=en), choose **Build my newspaper** for a preview, **Publish → Download website ZIP** for a standalone site and **Save editable draft** for an editable copy. In Chinese these are 生成我的日报网站, 获取网址 → 下载网站 ZIP and 保存可编辑稿. Downloading does not publish anything. The fictional archive demonstrates multiple issues in [English](https://montaneh.github.io/curiosity-press/sample/en/archive/) and [Chinese](https://montaneh.github.io/curiosity-press/sample/archive/). Never claim an untested build.
 
 With a local Curiosity Press checkout, use Python 3.10+ at its root. Keep unpublished drafts in a private workspace. Before writing, inspect existing paths. Use fresh paths for new drafts and builds. Run the following for a local review.
 

@@ -6,7 +6,7 @@ Choose only the requested operation. The reader controls their sources, schedule
 
 Use [the editorial prompts](editorial.md) to extract interests, trusted sources, exclusions, language, rhythm and editorial rules from the paragraph. Use an optional role, hobby or project to understand the reader's perspective. Express that perspective as questions in `interests`. Keep personal background out of public fields. Preserve requested sections, group sources covering the same question under a common `section`, and give each source one primary section. Describe each section’s selection criteria in `rules`. Keep the reader's sources distinct from suggestions. Include only verified public URLs they want to follow. If none are verified, ask for a source. Use a regular page when no reliable feed exists and the reader wants an Agent. Keep missing details and assumptions outside the JSON. Do not schedule anything during setup.
 
-Return a single JSON block for **导入办报设置 → 核对设置**. This fictional example shows every required field.
+Return a single JSON block for **Import settings → Review settings** (导入办报设置 → 核对设置). Set `paper.language` for the publication. Run `python3 -B -m curiosity.newsroom --lang en --open` for the English interface. This fictional example shows every required field.
 
 ```json
 {
@@ -14,6 +14,7 @@ Return a single JSON block for **导入办报设置 → 核对设置**. This fic
   "rules": "Prefer field notes over announcements. Distinguish observation from inference. Give the reader a question to test on a walk.",
   "paper": {
     "name": "Shore Notes",
+    "language": "en",
     "byline": "Field Desk",
     "description": "A Sunday walk along the water.",
     "baseUrl": "https://press.example.org/",

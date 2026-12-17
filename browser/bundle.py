@@ -16,8 +16,11 @@ def bundle(source):
     before, rest = source.split(BEGIN)
     _, after = rest.split(END)
     scripts = [(BROWSER / name).read_text(encoding="utf-8")
-               for name in ("intake.js", "portable.js", "review.js")]
+               for name in ("desk-i18n.js", "intake.js", "portable.js", "review.js")]
     css = (BROWSER / "portable.css").read_text(encoding="utf-8")
+    sample = json.loads((BROWSER.parent / 'examples/press-en.json').read_text(encoding="utf-8"))
+    sample["issue"]["articles"] = sample["issue"]["articles"][:2]
+    scripts.append('const englishSample=' + json.dumps(sample, ensure_ascii=False).replace("<", "\\u003c") + ';')
     result = "\n".join([*scripts, 'const portableCSS=' + json.dumps(css, ensure_ascii=False) + ';'])
     if re.search(r"</?script\b", result, re.I):
         raise ValueError("Browser modules must not contain literal script tags")

@@ -3,6 +3,14 @@
 **Bring your own AI. Create your own curiosity daily.**<br>
 带上你自己的 AI，创建一份属于你的好奇心日报。
 
+[**English**](#english) · [**简体中文**](#简体中文)　|　[Read the English paper](https://montaneh.github.io/curiosity-press/sample/en/) · [Open the English editor](https://montaneh.github.io/curiosity-press/?lang=en) · [Set up daily publishing](#private-newsroom)
+
+Choose your sources and tell your AI what you want to follow. Review each draft, then publish it to your own website. Every issue stays in your archive.
+
+选好来源，告诉 AI 你想持续关注什么。每天审稿确认后，自己的日报网站就会更新，往期一直保留。
+
+## 简体中文
+
 [**翻开《潮汐观察报》→**](https://montaneh.github.io/curiosity-press/sample/)　[创建我的日报网站 →](#私人编辑部)　[每天怎样审稿发布？](#怎样发布日报网站)
 
 **你的日报网站可以长这样。** 《潮汐观察报》这一期从 **19 个来源** 选出 **40 篇**，分成 **8 个栏目**。点图进站，看看一座虚构的海港城市怎样度过一天。
@@ -17,6 +25,8 @@
 **先挑一篇读。** [三座阳台，怎样合奏一首曲子？](https://montaneh.github.io/curiosity-press/sample/articles/5bcd1a996a33f1fb0f81/) · [《一扇窗的航程》里，谁把海挪走了？](https://montaneh.github.io/curiosity-press/sample/articles/70a934dfefc0a9117b66/) · [把一天的树荫，折进一把纸扇](https://montaneh.github.io/curiosity-press/sample/articles/50d608e60011229a4d48/)
 
 在「本期焦点」点栏目名，展开这一栏的 5 个标题。每篇都有推荐理由和原文入口，15 篇还附有阅读笔记。样报中的城市、作品、研究和来源均为虚构，9 幅插图为本项目原创。
+
+这份样报用随项目提供的稿件离线排版。私人编辑部可设置 1–12 个来源，AI 助手模式每期最多 100 篇，订阅摘录或订阅加模型模式每期最多 25 篇。
 
 <details>
 <summary>展开看一篇完整的研究选读，编辑怎样解读数字、指出局限？</summary>
@@ -72,11 +82,15 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 
 ![首次设置兴趣、绑定网站、授权定时备稿。每天 AI 送稿，由你审核确认，同一个网址更新并保留往期。](docs/daily-workflow.svg)
 
+**可以用中文审稿，办一份英文报。** 私人编辑部和[网页编辑台](https://montaneh.github.io/curiosity-press/?lang=zh-CN)右上角可切换界面语言。「报纸语言」单独决定备稿要求、读者网站的导航和订阅语言。切换界面保留你的设置和稿件。已有文章不会自动翻译。中英样报各自备有完整稿件，可在同一篇文章来回切换。
+
 ### 第一次，设置自己的日报
 
 **1　用一段话告诉 AI，你想读什么**
 
-[下载项目](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip)并解压。电脑需要 Python 3.10 或更高版本。Mac 双击 `Start.command`，Windows 双击 `Start.bat`，打开本机编辑部。[其他启动方式](docs/NEWSROOM.md)
+[下载项目](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip)并解压。电脑需要 Python 3.10 或更高版本。Mac 双击 `Start.command`，Windows 双击 `Start.bat`，打开本机编辑部。也可在解压目录运行 `python3 -B -m curiosity.newsroom --open`。[英文教程](docs/NEWSROOM.md)
+
+如选了「一键试用虚构编辑部」，练习后先点「退出并清空示范」，再创建自己的报纸。
 
 > 我是一名社区规划师，想办一份《潮汐观察报》。我关心人们如何感知一座城市，也喜欢音乐和摄影书。每天早上 8:30，从我给的研究简报、观鸟站周报、设计师日志、书店通讯和港口录音里选稿。分声音档案、认知研究、书与影像、海岸生态、城市设计、音乐现场、工具实验、生活提案八栏。每天最多 40 篇，有价值才收。合并转载，每篇附原文和推荐理由，研究稿写清证据和局限。只准备待审稿，由我决定是否发布。
 
@@ -141,19 +155,19 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 
 只想试做一期，可以用浏览器和普通 AI 聊天窗口。此方式每期需要自己上传，同址更新会替换上期。已经绑定私人编辑部的用户请直接在编辑部确认发布。
 
-[打开编辑台](https://montaneh.github.io/curiosity-press/)，点「用示例改一改」，把这段话换成你的想法。可以把常看的网址一起贴进去，不用逐个填表。
+[打开编辑台](https://montaneh.github.io/curiosity-press/?lang=zh-CN)，点「用示例改一改」，把这段话换成你的想法。可以把常看的网址一起贴进去，不用逐个填表。
 
 > 我是一名景观设计师，对海岸生态感兴趣。日报叫《城市与海》，分城市设计、海岸生态两栏。从我给的观鸟站周报和设计师日志里选稿，每天最多 5 篇。合并转载，保留原文，告诉我到现场可以观察什么。
 
 写「日报叫《城市与海》」会立即换报头。点 **纸色、薄荷、夜读** 换配色，再点 **试看版面**。这时用的是虚构样稿。
 
-[![在编辑台写一段话，立即试看自己的刊名与配色](docs/desk.jpg)](https://montaneh.github.io/curiosity-press/)
+[![在编辑台写一段话，立即试看自己的刊名与配色](docs/desk.jpg)](https://montaneh.github.io/curiosity-press/?lang=zh-CN)
 
 点「复制要求，发给我的 AI」，到自己的 AI 对话里粘贴并发送。若它打不开指定来源，就提供有权使用的原文、日期和链接。把完整回答粘回编辑台，点 **生成我的日报网站**。
 
 ### 手动发布单期网站
 
-已经存过稿件？在[编辑台](https://montaneh.github.io/curiosity-press/)点「打开稿件」，选中 `press.json`，再点「预览网站」。
+已经存过稿件？在[编辑台](https://montaneh.github.io/curiosity-press/?lang=zh-CN)点「打开稿件」，选中 `press.json`，再点「预览网站」。
 
 在预览窗口点左上角的「审稿和修改」，核对原文、署名和授权。定稿后重新预览，点右上角的 **获取网址 →**。
 
@@ -180,8 +194,8 @@ Curiosity Press 希望把选择信息的主动权交还给每一个人。
 |---|---|---|
 | 能操作文件并定时运行的 AI Agent | 按日或每周日读取委托，核对指定网页或订阅，送回待审稿和逐源检查记录 | 由你在 Agent 中授权任务。修订需要助手再次读取委托 |
 | 公开 RSS 或 Atom | 启用本机自动备稿，按日期、关键词和往期链接筛选 | 保持服务运行。摘录模式不需要 AI，也不会理解自由文本规则 |
-| 公开订阅和兼容的模型接口 | 按兴趣和编辑标准选稿，写摘要和推荐理由 | 需要自备接口，可能产生费用。模型只看到订阅提供的材料 |
-| 只有普通聊天窗口 | 可完成首次设置，也可[打开网页编辑台试做一期](https://montaneh.github.io/curiosity-press/) | 聊天窗口无法自行定时读写本机，需要手动交接稿件。[单期指南](START-HERE.md) |
+| 公开订阅和兼容的模型接口 | 按兴趣和编辑标准选稿，写摘要和推荐理由 | 接口可能收费。模型会收到兴趣、规则、篇数上限及最多 32 条候选的栏目、来源、标题、日期和摘要 |
+| 只有普通聊天窗口 | 可完成首次设置，也可[打开网页编辑台试做一期](https://montaneh.github.io/curiosity-press/?lang=zh-CN) | 聊天窗口无法自行定时读写本机，需要手动交接稿件。[单期指南](START-HERE.md) |
 
 联网和定时备稿默认关闭。没有合适的新稿就不出刊。私人编辑部的定时任务只准备草稿。旧版[无人值守出刊流程](docs/AUTOMATION.md)单独提供，不要给同一份报纸同时启用。
 
@@ -230,7 +244,7 @@ python3 -B showcase.py --base-url https://press.example.org/ --output out-showca
 python3 -B -m curiosity.press build --input examples/press.json --output out
 ```
 
-打开 `out/index.html`。换成自己的稿件时，使用一个新目录。多期存档、切换 AI 和兼容的旧版选稿流程见[架构说明](docs/ARCHITECTURE.md)。
+打开 `out/index.html`。换成自己的稿件时，使用一个新目录。英文短样见 [press-en.json](examples/press-en.json)。`paper.language` 选 `en` 或 `zh-CN`，旧稿未填写时沿用中文。多期存档、切换 AI 和兼容的旧版选稿流程见[架构说明](docs/ARCHITECTURE.md)。
 
 ### 多期网站里有什么
 
@@ -247,3 +261,237 @@ python3 -B -m curiosity.press build --input examples/press.json --output out
 [MIT 许可](LICENSE)允许修改、再分发和商用，保留规定的版权及许可声明。可以在自己的站点添加赞助或订阅链接，独立选择托管服务和经营方式。项目不提供收款、付费墙或收益保证。公开站点的内容可被任何人阅读。商业站请选择允许相应用途的主机，参阅 [GitHub Pages 限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) 和 [材料授权说明](NOTICE.md)。
 
 </details>
+
+---
+
+## English
+
+[**Read The Tidal Observer →**](https://montaneh.github.io/curiosity-press/sample/en/) · [Start my newspaper](#private-newsroom) · [How do I publish each day?](#daily-review-and-publication) · [简体中文](#简体中文)
+
+**Here’s what readers see.** Spend a day in the fictional port of Qiwan with **40 stories in 8 sections from 19 sources**. Start at the pier, forty seconds before the last ferry docks.
+
+<a href="https://montaneh.github.io/curiosity-press/sample/en/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/en-phone.jpg">
+    <img src="docs/en-folio.jpg" alt="The Tidal Observer front page, with a ferry illustration and eight sections covering sound, cognition, books and film, coastal life, urban design, live music, workshops and things to try.">
+  </picture>
+</a>
+
+**Pick a story.** [How do three balconies play a piece together?](https://montaneh.github.io/curiosity-press/sample/en/articles/8c6fd85c2f7d171bc430/) · [Who moved the sea in “A Window’s Voyage”?](https://montaneh.github.io/curiosity-press/sample/en/articles/d52aa38bdfd17f8a9cf0/) · [Fold a day’s shade into a paper fan](https://montaneh.github.io/curiosity-press/sample/en/articles/e669cc3be8393df54300/)
+
+Open a section in the **Section guide** to see all five headlines. Every story links to its original and explains why it’s worth reading. This issue includes 15 reading notes and 9 original illustrations. The city, works, studies and sources are fictional.
+
+The sample is built offline from the included stories. The private newsroom accepts 1–12 source entries, with up to 100 stories per issue from an agent or up to 25 in either feed mode.
+
+<details>
+<summary>Read a research note and see how the editor questions the numbers</summary>
+
+Of 24 people, eight remembered the order of the shops when they saw the whole street. Fifteen got it right after pausing to guess. How much of the difference can we attribute to guessing?
+
+[![Do gaps help us remember a street? The article includes the result, an illustration, a note on the study design, the original source and the editor’s recommendation.](docs/en-reading.jpg)](https://montaneh.github.io/curiosity-press/sample/en/articles/6636282d687e11ba03d9/)
+
+[Read the story](https://montaneh.github.io/curiosity-press/sample/en/articles/6636282d687e11ba03d9/) · [Compare the fictional study notes](https://montaneh.github.io/curiosity-press/sample/en/sources/cognition/gap-map/)
+
+</details>
+
+**Make it yours with your own interests, sources, masthead and colors.** [Mobile view](docs/en-phone.jpg) · [Browse 59 stories across four editions](https://montaneh.github.io/curiosity-press/sample/en/archive/) · [Try the editor](https://montaneh.github.io/curiosity-press/?lang=en)
+
+### You get to decide what you see of the world each day.
+
+Every day brings a flood of information. We rarely get a say in why a particular story reaches us.
+
+Platforms use our past behavior to predict what we’ll click next. Yet the idea we need might come from a field we’ve never explored, a person we’ve never followed or a question that only occurred to us this morning.
+
+Curiosity Press puts those choices back in your hands.
+
+- **Your curiosity** sets the questions you want to explore.
+- **Your sources** shape where you look for answers.
+- **Your editorial judgment** decides what deserves a closer read.
+- **Your archive** keeps the work and the thinking you’ve built up over time.
+- **Your publishing channel** lets you share your work or run your own publication.
+- **Your choice of AI** can change at any time. You keep your work.
+
+Go straight to sources you trust and rely less on search rankings, recommendations and the race for clicks. Build a daily paper around your life, research and creative work. Keep coming back to three questions.
+
+**What are you curious about right now?**
+
+**What happened in the world today that’s worth knowing?**
+
+**What might give you a new idea?**
+
+**Your curiosity. Your sources. Your daily newspaper.** You choose what to read. Let it inspire you.
+
+### Private newsroom
+
+**Set up once. Review and approve each new edition.** Your readers bookmark one address. You can leave the daily ZIP downloads and uploads behind.
+
+![Set up your brief, site and schedule once. Your AI drafts each issue, you approve it, and the same website keeps past editions available.](docs/en-daily-workflow.svg)
+
+**Choose the interface and the newspaper language separately.** You can review in English and publish in Chinese. **Newspaper language** controls drafting instructions, reader navigation and feed language. Switching the interface keeps your work intact. Existing articles keep their original wording. The sample has two complete sets of stories so you can switch languages on the same page.
+
+#### Set up your paper once
+
+**1　Tell your AI what you want to read.**
+
+[Download the project](https://github.com/montaneh/curiosity-press/archive/refs/heads/main.zip) and unzip it. Install Python 3.10 or later. Double-click `Start-English.command` on macOS or `Start-English.bat` on Windows. On Linux, or to start from a terminal, run this in the project folder.
+
+```sh
+python3 -B -m curiosity.newsroom --lang en --open
+```
+
+Choose **Try the demo** to practice offline, then **Clear demo and exit → Clear demo** to leave the fictional workspace. To start your own paper, write a paragraph and include your source links. A little background can help your AI choose useful sections. Your name is optional.
+
+> I’m a community planner who loves music and photography books. Call my paper “The Tidal Observer”. I want to understand how people experience a city. Each morning at 8:30, check the research bulletins, bird observatory reports, designers’ journals, bookstore newsletters and harbor recordings I’ve linked. Write in English. Use eight sections covering sound, cognition, books and film, coastal life, urban design, live music, workshops and things to try. Choose up to 40 stories. Merge duplicates. Link the original and tell me why to read it. Explain the evidence and limits of each study. Leave the draft for me to approve.
+
+Choose **Copy setup prompt** and send it to your AI. Bring the reply back to **Import settings → Review settings**. Check the public byline, sections, source URLs, rules, language and schedule.
+
+**2　Choose “Publish to my website” before the first save.**
+
+Use **Create my fork** to copy the project to your personal GitHub account. Keep the public repository name `curiosity-press`. Enter your username, enable Actions and [set the Pages source to GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). You need Git on your computer and permission to push to your fork.
+
+Select **Check destination → Connect and allow access**. Your first issue still awaits your approval. [Connection guide](docs/NEWSROOM.md#optional-github-pages-setup)
+
+The screenshots use a fictional account and simulated delivery. Connect your own account when you’re ready.
+
+![The newsroom shows where to create a fork, enable Actions, configure Pages and check the proposed reader URL.](docs/en-site.jpg)
+
+**3　Arrange for a draft each morning.**
+
+Open **Settings → Copy scheduling prompt**. Give it to an AI agent that can run Python, read and write local files, check your approved sources and schedule work on this computer. Authorize one recurring task in that product. Check the time and verify that a first draft arrives. **Copying the prompt alone does not start a schedule.**
+
+![Schedule drafts with an agent in Settings, including the button to copy instructions.](docs/en-agent.jpg)
+
+Your computer and agent need to be available at the scheduled time. You can close the newsroom window. A regular chat requires a manual handoff. You can also [use public feeds with or without your model](docs/NEWSROOM.md#get-a-draft) and keep the local service running. Choose one method.
+
+### Daily review and publication
+
+Open **Review**. Check the originals, usage rights and report of sources checked, blocked or skipped. Your AI can compare candidates with earlier issues. Skip publication if there’s nothing reliable. Change the lead, remove a story or ask for a revision.
+
+If you made edits, select **Save changes** first. Then choose **Preview website**. Check the date, version and destination, then choose **Approve and publish → Publish publicly**. Until you confirm, readers keep seeing the previous edition.
+
+![Review the lead story, original source, reading notes and release destination before choosing Approve and publish.](docs/en-review.jpg)
+
+<details>
+<summary>Check the version and destination in the last confirmation</summary>
+
+![The confirmation shows the fictional public fork, date, story count, version and the Publish publicly button.](docs/en-confirm.jpg)
+
+</details>
+
+**One approval updates your existing site and archives the issue.** Keep the service running until the release is **Verified**, then open the **Reader URL**. Share it once. Each new issue goes to the same address. [Review and delivery guide](docs/NEWSROOM.md#review-and-sign-off)
+
+![Simulated verification of the website and feeds with a Reader URL and a link to Actions.](docs/en-verified.jpg)
+
+**Where did yesterday’s paper go?** Readers can open **Search & saved** and select a date. Search for “Cognition” to find seven stories across three editions. Use **Archive** in your local newsroom for private reading notes.
+
+[![Four editions and 59 stories in the searchable archive of The Tidal Observer.](docs/en-archive.jpg)](https://montaneh.github.io/curiosity-press/sample/en/archive/)
+
+<details>
+<summary>Already chose “Keep it local” or want to change your interests?</summary>
+
+You can connect a website only before your first save. [Create a separate newsroom](docs/NEWSROOM.md) to change the destination. Older local issues and sites on other hosts stay where they are. For a connected newsroom, leave `PRESS_AUTO` off and avoid uploading issues manually to the same fork.
+
+To change your paper, choose **Settings → Describe a change**. Try “Add an accessibility section. Only include first-hand case studies. Keep everything else.” Check the updated settings before saving. Your archive and private notes stay intact. Update your agent’s existing schedule if the time changes. Re-enable local feed drafting after changing settings.
+
+</details>
+
+<details>
+<summary>Want to try one issue in your browser? See the editor and ZIP publishing steps.</summary>
+
+#### Make one issue with an ordinary AI chat
+
+[Open the English editor](https://montaneh.github.io/curiosity-press/?lang=en), choose **Try an example** and replace the paragraph with your own interests and source links.
+
+> I’m a landscape designer interested in coastal ecology. Call my paper “City & Sea”. Choose up to five stories from the bird observatory and design journals I’ve linked. Use two sections, Urban Design and Coastal Life. Merge duplicate reports, link the original and give me something I can look for on a walk.
+
+Try **Paper**, **Mint** or **Night**, then **Preview layout** to see your masthead with fictional stories.
+
+[![The English editor shows a paragraph about coastal ecology alongside a live preview of City & Sea.](docs/en-desk.jpg)](https://montaneh.github.io/curiosity-press/?lang=en)
+
+Choose **Copy prompt for my AI**. Paste the prompt into your usual chat. If it cannot visit your sources, supply dates, links and material you’re allowed to share. Use **Paste an AI reply → Build my newspaper**. You can also load a saved `press.json` with **Open draft → Preview site**.
+
+#### Publish a single issue manually
+
+From the preview choose **Review and edit**. Check originals, credits and rights. Save a copy with **Save editable draft**. Preview again, then choose **Publish** and check the date and story count.
+
+![City & Sea preview with Review and edit at the top left and Publish at the top right.](docs/en-preview.jpg)
+
+![The Publish screen walks through downloading a website ZIP, uploading to your own account and sharing the reader URL.](docs/en-publish.jpg)
+
+1. **Download website ZIP** saves a local file. Keep it zipped.
+2. Sign in to your own [Cloudflare Pages account](https://dash.cloudflare.com/?to=/:account/workers-and-pages). Choose **Create application → Get started → Drag and drop your files**. Name the site and drop the ZIP into the upload area. When ready to go public, choose **Deploy site**. [Direct upload guide](https://developers.cloudflare.com/pages/get-started/direct-upload/#drag-and-drop)
+3. Check the date and lead story at your `.pages.dev` URL and share it with readers. A new single-issue upload at the same URL replaces the previous edition. For an ongoing archive, use the [private newsroom](#private-newsroom).
+
+</details>
+
+<details>
+<summary>Which tools can prepare a draft?</summary>
+
+| What you have | What it can do | What to check |
+|---|---|---|
+| A local agent with file access and scheduling | Check selected pages or feeds daily or on Sundays, then deliver a draft and source report | Authorize the job in your agent. Ask it to check for revisions when needed. |
+| Public RSS or Atom feeds | Filter by date, keywords and past links | Keep the local service running. Excerpt mode uses no model and cannot interpret free-form rules. |
+| Feeds and a compatible model endpoint | Select and summarize stories using your interests and rules | You supply the endpoint and may incur charges. The provider receives your interests, rules, story limit and up to 32 candidates with section, source, title, date and excerpt. |
+| A regular AI chat | Create settings or [try a single issue](START-HERE.md#english) | Transfer drafts by hand. Chat alone cannot schedule local work. |
+
+Network access and scheduling start off. Scheduled newsroom tasks end at review. The separate [unattended feed publisher](skills/curiosity-press/references/automation.md) can publish directly. Keep it off for a paper that requires your approval.
+
+</details>
+
+<details>
+<summary>What stays with me when I change my AI?</summary>
+
+| What you own | What you keep |
+|---|---|
+| My Interests | The questions you want to follow over time |
+| My Sources | Links, sections, keywords and coverage reports |
+| My Editorial Rules | Selection criteria, exclusions, evidence standards, issue size and schedule |
+| My Archive | Searchable editions, private notes and a portable backup |
+| My Newspaper | Masthead, byline, design, sections, feeds, address and website ZIP |
+
+Keep private backups, credentials and rejected drafts off your public site. Published links, sources, credits and reasons to read are visible to everyone. Check privacy, quotations and permissions before signing off.
+
+</details>
+
+<details>
+<summary>How can I check stories, work offline and extend the site?</summary>
+
+#### Editorial checks
+
+Each story needs a source, original date, summary and a specific reason to read it. Review warnings about dates, numbers and causal claims. Use **Copy review prompt** to ask your AI for a second pass. Check the evidence yourself. The offline audit can compare past issues and flag similar titles. [What the checks cover (in Chinese)](docs/ACCEPTANCE.md)
+
+#### Run offline
+
+Open `desk.html` directly to edit, preview and export one issue offline. For the Python preview, run `python3 -B -m curiosity.press desk` from the project folder and follow the local link. Choose **English**. The engine uses Python 3.10+ and its standard library.
+
+Rebuild [both illustrated samples](examples/showcase/) without a network connection or AI key, then open `out-showcase/sample/en/index.html`.
+
+```sh
+python3 -B showcase.py --base-url https://press.example.org/ --output out-showcase
+```
+
+For a smaller three-story example, run the following and open `out-en/index.html`. Choose a fresh output directory for your own paper.
+
+```sh
+python3 -B -m curiosity.press build --input examples/press-en.json --output out-en
+```
+
+Set `paper.language` to `en` or `zh-CN`. Older packets without that field retain Chinese navigation. The [English example](examples/press-en.json) shows all required fields.
+
+#### Make the site your own
+
+- Publish a front page, individual stories, section pages, links to neighboring editions, research notes and image credits.
+- Search titles, summaries, sources, dates and sections. Saved stories stay in the current browser.
+- Choose Classic or Folio, a Paper, Mint or Night palette and a custom accent. The engine also generates RSS, Atom, a sitemap and structured metadata.
+- [Contribute](CONTRIBUTING.md#english) a layout, theme, section guide, reading list, editorial method or an idea for a new module.
+
+</details>
+
+<details>
+<summary>Can I run a commercial newspaper under my own brand?</summary>
+
+The [MIT license](LICENSE) permits modification, redistribution and commercial use with the required notices. You can add sponsorship or subscription links and choose your host. Public sites are open to everyone. The project includes no payment processing or paywall and makes no earnings guarantee. Check [hosting limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and [content rights](NOTICE.md) before publishing commercially.
+
+</details>
+
+[Getting started](START-HERE.md#english) · [Private newsroom](docs/NEWSROOM.md) · [Publishing options](docs/EN.md) · [Agent Skill](skills/curiosity-press/SKILL.md) · [Contribute](CONTRIBUTING.md#english) · [简体中文](#简体中文)

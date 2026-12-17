@@ -1,0 +1,15 @@
+{
+  "name": "The Tidal Observer",
+  "byline": "Island Desk",
+  "description": "A day in Qiwan, from the waterfront to the backstreets.",
+  "baseUrl": "https://press.example.org/coast/",
+  "style": "paper",
+  "accent": "#08675d",
+  "theme": "folio",
+  "modules": [
+    "spotlight",
+    "reading-list"
+  ],
+  "support": null,
+  "language": "en"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "What a rock pool keeps",
+    "url": "https://station.example.org/pools",
+    "date": "2026-12-16",
+    "summary": "The pool behind the ridge held water long after the exposed hollow dried.",
+    "whyRead": "Compare the depths before attributing the difference to wind.",
+    "score": 98,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "A white line beside the seagrass",
+    "url": "https://station.example.org/grass",
+    "date": "2026-12-16",
+    "summary": "A strip of shells and foam traced the edge of the sand.",
+    "whyRead": "Follow the strip back to the point where the current turns.",
+    "score": 81,
+    "approved": true,
+    "tags": []
+  },
+  {
+    "title": "Two sketches of a coast",
+    "url": "https://station.example.org/sketch",
+    "date": "2026-12-15",
+    "summary": "The same outcrop split in two in a drawing made six hours later.",
+    "whyRead": "Hide the timestamps and try to order the drawings by water level.",
+    "score": 85,
+    "approved": true,
+    "tags": []
+  }
+]
