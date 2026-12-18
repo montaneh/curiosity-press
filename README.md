@@ -9,7 +9,10 @@ Choose your sources and tell your AI what you want to follow. Review each draft,
 
 选好来源，告诉 AI 你想持续关注什么。每天审稿确认后，自己的日报网站就会更新，往期一直保留。
 
-[项目介绍与办报指南](https://montaneh.github.io/curiosity-press/zh/) · [About Curiosity Press](https://montaneh.github.io/curiosity-press/en/) · [Montane Huang (@montaneh)](https://github.com/montaneh)
+[项目介绍与办报指南](https://montaneh.github.io/curiosity-press/zh/) · [About Curiosity Press](https://montaneh.github.io/curiosity-press/en/) · [GitHub @montaneh](https://github.com/montaneh)
+
+[黄梦婷（Montane Huang）](https://montaneh.github.io/curiosity-press/montane/)是 Curiosity Press 的发起人，也使用 Montane 和 Montane Hwang 署名。<br>
+[Montane Huang](https://montaneh.github.io/curiosity-press/montane/) (黄梦婷), also known as Montane and Montane Hwang, created Curiosity Press.
 
 ## 简体中文
 

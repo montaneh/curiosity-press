@@ -17,6 +17,7 @@ from curiosity import press, quality
 BASE = "https://paper.example.org/demos/press/"
 UPSTREAM = "https://montaneh.github.io/curiosity-press/"
 KEY_FILE = re.compile(r"[0-9a-fA-F]{32}\.txt")
+AUTHOR_NAMES = ("黄梦婷", "Montane", "Montane Huang", "Montane Hwang")
 
 
 class Links(HTMLParser):
@@ -76,8 +77,7 @@ class ProjectPage(HTMLParser):
 
     def handle_data(self, data):
         if self.mode == "schema":
-            payload = json.loads(data)
-            self.schema.extend(payload if isinstance(payload, list) else payload.get("@graph", [payload]))
+            self.schema.append(json.loads(data))
         elif self.mode is None:
             self.text.append(data)
 
@@ -94,8 +94,10 @@ class DemoTests(unittest.TestCase):
             desk = (showcase.ROOT / "desk.html").read_bytes()
             self.assertEqual((output / "desk.html").read_bytes(), desk)
             self.assertIn("noindex", " ".join(ProjectPage(desk).meta["robots"]))
+            for name in AUTHOR_NAMES:
+                self.assertFalse(name.encode() in desk, name)
             self.assertEqual({p.name for p in output.iterdir()}, {
-                "index.html", "desk.html", "sample", "en", "zh", "previews", "sitemap.xml",
+                "index.html", "desk.html", "sample", "en", "zh", "montane", "previews", "sitemap.xml",
             })
             self.assertFalse(list(output.rglob("*.json")))
 
@@ -105,18 +107,19 @@ class DemoTests(unittest.TestCase):
         sitemap = ET.fromstring(files["sitemap.xml"])
         locations = sitemap.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/"
                                     "{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
-        self.assertCountEqual([loc.text for loc in locations], [BASE, *expected.values()])
-        editor = ProjectPage(files["index.html"])
+        profile = BASE + "montane/"
+        self.assertCountEqual([loc.text for loc in locations], [BASE, *expected.values(), profile])
         self.assertIn(b'id="switchLanguage"', files["index.html"])
         self.assertIn(b'id="brief"', files["index.html"])
-        for link in expected.values():
-            self.assertIn(link, [urljoin(BASE, href) for href in editor.links])
-        self.assertIn("SoftwareSourceCode", [node.get("@type") for node in editor.schema])
-        self.assertIn("Montane Huang", json.dumps(editor.schema))
-        for folder in ("", "zh/", "en/"):
+        for folder in ("", "zh/", "en/", "montane/"):
             with self.subTest(folder=folder):
                 page = ProjectPage(files[folder + "index.html"])
                 address = BASE + folder
+                links = {urljoin(address, href) for href in page.links}
+                if address != profile:
+                    self.assertIn(profile, links)
+                if address in (BASE, profile):
+                    self.assertTrue(set(expected.values()).issubset(links))
                 self.assertEqual(page.canonical, [address])
                 self.assertEqual(page.meta["og:url"], [address])
                 self.assertTrue(page.meta["description"][0].strip())
@@ -124,11 +127,44 @@ class DemoTests(unittest.TestCase):
                 self.assertNotIn("google-site-verification", page.meta)
                 body = " ".join("".join(page.text).split())
                 self.assertIn("Curiosity Press", body)
-                if folder:
+                for name in AUTHOR_NAMES:
+                    self.assertIn(name, body)
+                # The short byline should also appear independently of either full name.
+                self.assertRegex(body, r"(?<![A-Za-z])Montane(?![A-Za-z]|\s+H(?:uang|wang)\b)")
+                if address == profile:
+                    self.assertFalse(page.languages)
+                    self.assertRegex(body, r"[一-龥]{3,}")
+                    self.assertRegex(body, r"(?:[A-Za-z]+ ){4}")
+                elif folder:
                     self.assertEqual(expected[page.lang], address)
                     self.assertRegex(body, r"[一-龥]{3,}" if folder == "zh/" else r"(?:[A-Za-z]+ ){4}")
                     self.assertEqual({k: page.languages[k] for k in expected}, expected)
                     self.assertIn(page.languages["x-default"], [BASE, *expected.values()])
+
+    def test_project_pages_reference_one_shared_author_profile(self):
+        files = showcase.build(BASE)
+        profile = BASE + "montane/"
+        person_ref = {"@id": profile + "#person"}
+        for folder in ("", "zh/", "en/", "montane/"):
+            with self.subTest(folder=folder):
+                page = ProjectPage(files[folder + "index.html"])
+                graph = [node for block in page.schema for node in block["@graph"]]
+                people = [node for node in graph if node["@type"] == "Person"]
+                self.assertEqual(len(people), 1)
+                person = people[0]
+                self.assertEqual(person["@id"], person_ref["@id"])
+                self.assertEqual(person["url"], profile)
+                self.assertEqual(person["name"], "Montane Huang")
+                aliases = {"黄梦婷", "Montane", "Montane Hwang", "montaneh"}
+                self.assertTrue(aliases.issubset(person["alternateName"]))
+                self.assertIsInstance(person["sameAs"], list)
+                self.assertIn("https://github.com/montaneh", person["sameAs"])
+                software = [n for n in graph if n["@type"] == "SoftwareSourceCode"]
+                self.assertEqual([n["author"] for n in software], [person_ref])
+                author_page = folder == "montane/"
+                page_type = "ProfilePage" if author_page else "WebPage"
+                main = person_ref if author_page else {"@id": software[0]["@id"]}
+                self.assertEqual([n["mainEntity"] for n in graph if n["@type"] == page_type], [main])
 
     def test_verification_files_are_scoped_to_upstream_project(self):
         public = showcase.build(UPSTREAM)
@@ -148,9 +184,11 @@ class DemoTests(unittest.TestCase):
     def test_project_discovery_does_not_change_a_reader_owned_newspaper(self):
         packet = press.read(showcase.ROOT / "examples/press-en.json")
         files = press.from_packet(packet, BASE)
-        self.assertFalse(any(name.startswith(("sample/", "previews/")) or KEY_FILE.fullmatch(name)
+        self.assertFalse(any(name.startswith(("sample/", "previews/", "montane/")) or KEY_FILE.fullmatch(name)
                              for name in files))
         self.assertFalse(any(b"google-site-verification" in data for data in files.values()))
+        for name in AUTHOR_NAMES:
+            self.assertFalse(any(name.encode() in data for data in files.values()), name)
         reader = ProjectPage(files["index.html"])
         self.assertEqual(reader.canonical, [BASE])
         self.assertNotIn("noindex", " ".join(reader.meta.get("robots", [])))
