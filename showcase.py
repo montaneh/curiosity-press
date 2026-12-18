@@ -12,6 +12,7 @@ from curiosity import press
 from curiosity.i18n import Copy, language
 from curiosity.render import article_path
 from curiosity.site import write_site
+from showcase_pages import project_pages
 
 ROOT = Path(__file__).resolve().parent
 SAMPLE = ROOT / "examples/showcase"
@@ -140,8 +141,9 @@ def _edition(base_url, folder, directory):
 
 
 def build(base_url):
-    desk = (ROOT / "desk.html").read_bytes()
-    result = {"index.html": desk, "desk.html": desk}
+    # Validate the base URL with the same rules used for sample articles.
+    base = press.profile(press.read(SAMPLE / "paper.json"), base_url)["publish"]["baseUrl"]
+    result = project_pages(base)
     editions = {"sample/": _edition(base_url, "sample/", SAMPLE),
                 "sample/en/": _edition(base_url, "sample/en/", SAMPLE / "en")}
     for folder, (t, pages, ids) in editions.items():

@@ -1,6 +1,7 @@
 // Bind only the text and attributes in the original desk template. Never scan
 // imported articles or replace text inside user input when switching languages.
 const deskEnglish = {
+  "Curiosity Press · 开源 AI 个人日报与周报编辑台": "Curiosity Press · Open-source AI newspaper editor",
   "Curiosity Press · 创建我的日报网站": "Curiosity Press · Create your newspaper",
   "打开稿件 ↗": "Open draft ↗",
   "创建报纸": "Create a newspaper",

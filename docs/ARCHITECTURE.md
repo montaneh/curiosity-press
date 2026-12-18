@@ -46,3 +46,9 @@ Press 成品额外加载本地 reader.js，收藏只记录文章路径，保存�
 ## 怎样换 AI
 
 在自己的设备上保留私人办报说明、来源清单、已处理链接、最近一期 paper.json 与 issues 目录。给新助手 [启动说明](../START-HERE.md)、可公开的设置与这期需求，附上需要避开的旧链接即可。AI 不需要数据库权限。自动化模式只支持符合[接口约定](AUTOMATION.md)的服务。模型、订阅和托管费用由所选提供方决定。
+
+## 公开项目与搜索收录 · Project discovery
+
+[showcase.py](../showcase.py) 调用 [showcase_pages.py](../showcase_pages.py) 生成官方编辑台及[中文](https://montaneh.github.io/curiosity-press/zh/)和[英文](https://montaneh.github.io/curiosity-press/en/)项目介绍。[站点地图](https://montaneh.github.io/curiosity-press/sitemap.xml)只列这三个规范网址。下载用的 `desk.html`、虚构样报和虚构来源保留 `noindex`，不能把样报内用于演示的站点地图当成真实新闻提交。
+
+Only the exact upstream Pages prefix gets its public Google verification tag and the IndexNow proof file. Use that file’s full URL as the IndexNow `keyLocation` for this project. The build works offline and never submits URLs. Host-wide crawler rules belong to the origin, outside this repository. The separate newspaper workflow produces the reader’s own metadata and sitemap without the project’s identity, verification tags or proof files.

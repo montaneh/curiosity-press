@@ -1,11 +1,13 @@
 """Public demo consistency, including nested Pages URLs and local source links."""
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import posixpath
+import re
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 import showcase
@@ -13,6 +15,8 @@ from curiosity import press, quality
 
 
 BASE = "https://paper.example.org/demos/press/"
+UPSTREAM = "https://montaneh.github.io/curiosity-press/"
+KEY_FILE = re.compile(r"[0-9a-fA-F]{32}\.txt")
 
 
 class Links(HTMLParser):
@@ -33,6 +37,51 @@ class Links(HTMLParser):
             self.feedlinks.append(attrs["href"])
 
 
+class ProjectPage(HTMLParser):
+    """Read the public HTML before the editor's inline JavaScript runs."""
+
+    def __init__(self, data):
+        super().__init__()
+        self.meta = {}
+        self.canonical = []
+        self.languages = {}
+        self.links = []
+        self.schema = []
+        self.text = []
+        self.mode = None
+        self.feed(data.decode())
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "html":
+            self.lang = attrs.get("lang")
+        elif tag == "meta":
+            key = attrs.get("name") or attrs.get("property")
+            if key:
+                self.meta.setdefault(key, []).append(attrs["content"])
+        elif tag == "link":
+            if attrs.get("rel") == "canonical":
+                self.canonical.append(attrs["href"])
+            elif attrs.get("rel") == "alternate" and "hreflang" in attrs:
+                self.languages[attrs["hreflang"]] = attrs["href"]
+        elif tag == "a" and "href" in attrs:
+            self.links.append(attrs["href"])
+        elif tag in ("script", "style", "title"):
+            self.mode = "schema" if attrs.get("type") == "application/ld+json" else tag
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "title"):
+            self.mode = None
+
+    def handle_data(self, data):
+        if self.mode == "schema":
+            payload = json.loads(data)
+            self.schema.extend(payload if isinstance(payload, list) else payload.get("@graph", [payload]))
+        elif self.mode is None:
+            self.text.append(data)
+
+
 class DemoTests(unittest.TestCase):
     def test_cli_isolated_output_and_rebuild(self):
         with TemporaryDirectory() as folder, patch("socket.socket", side_effect=AssertionError):
@@ -43,10 +92,69 @@ class DemoTests(unittest.TestCase):
                 for file in output.rglob("*") if file.is_file()
             })
             desk = (showcase.ROOT / "desk.html").read_bytes()
-            for page in ("index.html", "desk.html"):
-                self.assertEqual((output / page).read_bytes(), desk)
-            self.assertEqual({p.name for p in output.iterdir()}, {"index.html", "desk.html", "sample"})
+            self.assertEqual((output / "desk.html").read_bytes(), desk)
+            self.assertIn("noindex", " ".join(ProjectPage(desk).meta["robots"]))
+            self.assertEqual({p.name for p in output.iterdir()}, {
+                "index.html", "desk.html", "sample", "en", "zh", "previews", "sitemap.xml",
+            })
             self.assertFalse(list(output.rglob("*.json")))
+
+    def test_searchable_project_and_static_language_pages(self):
+        files = showcase.build(BASE)
+        expected = {"zh-CN": BASE + "zh/", "en": BASE + "en/"}
+        sitemap = ET.fromstring(files["sitemap.xml"])
+        locations = sitemap.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/"
+                                    "{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+        self.assertCountEqual([loc.text for loc in locations], [BASE, *expected.values()])
+        editor = ProjectPage(files["index.html"])
+        self.assertIn(b'id="switchLanguage"', files["index.html"])
+        self.assertIn(b'id="brief"', files["index.html"])
+        for link in expected.values():
+            self.assertIn(link, [urljoin(BASE, href) for href in editor.links])
+        self.assertIn("SoftwareSourceCode", [node.get("@type") for node in editor.schema])
+        self.assertIn("Montane Huang", json.dumps(editor.schema))
+        for folder in ("", "zh/", "en/"):
+            with self.subTest(folder=folder):
+                page = ProjectPage(files[folder + "index.html"])
+                address = BASE + folder
+                self.assertEqual(page.canonical, [address])
+                self.assertEqual(page.meta["og:url"], [address])
+                self.assertTrue(page.meta["description"][0].strip())
+                self.assertNotIn("noindex", " ".join(page.meta.get("robots", [])))
+                self.assertNotIn("google-site-verification", page.meta)
+                body = " ".join("".join(page.text).split())
+                self.assertIn("Curiosity Press", body)
+                if folder:
+                    self.assertEqual(expected[page.lang], address)
+                    self.assertRegex(body, r"[一-龥]{3,}" if folder == "zh/" else r"(?:[A-Za-z]+ ){4}")
+                    self.assertEqual({k: page.languages[k] for k in expected}, expected)
+                    self.assertIn(page.languages["x-default"], [BASE, *expected.values()])
+
+    def test_verification_files_are_scoped_to_upstream_project(self):
+        public = showcase.build(UPSTREAM)
+        verification = ProjectPage(public["index.html"]).meta["google-site-verification"]
+        self.assertEqual(len(verification), 1)
+        self.assertTrue(verification[0].strip())
+        keys = [name for name in public if KEY_FILE.fullmatch(name)]
+        self.assertEqual(len(keys), 1)
+        self.assertEqual(public[keys[0]].decode().strip(), keys[0].removesuffix(".txt"))
+        for base in (BASE, UPSTREAM + "other/", "https://paper.example.org/curiosity-press/"):
+            with self.subTest(base=base):
+                other = showcase.build(base)
+                self.assertFalse(any(KEY_FILE.fullmatch(name) for name in other))
+                self.assertFalse(any(b"google-site-verification" in data
+                                     for name, data in other.items() if name.endswith(".html")))
+
+    def test_project_discovery_does_not_change_a_reader_owned_newspaper(self):
+        packet = press.read(showcase.ROOT / "examples/press-en.json")
+        files = press.from_packet(packet, BASE)
+        self.assertFalse(any(name.startswith(("sample/", "previews/")) or KEY_FILE.fullmatch(name)
+                             for name in files))
+        self.assertFalse(any(b"google-site-verification" in data for data in files.values()))
+        reader = ProjectPage(files["index.html"])
+        self.assertEqual(reader.canonical, [BASE])
+        self.assertNotIn("noindex", " ".join(reader.meta.get("robots", [])))
+        self.assertNotIn(UPSTREAM.encode(), files["sitemap.xml"])
 
     def test_all_demo_pages_labeled_and_links_work_offline(self):
         pages = showcase.build(BASE)
@@ -59,6 +167,7 @@ class DemoTests(unittest.TestCase):
                 en = name.startswith("sample/en/")
                 folder = "sample/en/" if en else "sample/"
                 self.assertIn('lang="en"' if en else 'lang="zh-CN"', page)
+                self.assertIn('<meta name="robots" content="noindex">', page)
                 self.assertIn("Fictional sample" if en else "虚构样刊", page)
                 self.assertIn("Open editor" if en else "返回编辑台", page)
                 if en:

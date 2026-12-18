@@ -9,6 +9,8 @@ Choose your sources and tell your AI what you want to follow. Review each draft,
 
 选好来源，告诉 AI 你想持续关注什么。每天审稿确认后，自己的日报网站就会更新，往期一直保留。
 
+[项目介绍与办报指南](https://montaneh.github.io/curiosity-press/zh/) · [About Curiosity Press](https://montaneh.github.io/curiosity-press/en/) · [Montane Huang (@montaneh)](https://github.com/montaneh)
+
 ## 简体中文
 
 [**翻开《潮汐观察报》→**](https://montaneh.github.io/curiosity-press/sample/)　[创建我的日报网站 →](#私人编辑部)　[每天怎样审稿发布？](#怎样发布日报网站)
