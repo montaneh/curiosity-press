@@ -49,10 +49,9 @@ def _head(base, path, title, description, photo, lang):
         for tag, target in {**LANGS, "x-default": LANGS["en"]}.items():
             alternates += f'<link rel="alternate" hreflang="{tag}" href="{escape(base + target)}">\n'
     proof = GOOGLE_META if base == OFFICIAL and not path else ""
-    author = AUTHOR_NAME if profile else Copy(lang)("黄梦婷", AUTHOR_NAME)
     return f"""<title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
-<meta name="author" content="{author}">
+<meta name="author" content="{AUTHOR_NAME}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{escape(url)}">
 {alternates}<meta property="og:type" content="{'profile' if profile else 'website'}">
@@ -67,9 +66,8 @@ def _head(base, path, title, description, photo, lang):
 <script type="application/ld+json">{data}</script>"""
 
 
-def _byline(lang, prefix=""):
-    name = Copy(lang)("黄梦婷", AUTHOR_NAME)
-    return f'<a rel="author" href="{prefix}{PROFILE}">{name}</a>'
+def _byline(prefix=""):
+    return f'<a rel="author" href="{prefix}{PROFILE}">{AUTHOR_NAME}</a>'
 
 
 def _desk(base, download):
@@ -79,14 +77,14 @@ def _desk(base, download):
     if source.count(marker) != 1 or source.count("</main>") < 1:
         raise ValueError("missing editor publication markers")
     head = _head(base, "", DESK_TITLE,
-                 "用自己的 AI 和信任的信息来源制作日报或周报。Curiosity Press 是黄梦婷发起的开源个人报纸项目，支持定时备稿、人工审稿、网站发布和往期搜索。",
+                 f"用自己的 AI 和信任的信息来源制作日报或周报。Curiosity Press 是 {AUTHOR_NAME} 发起的开源个人报纸项目，支持定时备稿、人工审稿、网站发布和往期搜索。",
                  "previews/desk.jpg", "zh-CN")
     intro = f"""<aside class="project-intro">
 <div lang="zh-CN"><h2>用自己的 AI，办一份好奇心日报</h2>
-<p>Curiosity Press 是{_byline("zh-CN")}发起的开源个人报纸项目。在这里可以用一段话试做一期。想长期办报，可以让 AI 定时交稿，由你审核后更新同一个网站，保留每一期。</p>
+<p>Curiosity Press 是 {_byline()} 发起的开源个人报纸项目。在这里可以用一段话试做一期。想长期办报，可以让 AI 定时交稿，由你审核后更新同一个网站，保留每一期。</p>
 <a href="zh/">了解项目与每日发布流程 →</a>　<a lang="en" hreflang="en" href="en/">English guide</a>　<a href="{REPO}">GitHub ↗</a></div>
 <div lang="en"><h2>Bring your own AI. Publish your own newspaper.</h2>
-<p>Curiosity Press is an open-source newspaper project by {_byline("en")}. Try a single edition here, or set up scheduled drafts in a private newsroom. Review each issue before it updates your website and archive.</p>
+<p>Curiosity Press is an open-source newspaper project by {_byline()}. Try a single edition here, or set up scheduled drafts in a private newsroom. Review each issue before it updates your website and archive.</p>
 <a href="en/">Explore the project and daily workflow →</a> · <a lang="zh-CN" hreflang="zh-CN" href="zh/">中文指南</a> · <a href="{REPO}">GitHub ↗</a></div>
 </aside>"""
     styles = """
@@ -107,11 +105,11 @@ def _guide(base, lang):
     example = "../sample/" + t("", "en/")
     editor = "../?lang=" + lang
     preview = "previews/" + t("folio.jpg", "en-folio.jpg")
-    title = t("Curiosity Press · 黄梦婷的开源 AI 个人日报项目",
-              "Curiosity Press by Montane Huang | Start an AI-assisted newspaper")
+    title = t(f"Curiosity Press · {AUTHOR_NAME} 的开源 AI 个人日报项目",
+              f"Curiosity Press by {AUTHOR_NAME} | Start an AI-assisted newspaper")
     description = t(
-        "Curiosity Press 是黄梦婷发起的开源个人日报和周报工具。用一段话告诉 AI 你的兴趣和来源，自定选稿规则，审稿后发布到自己的网站，随时更换 AI。",
-        "Curiosity Press is an open-source newspaper tool by Montane Huang. Choose your sources and AI, review daily or weekly drafts and publish to a site you own.")
+        f"Curiosity Press 是 {AUTHOR_NAME} 发起的开源个人日报和周报工具。用一段话告诉 AI 你的兴趣和来源，自定选稿规则，审稿后发布到自己的网站，随时更换 AI。",
+        f"Curiosity Press is an open-source newspaper tool by {AUTHOR_NAME}. Choose your sources and AI, review daily or weekly drafts and publish to a site you own.")
     steps = [
         (t("把兴趣写成问题", "Start with a question"),
          t("在编辑台写下想追问的事、常读的网址和选稿标准。复制指令，发给你常用的 AI。把回答粘回来，就能看到第一份样稿。普通聊天窗口就可以试做，无需 API 密钥。",
@@ -140,7 +138,7 @@ def _guide(base, lang):
 <div>
 <p class="kicker">{t("开源项目　/　个人出版", "Open source　/　Personal publishing")}</p>
 <h1>{t("用自己的 AI，<br>办一份属于你的<br>好奇心日报。", "Your sources.<br>Your AI.<br>Your newspaper.")}</h1>
-<p class="intro">{t('Curiosity Press 是', 'Curiosity Press is an open-source tool for daily and weekly newspapers by ')}{_byline(lang, "../")}{t('发起的开源个人日报和周报工具。你选来源、定栏目和取舍标准。AI 按要求准备稿件，你审过再发到自己的网站。', '. You choose the sources, sections and rules. Your AI drafts each issue. You review it and publish to your own website.')}</p>
+<p class="intro">{t('Curiosity Press 是 ', 'Curiosity Press is an open-source tool for daily and weekly newspapers by ')}{_byline("../")}{t(' 发起的开源个人日报和周报工具。你选来源、定栏目和取舍标准。AI 按要求准备稿件，你审过再发到自己的网站。', '. You choose the sources, sections and rules. Your AI drafts each issue. You review it and publish to your own website.')}</p>
 <div class="actions"><a class="cta" href="{editor}">{t("试做我的第一期", "Try the editor")} →</a>
 <a href="{REPO}#{t('私人编辑部','private-newsroom')}">{t("设置每日备稿", "Set up daily drafts")} ↗</a></div>
 </div>

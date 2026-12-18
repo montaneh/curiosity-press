@@ -116,11 +116,10 @@ class DemoTests(unittest.TestCase):
         self.assertCountEqual([loc.text for loc in locations], [BASE, *expected.values(), profile])
         self.assertIn(b'id="switchLanguage"', files["index.html"])
         self.assertIn(b'id="brief"', files["index.html"])
-        # The editor contains one intro per language and shows only the active one.
-        signatures = {"": ["黄梦婷", "Montane Huang"], "zh/": ["黄梦婷"],
-                      "en/": ["Montane Huang"], "montane/": ["Montane Huang"]}
-        for folder, names in signatures.items():
+        for folder in ("", "zh/", "en/", "montane/"):
             with self.subTest(folder=folder):
+                # The editor contains one intro per language and shows only the active one.
+                names = ["Montane Huang"] * (1 if folder else 2)
                 page = ProjectPage(files[folder + "index.html"])
                 address = BASE + folder
                 links = [urljoin(address, href) for href in page.links]
@@ -130,6 +129,7 @@ class DemoTests(unittest.TestCase):
                     self.assertTrue(set(expected.values()).issubset(links))
                 self.assertEqual(page.canonical, [address])
                 self.assertEqual(page.meta["og:url"], [address])
+                self.assertEqual(page.meta["author"], ["Montane Huang"])
                 self.assertTrue(page.meta["description"][0].strip())
                 self.assertNotIn("noindex", " ".join(page.meta.get("robots", [])))
                 self.assertNotIn("google-site-verification", page.meta)
