@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 OFFICIAL = "https://montaneh.github.io/curiosity-press/"
 AUTHOR = "https://github.com/montaneh"
 AUTHOR_NAME = "Montane Huang"
-ZH_BYLINE = "黄梦婷Montane"
+ZH_BYLINE = "梦婷Montane"
 PROFILE = "montane/"
 REPO = AUTHOR + "/curiosity-press"
 # These are public proof-of-control markers, published only for this exact Pages prefix.

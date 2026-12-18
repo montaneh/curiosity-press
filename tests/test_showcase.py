@@ -19,7 +19,7 @@ UPSTREAM = "https://montaneh.github.io/curiosity-press/"
 KEY_FILE = re.compile(r"[0-9a-fA-F]{32}\.txt")
 AUTHOR_NAMES = ("黄梦婷", "Montane", "Montane Huang", "Montane Hwang")
 # Match a full signature before the shorter "Montane" alias.
-SIGNATURE = re.compile(r"(?:黄梦婷)?Montane(?: Huang| Hwang)?|黄梦婷")
+SIGNATURE = re.compile(r"(?:黄?梦婷)?Montane(?: Huang| Hwang)?|黄?梦婷")
 
 
 class Links(HTMLParser):
@@ -119,7 +119,7 @@ class DemoTests(unittest.TestCase):
         for folder in ("", "zh/", "en/", "montane/"):
             with self.subTest(folder=folder):
                 # The editor contains one intro per language and shows only the active one.
-                author = "黄梦婷Montane" if folder in ("", "zh/") else "Montane Huang"
+                author = "梦婷Montane" if folder in ("", "zh/") else "Montane Huang"
                 names = [author] if folder else [author, "Montane Huang"]
                 page = ProjectPage(files[folder + "index.html"])
                 address = BASE + folder
