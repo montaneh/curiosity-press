@@ -19,7 +19,7 @@ UPSTREAM = "https://montaneh.github.io/curiosity-press/"
 KEY_FILE = re.compile(r"[0-9a-fA-F]{32}\.txt")
 AUTHOR_NAMES = ("黄梦婷", "Montane", "Montane Huang", "Montane Hwang")
 # Match a full signature before the shorter "Montane" alias.
-SIGNATURE = re.compile(r"黄梦婷|Montane(?: Huang| Hwang)?")
+SIGNATURE = re.compile(r"(?:黄梦婷)?Montane(?: Huang| Hwang)?|黄梦婷")
 
 
 class Links(HTMLParser):
@@ -119,7 +119,8 @@ class DemoTests(unittest.TestCase):
         for folder in ("", "zh/", "en/", "montane/"):
             with self.subTest(folder=folder):
                 # The editor contains one intro per language and shows only the active one.
-                names = ["Montane Huang"] * (1 if folder else 2)
+                author = "黄梦婷Montane" if folder in ("", "zh/") else "Montane Huang"
+                names = [author] if folder else [author, "Montane Huang"]
                 page = ProjectPage(files[folder + "index.html"])
                 address = BASE + folder
                 links = [urljoin(address, href) for href in page.links]
@@ -129,18 +130,17 @@ class DemoTests(unittest.TestCase):
                     self.assertTrue(set(expected.values()).issubset(links))
                 self.assertEqual(page.canonical, [address])
                 self.assertEqual(page.meta["og:url"], [address])
-                self.assertEqual(page.meta["author"], ["Montane Huang"])
+                self.assertEqual(page.meta["author"], [author])
                 self.assertTrue(page.meta["description"][0].strip())
                 self.assertNotIn("noindex", " ".join(page.meta.get("robots", [])))
                 self.assertNotIn("google-site-verification", page.meta)
                 body = " ".join("".join(page.text).split())
                 self.assertIn("Curiosity Press", body)
-                self.assertCountEqual(SIGNATURE.findall(body), names)
-                for text in (page.title, page.meta["description"][0], page.meta["og:title"][0],
-                             page.meta["og:description"][0]):
-                    mentions = SIGNATURE.findall(text)
-                    self.assertLessEqual(len(mentions), 1, text)
-                    self.assertTrue(set(mentions).issubset(names), text)
+                self.assertEqual(SIGNATURE.findall(body), names)
+                for text in (page.title, page.meta["og:title"][0]):
+                    self.assertIn(SIGNATURE.findall(text), ([], [author]), text)
+                for text in (page.meta["description"][0], page.meta["og:description"][0]):
+                    self.assertEqual(SIGNATURE.findall(text), [author], text)
                 if address == profile:
                     self.assertFalse(page.languages)
                     self.assertRegex(body, r"[一-龥]{3,}")
