@@ -10,6 +10,7 @@ from curiosity.i18n import Copy
 ROOT = Path(__file__).resolve().parent
 OFFICIAL = "https://montaneh.github.io/curiosity-press/"
 AUTHOR = "https://github.com/montaneh"
+AUTHOR_NAME = "Montane Huang"
 PROFILE = "montane/"
 REPO = AUTHOR + "/curiosity-press"
 # These are public proof-of-control markers, published only for this exact Pages prefix.
@@ -25,7 +26,7 @@ def _head(base, path, title, description, photo, lang):
     profile = path == PROFILE
     person = {
         "@type": "Person", "@id": base + PROFILE + "#person",
-        "name": "Montane Huang", "alternateName": ["黄梦婷", "Montane", "Montane Hwang", "montaneh"],
+        "name": AUTHOR_NAME, "alternateName": ["黄梦婷", "Montane", "Montane Hwang", "montaneh"],
         "url": base + PROFILE, "sameAs": [AUTHOR],
         "description": "Curiosity Press 发起人 · Creator of Curiosity Press",
     }
@@ -48,7 +49,7 @@ def _head(base, path, title, description, photo, lang):
         for tag, target in {**LANGS, "x-default": LANGS["en"]}.items():
             alternates += f'<link rel="alternate" hreflang="{tag}" href="{escape(base + target)}">\n'
     proof = GOOGLE_META if base == OFFICIAL and not path else ""
-    author = '黄梦婷 (Montane Huang)' if lang == "zh-CN" else "Montane Huang (黄梦婷)"
+    author = AUTHOR_NAME if profile else Copy(lang)("黄梦婷", AUTHOR_NAME)
     return f"""<title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 <meta name="author" content="{author}">
@@ -67,7 +68,7 @@ def _head(base, path, title, description, photo, lang):
 
 
 def _byline(lang, prefix=""):
-    name = Copy(lang)("黄梦婷（Montane Huang）", "Montane Huang (黄梦婷)")
+    name = Copy(lang)("黄梦婷", AUTHOR_NAME)
     return f'<a rel="author" href="{prefix}{PROFILE}">{name}</a>'
 
 
@@ -78,17 +79,15 @@ def _desk(base, download):
     if source.count(marker) != 1 or source.count("</main>") < 1:
         raise ValueError("missing editor publication markers")
     head = _head(base, "", DESK_TITLE,
-                 "用自己的 AI 和信任的信息来源制作日报或周报。Curiosity Press 是黄梦婷（Montane Huang）发起的开源个人报纸项目，支持定时备稿、人工审稿、网站发布和往期搜索。",
+                 "用自己的 AI 和信任的信息来源制作日报或周报。Curiosity Press 是黄梦婷发起的开源个人报纸项目，支持定时备稿、人工审稿、网站发布和往期搜索。",
                  "previews/desk.jpg", "zh-CN")
     intro = f"""<aside class="project-intro">
 <div lang="zh-CN"><h2>用自己的 AI，办一份好奇心日报</h2>
 <p>Curiosity Press 是{_byline("zh-CN")}发起的开源个人报纸项目。在这里可以用一段话试做一期。想长期办报，可以让 AI 定时交稿，由你审核后更新同一个网站，保留每一期。</p>
-<p class="subtle">发起人也使用 Montane 和 Montane Hwang 署名。<a href="{AUTHOR}">GitHub @montaneh ↗</a></p>
-<a href="zh/">了解项目与每日发布流程 →</a>　<a lang="en" hreflang="en" href="en/">English guide</a></div>
+<a href="zh/">了解项目与每日发布流程 →</a>　<a lang="en" hreflang="en" href="en/">English guide</a>　<a href="{REPO}">GitHub ↗</a></div>
 <div lang="en"><h2>Bring your own AI. Publish your own newspaper.</h2>
 <p>Curiosity Press is an open-source newspaper project by {_byline("en")}. Try a single edition here, or set up scheduled drafts in a private newsroom. Review each issue before it updates your website and archive.</p>
-<p class="subtle">Also known as Montane and Montane Hwang. <a href="{AUTHOR}">GitHub @montaneh ↗</a></p>
-<a href="en/">Explore the project and daily workflow →</a> · <a lang="zh-CN" hreflang="zh-CN" href="zh/">中文指南</a></div>
+<a href="en/">Explore the project and daily workflow →</a> · <a lang="zh-CN" hreflang="zh-CN" href="zh/">中文指南</a> · <a href="{REPO}">GitHub ↗</a></div>
 </aside>"""
     styles = """
 .project-intro{border-top:1px solid var(--line);padding:24px 0 12px}
@@ -108,10 +107,10 @@ def _guide(base, lang):
     example = "../sample/" + t("", "en/")
     editor = "../?lang=" + lang
     preview = "previews/" + t("folio.jpg", "en-folio.jpg")
-    title = t("Curiosity Press · 黄梦婷（Montane Huang）的开源 AI 个人日报项目",
+    title = t("Curiosity Press · 黄梦婷的开源 AI 个人日报项目",
               "Curiosity Press by Montane Huang | Start an AI-assisted newspaper")
     description = t(
-        "Curiosity Press 是黄梦婷（Montane Huang）发起的开源个人日报和周报工具。用一段话告诉 AI 你的兴趣和来源，自定选稿规则，审稿后发布到自己的网站，随时更换 AI。",
+        "Curiosity Press 是黄梦婷发起的开源个人日报和周报工具。用一段话告诉 AI 你的兴趣和来源，自定选稿规则，审稿后发布到自己的网站，随时更换 AI。",
         "Curiosity Press is an open-source newspaper tool by Montane Huang. Choose your sources and AI, review daily or weekly drafts and publish to a site you own.")
     steps = [
         (t("把兴趣写成问题", "Start with a question"),
@@ -158,17 +157,17 @@ def _guide(base, lang):
 <h2>{t("可以用自己的品牌经营吗？","Can I publish under my own brand?")}</h2>
 <p>{t("可以。自定刊名、配色、版式和网站地址。项目代码采用 MIT 许可，可修改、商用和贡献新模板。请保留许可声明，单独确认稿件、图片授权和托管服务的使用条件。", "Yes. Choose your masthead, palette, layout and address. The MIT license permits modifications and commercial use. Keep the license notice and check content rights and hosting terms separately.")}</p></section>
 </main>
-<footer><span>{t("发起人", "Creator")} · <a href="../{PROFILE}">Montane Huang</a> · {t("其他署名", "Also known as")} Montane / Montane Hwang</span>
+<footer><a href="{editor}">Curiosity Press</a>
 <a href="{REPO}/blob/main/CONTRIBUTING.md#{t('中文','english')}">{t("贡献模板与创意","Contribute a theme or idea")} ↗</a>
 <a href="{REPO}/blob/main/LICENSE">MIT</a></footer>
 </body></html>""".encode()
 
 
 def _profile(base):
-    """One bilingual profile for the creator's public names and the project's origin."""
-    title = "黄梦婷 Montane Huang · Curiosity Press 发起人 / Creator"
-    description = ("黄梦婷（Montane Huang）是开源个人报纸项目 Curiosity Press 的发起人。"
-                   "Montane Huang, also known as Montane and Montane Hwang, created Curiosity Press.")
+    """One bilingual profile for the creator and the project's origin."""
+    title = f"{AUTHOR_NAME} · Curiosity Press 发起人 / Creator"
+    description = (f"{AUTHOR_NAME} 如何把马天尼 DAILY 的采编经验变成开源个人报纸项目 Curiosity Press。"
+                   " How a daily newspaper inspired an open-source newsroom.")
     return f"""<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
@@ -184,10 +183,10 @@ def _profile(base):
 <div class="lead">
 <div>
 <p class="kicker">项目发起人　/　<span lang="en">Creator</span></p>
-<h1>黄梦婷<br><span lang="en">Montane Huang</span></h1>
-<p class="intro">黄梦婷是开源个人报纸项目 <a href="../zh/">Curiosity Press</a> 的发起人，也使用 Montane 和 Montane Hwang 这两个名字。</p>
-<p lang="en">Montane Huang (黄梦婷), also known as Montane and Montane Hwang, created <a href="../en/">Curiosity Press</a> to help people publish a daily or weekly newspaper from sources they trust.</p>
-<div class="actions"><a class="cta" href="{AUTHOR}" rel="me">@montaneh · GitHub ↗</a>
+<h1 lang="en">{AUTHOR_NAME}</h1>
+<p class="intro"><a href="../zh/">Curiosity Press</a> 让每个人都能从自己信任的来源出发，办一份属于自己的日报或周报。</p>
+<p lang="en"><a href="../en/">Curiosity Press</a> helps people publish a daily or weekly newspaper from sources they trust.</p>
+<div class="actions"><a class="cta" href="{AUTHOR}" rel="me">GitHub ↗</a>
 <a href="{REPO}">项目源码 / Source ↗</a></div>
 </div>
 <figure><a href="../sample/"><img src="../sample/art/ferry.svg" width="800" height="520" alt="虚构样报《潮汐观察报》头版插画，晚班渡轮驶向码头"></a>
@@ -196,16 +195,16 @@ def _profile(base):
 </div>
 <section class="qa">
 <h2>从马天尼 DAILY 到 Curiosity Press</h2>
-<div><p>每天办报，最费心的是决定追踪什么、核对哪些原文、怎样向读者解释一条信息为什么值得读。黄梦婷把自己在马天尼 DAILY 的采编与审核经验整理成了一套人人都能使用的开源工具。</p>
+<div><p>每天办报，最费心的是决定追踪什么、核对哪些原文、怎样向读者解释一条信息为什么值得读。Curiosity Press 把马天尼 DAILY 的采编与审核经验整理成了一套人人都能使用的开源工具。</p>
 <p>读者用一段话说明兴趣和来源。AI 准备待审稿，标出哪些来源没有读到。由办报人决定头条、取舍和发布时间。即使换了 AI，选稿规则、往期和网站仍然由自己掌握。</p>
 <a href="../?lang=zh-CN">试做自己的好奇心日报 →</a></div>
-<h2 lang="en">Why Montane built Curiosity Press</h2>
-<div lang="en"><p>Editing a daily paper means deciding what to follow, checking original sources and explaining why each story deserves a reader’s time. Montane drew on that work at 马天尼 DAILY to build an open-source newsroom anyone can use.</p>
+<h2 lang="en">How Curiosity Press began</h2>
+<div lang="en"><p>Editing a daily paper means deciding what to follow, checking original sources and explaining why each story deserves a reader’s time. The editorial process at 马天尼 DAILY inspired this open-source newsroom.</p>
 <p>Describe your interests and sources in a paragraph. Your AI drafts an issue and flags gaps in coverage. You choose the lead, make the cuts and decide when to publish. You can change assistants and keep your editorial rules, archive and website.</p>
 <a href="../?lang=en">Create your first issue →</a></div>
 </section>
 </main>
-<footer><span>Curiosity Press · 黄梦婷 / Montane Huang</span>
+<footer><a href="../">Curiosity Press</a>
 <a href="{REPO}/blob/main/CONTRIBUTING.md">参与项目 / Contribute ↗</a></footer>
 </body></html>""".encode()
 

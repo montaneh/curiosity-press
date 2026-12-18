@@ -18,6 +18,8 @@ BASE = "https://paper.example.org/demos/press/"
 UPSTREAM = "https://montaneh.github.io/curiosity-press/"
 KEY_FILE = re.compile(r"[0-9a-fA-F]{32}\.txt")
 AUTHOR_NAMES = ("黄梦婷", "Montane", "Montane Huang", "Montane Hwang")
+# Match a full signature before the shorter "Montane" alias.
+SIGNATURE = re.compile(r"黄梦婷|Montane(?: Huang| Hwang)?")
 
 
 class Links(HTMLParser):
@@ -49,6 +51,7 @@ class ProjectPage(HTMLParser):
         self.links = []
         self.schema = []
         self.text = []
+        self.title = ""
         self.mode = None
         self.feed(data.decode())
         self.close()
@@ -78,6 +81,8 @@ class ProjectPage(HTMLParser):
     def handle_data(self, data):
         if self.mode == "schema":
             self.schema.append(json.loads(data))
+        elif self.mode == "title":
+            self.title += data
         elif self.mode is None:
             self.text.append(data)
 
@@ -111,13 +116,16 @@ class DemoTests(unittest.TestCase):
         self.assertCountEqual([loc.text for loc in locations], [BASE, *expected.values(), profile])
         self.assertIn(b'id="switchLanguage"', files["index.html"])
         self.assertIn(b'id="brief"', files["index.html"])
-        for folder in ("", "zh/", "en/", "montane/"):
+        # The editor contains one intro per language and shows only the active one.
+        signatures = {"": ["黄梦婷", "Montane Huang"], "zh/": ["黄梦婷"],
+                      "en/": ["Montane Huang"], "montane/": ["Montane Huang"]}
+        for folder, names in signatures.items():
             with self.subTest(folder=folder):
                 page = ProjectPage(files[folder + "index.html"])
                 address = BASE + folder
-                links = {urljoin(address, href) for href in page.links}
+                links = [urljoin(address, href) for href in page.links]
                 if address != profile:
-                    self.assertIn(profile, links)
+                    self.assertEqual(links.count(profile), len(names))
                 if address in (BASE, profile):
                     self.assertTrue(set(expected.values()).issubset(links))
                 self.assertEqual(page.canonical, [address])
@@ -127,10 +135,12 @@ class DemoTests(unittest.TestCase):
                 self.assertNotIn("google-site-verification", page.meta)
                 body = " ".join("".join(page.text).split())
                 self.assertIn("Curiosity Press", body)
-                for name in AUTHOR_NAMES:
-                    self.assertIn(name, body)
-                # The short byline should also appear independently of either full name.
-                self.assertRegex(body, r"(?<![A-Za-z])Montane(?![A-Za-z]|\s+H(?:uang|wang)\b)")
+                self.assertCountEqual(SIGNATURE.findall(body), names)
+                for text in (page.title, page.meta["description"][0], page.meta["og:title"][0],
+                             page.meta["og:description"][0]):
+                    mentions = SIGNATURE.findall(text)
+                    self.assertLessEqual(len(mentions), 1, text)
+                    self.assertTrue(set(mentions).issubset(names), text)
                 if address == profile:
                     self.assertFalse(page.languages)
                     self.assertRegex(body, r"[一-龥]{3,}")
@@ -140,6 +150,11 @@ class DemoTests(unittest.TestCase):
                     self.assertRegex(body, r"[一-龥]{3,}" if folder == "zh/" else r"(?:[A-Za-z]+ ){4}")
                     self.assertEqual({k: page.languages[k] for k in expected}, expected)
                     self.assertIn(page.languages["x-default"], [BASE, *expected.values()])
+
+    def test_readme_has_one_creator_link(self):
+        readme = (showcase.ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(SIGNATURE.findall(readme), ["Montane Huang"])
+        self.assertIn(f"[Montane Huang]({UPSTREAM}montane/)", readme)
 
     def test_project_pages_reference_one_shared_author_profile(self):
         files = showcase.build(BASE)
