@@ -20,6 +20,7 @@ KEY_FILE = re.compile(r"[0-9a-fA-F]{32}\.txt")
 AUTHOR_NAMES = ("黄梦婷", "Montane", "Montane Huang", "Montane Hwang")
 # Match a full signature before the shorter "Montane" alias.
 SIGNATURE = re.compile(r"(?:黄?梦婷)?Montane(?: Huang| Hwang)?|黄?梦婷")
+SNIPPET_NAME = re.compile(r"梦婷|montane", re.IGNORECASE)
 
 
 class Links(HTMLParser):
@@ -43,6 +44,8 @@ class Links(HTMLParser):
 class ProjectPage(HTMLParser):
     """Read the public HTML before the editor's inline JavaScript runs."""
 
+    SNIPPET_CONTAINERS = ("span", "div", "section")
+
     def __init__(self, data):
         super().__init__()
         self.meta = {}
@@ -51,6 +54,8 @@ class ProjectPage(HTMLParser):
         self.links = []
         self.schema = []
         self.text = []
+        self.snippet_text = []
+        self.nosnippet = []
         self.title = ""
         self.mode = None
         self.feed(data.decode())
@@ -60,6 +65,8 @@ class ProjectPage(HTMLParser):
         attrs = dict(attrs)
         if tag == "html":
             self.lang = attrs.get("lang")
+        elif tag in self.SNIPPET_CONTAINERS:
+            self.nosnippet.append("data-nosnippet" in attrs)
         elif tag == "meta":
             key = attrs.get("name") or attrs.get("property")
             if key:
@@ -77,6 +84,8 @@ class ProjectPage(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script", "style", "title"):
             self.mode = None
+        elif tag in self.SNIPPET_CONTAINERS:
+            self.nosnippet.pop()
 
     def handle_data(self, data):
         if self.mode == "schema":
@@ -85,6 +94,8 @@ class ProjectPage(HTMLParser):
             self.title += data
         elif self.mode is None:
             self.text.append(data)
+            if not any(self.nosnippet):
+                self.snippet_text.append(data)
 
 
 class DemoTests(unittest.TestCase):
@@ -131,16 +142,20 @@ class DemoTests(unittest.TestCase):
                 self.assertEqual(page.canonical, [address])
                 self.assertEqual(page.meta["og:url"], [address])
                 self.assertEqual(page.meta["author"], [author])
-                self.assertTrue(page.meta["description"][0].strip())
                 self.assertNotIn("noindex", " ".join(page.meta.get("robots", [])))
                 self.assertNotIn("google-site-verification", page.meta)
                 body = " ".join("".join(page.text).split())
                 self.assertIn("Curiosity Press", body)
                 self.assertEqual(SIGNATURE.findall(body), names)
-                for text in (page.title, page.meta["og:title"][0]):
-                    self.assertIn(SIGNATURE.findall(text), ([], [author]), text)
-                for text in (page.meta["description"][0], page.meta["og:description"][0]):
-                    self.assertEqual(SIGNATURE.findall(text), [author], text)
+                snippet = "".join(page.snippet_text)
+                self.assertIn("Curiosity Press", snippet)
+                self.assertNotRegex(snippet, SNIPPET_NAME)
+                self.assertTrue(page.title.strip())
+                self.assertNotRegex(page.title, SNIPPET_NAME)
+                for key in ("og:title", "description", "og:description"):
+                    self.assertEqual(len(page.meta[key]), 1)
+                    self.assertTrue(page.meta[key][0].strip())
+                    self.assertNotRegex(page.meta[key][0], SNIPPET_NAME)
                 if address == profile:
                     self.assertFalse(page.languages)
                     self.assertRegex(body, r"[一-龥]{3,}")
@@ -164,6 +179,9 @@ class DemoTests(unittest.TestCase):
             with self.subTest(folder=folder):
                 page = ProjectPage(files[folder + "index.html"])
                 graph = [node for block in page.schema for node in block["@graph"]]
+                for node in graph:
+                    if "description" in node:
+                        self.assertNotRegex(node["description"], SNIPPET_NAME)
                 people = [node for node in graph if node["@type"] == "Person"]
                 self.assertEqual(len(people), 1)
                 person = people[0]
